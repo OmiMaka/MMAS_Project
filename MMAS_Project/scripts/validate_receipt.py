@@ -3,6 +3,7 @@
 
   python scripts/validate_receipt.py experiments/receipt.json            # consistency
   python scripts/validate_receipt.py experiments/receipt.json --strict   # + every profile's gate must be "act"
+  python scripts/validate_receipt.py experiments/receipt.json --profile smoke   # one section only
 
 Checks, for every profile in the receipt:
   * the schema fields are present and typed;
@@ -54,6 +55,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("receipt")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--profile", help="validate only this profile's section (used by run_config.py after a run)")
     a = ap.parse_args()
     rec = json.load(open(a.receipt))
     errors, notes = [], []
@@ -73,7 +75,11 @@ def main():
     if not rec["profiles"]:
         errors.append("receipt has no profile")
 
+    if a.profile and a.profile not in rec["profiles"]:
+        errors.append(f"receipt has no profile '{a.profile}'")
     for name, sec in rec["profiles"].items():
+        if a.profile and name != a.profile:
+            continue
         tag = f"[{name}]"
         for k, t in PROFILE_KEYS.items():
             if not isinstance(sec.get(k), t):

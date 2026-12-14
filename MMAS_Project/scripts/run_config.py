@@ -11,7 +11,8 @@ Each step calls one of the repository scripts with the paths from the config, in
 BLAS thread count fixed by `threads:` (fixed threads make the floating-point sums, and so the trace, repeatable).
 Afterwards it
   * writes one record for this profile into experiments/compute.json (wall time and peak memory per step),
-  * builds experiments/receipt.json (scripts/make_receipt.py) and validates it (scripts/validate_receipt.py --strict),
+  * builds this profile's section of experiments/receipt.json (scripts/make_receipt.py) and validates that section
+    (scripts/validate_receipt.py --strict --profile <name>); validate all sections at the end of a reproduction,
   * exits non-zero if a step fails or a check listed in `expect_pass` did not pass.
 """
 import argparse
@@ -141,7 +142,7 @@ def main():
         json.dump(comp, open(comp_path, "w"), indent=1)
         print(f"[{cfg['name']}] compute record -> experiments/compute.json")
         for c in (["scripts/make_receipt.py", "--config", cfg_path],
-                  ["scripts/validate_receipt.py", "experiments/receipt.json", "--strict"]):
+                  ["scripts/validate_receipt.py", "experiments/receipt.json", "--strict", "--profile", cfg["name"]]):
             print("$ python " + " ".join(rel(x) for x in c), flush=True)
             ok = subprocess.run([sys.executable, *c], cwd=ROOT, env=env).returncode == 0 and ok
     sys.exit(0 if ok else 1)
