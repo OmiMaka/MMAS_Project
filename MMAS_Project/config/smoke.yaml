@@ -13,6 +13,7 @@ name: smoke
 description: Synthetic end-to-end run of diagnose, evaluate, failure, calibrate, report, verify and replay.
 scope: Synthetic data with both failure modes built in. Supports claims about the code, not about real encoders.
 
+fresh: true                           # empty the results folder first: every fit is recomputed, never resumed
 threads: 1                            # fixed BLAS threads: identical floating-point sums, so the replay is bit-exact
 
 paths:

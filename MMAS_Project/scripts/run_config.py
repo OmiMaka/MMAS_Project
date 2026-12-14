@@ -5,6 +5,8 @@
   python scripts/run_config.py config/tables.yaml           # report statistics from cached per-run results, seconds
   python scripts/run_config.py config/cpu.yaml [--dry-run]  # full pipeline on cached embeddings
 
+With `fresh: true` (smoke, tables) the results folder is emptied first, so every fit is recomputed; without it
+(cpu) every step resumes from the results already on disk.
 Each step calls one of the repository scripts with the paths from the config, in a fresh process, with the
 BLAS thread count fixed by `threads:` (fixed threads make the floating-point sums, and so the trace, repeatable).
 Afterwards it
@@ -16,6 +18,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -91,6 +94,8 @@ def main():
     cfg_path = os.path.abspath(a.config)
     cfg = yaml.safe_load(open(cfg_path))
     paths = {k: os.path.join(ROOT, v) for k, v in cfg["paths"].items()}
+    if cfg.get("fresh") and not a.dry_run and os.path.isdir(paths["results"]):
+        shutil.rmtree(paths["results"])              # recompute everything instead of resuming
     os.makedirs(paths["results"], exist_ok=True)
     threads = str(cfg.get("threads", 1))
     env = dict(os.environ, PYTHONHASHSEED="0", **{v: threads for v in THREAD_VARS})

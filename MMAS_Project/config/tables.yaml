@@ -11,6 +11,7 @@ name: tables
 description: Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.
 scope: Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.
 
+fresh: true                           # empty the results folder first: every fit is recomputed, never resumed
 threads: 1
 
 paths:

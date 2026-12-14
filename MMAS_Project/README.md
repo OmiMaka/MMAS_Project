@@ -27,7 +27,8 @@ python scripts/fetch_cache.py && python scripts/run_config.py config/cpu.yaml   
 python scripts/validate_receipt.py experiments/receipt.json --strict | tee experiments/validate_output.txt
 ```
 
-Every `run_config.py` call runs its steps in fresh processes with fixed BLAS threads, appends one record to
+Every `run_config.py` call runs its steps in fresh processes with fixed BLAS threads (smoke and tables start
+from an empty results folder, so every fit is recomputed; cpu resumes), appends one record to
 `experiments/compute.json`, rebuilds `experiments/receipt.json` and validates it; it exits non-zero if a step
 fails or a gated claim does not pass.
 
