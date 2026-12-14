@@ -1,0 +1,2073 @@
+{
+ "status": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true,
+  "T7": true,
+  "X": false
+ },
+ "verdict": "every recomputed statistic matches the report",
+ "checks": {
+  "T1": [
+   {
+    "run": "Fig.3 esc50/imagebind",
+    "ok": true,
+    "detail": "recomputed 10.800, report 10.8 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 esc10/imagebind",
+    "ok": true,
+    "detail": "recomputed 4.700, report 4.8 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 us8k/imagebind",
+    "ok": true,
+    "detail": "recomputed 4.800, report 4.8 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 vggsound/imagebind",
+    "ok": true,
+    "detail": "recomputed 4.600, report 4.7 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 llvip/imagebind",
+    "ok": true,
+    "detail": "recomputed 9.200, report 9.2 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 us8k/languagebind",
+    "ok": true,
+    "detail": "recomputed 4.000, report 4.1 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 imagenet/imagebind",
+    "ok": true,
+    "detail": "recomputed 2.900, report 2.9 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 imagenet/languagebind",
+    "ok": true,
+    "detail": "recomputed 2.100, report 2.1 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 places365/imagebind",
+    "ok": true,
+    "detail": "recomputed 1.800, report 1.8 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 places365/languagebind",
+    "ok": true,
+    "detail": "recomputed 2.300, report 2.4 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 kinetics400/imagebind",
+    "ok": true,
+    "detail": "recomputed 7.300, report 7.4 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 kinetics400/languagebind",
+    "ok": true,
+    "detail": "recomputed 3.300, report 3.3 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 llvip/languagebind",
+    "ok": true,
+    "detail": "recomputed 4.600, report 4.6 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 imagenet/clip",
+    "ok": true,
+    "detail": "recomputed 3.000, report 3.0 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 imagenet/siglip",
+    "ok": true,
+    "detail": "recomputed 2.100, report 2.1 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 places365/clip",
+    "ok": true,
+    "detail": "recomputed 2.600, report 2.6 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 places365/siglip",
+    "ok": true,
+    "detail": "recomputed 1.900, report 1.9 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 esc50/clap-h",
+    "ok": true,
+    "detail": "recomputed 5.500, report 5.5 (tol 0.15)"
+   },
+   {
+    "run": "Fig.3 esc50/clap-g",
+    "ok": true,
+    "detail": "recomputed 4.400, report 4.4 (tol 0.15)"
+   },
+   {
+    "run": "pairs improved",
+    "ok": true,
+    "detail": "recomputed 20 of 21, report 20 of 21"
+   },
+   {
+    "run": "mean gain, 21 pairs",
+    "ok": true,
+    "detail": "recomputed 4.010, report 4.0 (tol 0.1)"
+   },
+   {
+    "run": "mean gain, emergent",
+    "ok": true,
+    "detail": "recomputed 6.250, report 6.2 (tol 0.1)"
+   },
+   {
+    "run": "n emergent / direct",
+    "ok": true,
+    "detail": "recomputed 6/15, report 6/15"
+   },
+   {
+    "run": "mean gain, direct",
+    "ok": true,
+    "detail": "recomputed 3.113, report 3.1 (tol 0.1)"
+   },
+   {
+    "run": "emergent without ESC-10, AudioSet",
+    "ok": true,
+    "detail": "recomputed 7.375, report 7.4 (tol 0.1)"
+   },
+   {
+    "run": "direct without ESC-10, AudioSet",
+    "ok": true,
+    "detail": "recomputed 3.436, report 3.4 (tol 0.1)"
+   },
+   {
+    "run": "sign test, 20 of 21",
+    "ok": true,
+    "detail": "recomputed p = 2.098e-05, report <1e-4 (value)"
+   },
+   {
+    "run": "share of cosine errors removed, 19 single-label pairs",
+    "ok": true,
+    "detail": "recomputed 21.055, report 21 (tol 1.0)"
+   }
+  ],
+  "T2": [
+   {
+    "run": "Table 2 cosine x1",
+    "ok": true,
+    "detail": "recomputed 63.713, report 63.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 cosine x10",
+    "ok": true,
+    "detail": "recomputed 63.625, report 63.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 cosine x50",
+    "ok": true,
+    "detail": "recomputed 63.425, report 63.4 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 TransCLIP x1",
+    "ok": true,
+    "detail": "recomputed 65.706, report 65.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 TransCLIP x10",
+    "ok": true,
+    "detail": "recomputed 64.925, report 64.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 TransCLIP x50",
+    "ok": true,
+    "detail": "recomputed 64.000, report 64.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 ZLaP x1",
+    "ok": true,
+    "detail": "recomputed 65.750, report 65.8 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 ZLaP x10",
+    "ok": true,
+    "detail": "recomputed 64.350, report 64.4 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 ZLaP x50",
+    "ok": true,
+    "detail": "recomputed 62.400, report 62.4 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-Bal x1",
+    "ok": true,
+    "detail": "recomputed 67.675, report 67.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-Bal x10",
+    "ok": true,
+    "detail": "recomputed 57.075, report 57.1 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-Bal x50",
+    "ok": true,
+    "detail": "recomputed 49.337, report 49.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-EM x1",
+    "ok": true,
+    "detail": "recomputed 65.169, report 65.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-EM x10",
+    "ok": true,
+    "detail": "recomputed 64.662, report 64.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 2 CW-EM x50",
+    "ok": true,
+    "detail": "recomputed 64.906, report 64.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio cosine x1",
+    "ok": true,
+    "detail": "recomputed 56.250, report 56.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio cosine x10",
+    "ok": true,
+    "detail": "recomputed 56.025, report 56.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio cosine x50",
+    "ok": true,
+    "detail": "recomputed 55.050, report 55.1 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio TransCLIP x1",
+    "ok": true,
+    "detail": "recomputed 58.475, report 58.5 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio TransCLIP x10",
+    "ok": true,
+    "detail": "recomputed 57.150, report 57.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio TransCLIP x50",
+    "ok": true,
+    "detail": "recomputed 55.300, report 55.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio ZLaP x1",
+    "ok": true,
+    "detail": "recomputed 59.000, report 59.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio ZLaP x10",
+    "ok": true,
+    "detail": "recomputed 57.650, report 57.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio ZLaP x50",
+    "ok": true,
+    "detail": "recomputed 54.700, report 54.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-Bal x1",
+    "ok": true,
+    "detail": "recomputed 62.300, report 62.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-Bal x10",
+    "ok": true,
+    "detail": "recomputed 51.425, report 51.5 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-Bal x50",
+    "ok": true,
+    "detail": "recomputed 42.200, report 42.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-EM x1",
+    "ok": true,
+    "detail": "recomputed 58.850, report 58.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-EM x10",
+    "ok": true,
+    "detail": "recomputed 57.300, report 57.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 audio CW-EM x50",
+    "ok": true,
+    "detail": "recomputed 56.550, report 56.5 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid cosine x1",
+    "ok": true,
+    "detail": "recomputed 60.617, report 60.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid cosine x10",
+    "ok": true,
+    "detail": "recomputed 60.617, report 60.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid cosine x50",
+    "ok": true,
+    "detail": "recomputed 60.533, report 60.5 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid TransCLIP x1",
+    "ok": true,
+    "detail": "recomputed 62.017, report 62.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid TransCLIP x10",
+    "ok": true,
+    "detail": "recomputed 61.617, report 61.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid TransCLIP x50",
+    "ok": true,
+    "detail": "recomputed 61.167, report 61.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid ZLaP x1",
+    "ok": true,
+    "detail": "recomputed 62.700, report 62.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid ZLaP x10",
+    "ok": true,
+    "detail": "recomputed 61.150, report 61.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid ZLaP x50",
+    "ok": true,
+    "detail": "recomputed 59.567, report 59.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-Bal x1",
+    "ok": true,
+    "detail": "recomputed 63.900, report 63.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-Bal x10",
+    "ok": true,
+    "detail": "recomputed 54.983, report 55.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-Bal x50",
+    "ok": true,
+    "detail": "recomputed 48.717, report 48.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-EM x1",
+    "ok": true,
+    "detail": "recomputed 60.850, report 60.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-EM x10",
+    "ok": true,
+    "detail": "recomputed 61.283, report 61.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 imgvid CW-EM x50",
+    "ok": true,
+    "detail": "recomputed 61.967, report 62.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc cosine x1",
+    "ok": true,
+    "detail": "recomputed 71.783, report 71.8 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc cosine x10",
+    "ok": true,
+    "detail": "recomputed 71.700, report 71.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc cosine x50",
+    "ok": true,
+    "detail": "recomputed 71.900, report 71.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc TransCLIP x1",
+    "ok": true,
+    "detail": "recomputed 74.217, report 74.2 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc TransCLIP x10",
+    "ok": true,
+    "detail": "recomputed 73.417, report 73.4 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc TransCLIP x50",
+    "ok": true,
+    "detail": "recomputed 72.633, report 72.6 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc ZLaP x1",
+    "ok": true,
+    "detail": "recomputed 73.300, report 73.3 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc ZLaP x10",
+    "ok": true,
+    "detail": "recomputed 72.017, report 72.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc ZLaP x50",
+    "ok": true,
+    "detail": "recomputed 70.367, report 70.4 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-Bal x1",
+    "ok": true,
+    "detail": "recomputed 75.033, report 75.0 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-Bal x10",
+    "ok": true,
+    "detail": "recomputed 62.933, report 62.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-Bal x50",
+    "ok": true,
+    "detail": "recomputed 54.717, report 54.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-EM x1",
+    "ok": true,
+    "detail": "recomputed 73.700, report 73.7 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-EM x10",
+    "ok": true,
+    "detail": "recomputed 72.950, report 72.9 (tol 0.1)"
+   },
+   {
+    "run": "Table 10 textenc CW-EM x50",
+    "ok": true,
+    "detail": "recomputed 73.417, report 73.4 (tol 0.1)"
+   },
+   {
+    "run": "CW-Bal runs below cosine at 50x",
+    "ok": true,
+    "detail": "recomputed 16, report 16"
+   },
+   {
+    "run": "ZLaP runs below cosine at 50x",
+    "ok": true,
+    "detail": "recomputed 12, report 12"
+   },
+   {
+    "run": "TransCLIP runs below cosine at 50x",
+    "ok": true,
+    "detail": "recomputed 3, report 3"
+   },
+   {
+    "run": "CW-EM runs below cosine at 50x",
+    "ok": true,
+    "detail": "recomputed 0, report 0"
+   },
+   {
+    "run": "CW-Bal runs below cosine at 10x",
+    "ok": true,
+    "detail": "recomputed 15, report 15"
+   },
+   {
+    "run": "CW-Bal mean loss at 50x",
+    "ok": true,
+    "detail": "recomputed -14.088, report -14.1 (tol 0.1)"
+   },
+   {
+    "run": "CW-Bal worst loss at 50x (ESC-50, CLAP; text says 'by 30')",
+    "ok": true,
+    "detail": "recomputed -30.100, report -30.0 (tol 0.5)"
+   },
+   {
+    "run": "CW-EM vs TransCLIP wins-losses x1",
+    "ok": true,
+    "detail": "recomputed 4-12-0, report 4-12-0"
+   },
+   {
+    "run": "CW-EM vs TransCLIP wins-losses x10",
+    "ok": true,
+    "detail": "recomputed 6-10-0, report 6-10-0"
+   },
+   {
+    "run": "CW-EM vs TransCLIP wins-losses x50",
+    "ok": true,
+    "detail": "recomputed 11-4-1, report 11-5-0"
+   },
+   {
+    "run": "cost of not knowing sizes (CW-Bal - CW-EM, 1x)",
+    "ok": true,
+    "detail": "recomputed 2.506, report 2.5 (tol 0.1)"
+   },
+   {
+    "run": "cost of assuming equal (CW-EM - CW-Bal, 50x)",
+    "ok": true,
+    "detail": "recomputed 15.569, report 15.6 (tol 0.1)"
+   }
+  ],
+  "T3": [
+   {
+    "run": "vs TransCLIP W-L-T",
+    "ok": true,
+    "detail": "recomputed 11-5-0, report 11-5-0"
+   },
+   {
+    "run": "vs TransCLIP sign test",
+    "ok": true,
+    "detail": "recomputed p = 0.2101, report 0.21 (value)"
+   },
+   {
+    "run": "vs TransCLIP Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.0121, report 0.009 (decision at 0.05)"
+   },
+   {
+    "run": "vs TransCLIP mean delta",
+    "ok": true,
+    "detail": "recomputed 0.894, report 0.9 (tol 0.1)"
+   },
+   {
+    "run": "vs TransCLIP Holm-significant for/against",
+    "ok": true,
+    "detail": "recomputed 10/0, report 10/0"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 esc50/imagebind",
+    "ok": true,
+    "detail": "recomputed 2.900, report 2.9 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 us8k/imagebind",
+    "ok": true,
+    "detail": "recomputed -0.500, report -0.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 vggsound/imagebind",
+    "ok": true,
+    "detail": "recomputed 0.000, report -0.1 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 us8k/languagebind",
+    "ok": true,
+    "detail": "recomputed 2.600, report 2.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 imagenet/imagebind",
+    "ok": true,
+    "detail": "recomputed 2.000, report 2.0 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 imagenet/languagebind",
+    "ok": true,
+    "detail": "recomputed 1.400, report 1.4 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 kinetics400/imagebind",
+    "ok": true,
+    "detail": "recomputed -1.100, report -1.1 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 kinetics400/languagebind",
+    "ok": true,
+    "detail": "recomputed 1.100, report 1.1 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 places365/imagebind",
+    "ok": true,
+    "detail": "recomputed 0.600, report 0.6 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 places365/languagebind",
+    "ok": true,
+    "detail": "recomputed 0.800, report 0.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 esc50/clap-g",
+    "ok": true,
+    "detail": "recomputed -0.500, report -0.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 esc50/clap-h",
+    "ok": true,
+    "detail": "recomputed -0.300, report -0.3 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 imagenet/clip",
+    "ok": true,
+    "detail": "recomputed 1.500, report 1.6 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 imagenet/siglip",
+    "ok": true,
+    "detail": "recomputed 2.200, report 2.2 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 places365/clip",
+    "ok": true,
+    "detail": "recomputed 0.800, report 0.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.20 vs Tabs.11-13 places365/siglip",
+    "ok": true,
+    "detail": "recomputed 1.000, report 0.9 (tol 0.15)"
+   },
+   {
+    "run": "vs TransCLIP+EM W-L-T",
+    "ok": true,
+    "detail": "recomputed 9-6-1, report 9-6-1"
+   },
+   {
+    "run": "vs TransCLIP+EM sign test",
+    "ok": true,
+    "detail": "recomputed p = 0.6072, report 0.61 (value)"
+   },
+   {
+    "run": "vs TransCLIP+EM Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.4426, report 0.42 (decision at 0.05)"
+   },
+   {
+    "run": "vs TransCLIP+EM mean delta",
+    "ok": true,
+    "detail": "recomputed 0.225, report 0.2 (tol 0.1)"
+   },
+   {
+    "run": "vs TransCLIP+EM Holm-significant for/against",
+    "ok": true,
+    "detail": "recomputed 5/1, report 5/1"
+   },
+   {
+    "run": "vs StatA W-L-T",
+    "ok": true,
+    "detail": "recomputed 13-3-0, report 13-3-0"
+   },
+   {
+    "run": "vs StatA sign test",
+    "ok": true,
+    "detail": "recomputed p = 0.02127, report 0.021 (value)"
+   },
+   {
+    "run": "vs StatA Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.001344, report <0.001 (decision at 0.05)"
+   },
+   {
+    "run": "vs StatA Holm-significant for/against",
+    "ok": true,
+    "detail": "recomputed 12/0, report 12/0"
+   },
+   {
+    "run": "vs OTTER+EM W-L-T",
+    "ok": true,
+    "detail": "recomputed 16-0-0, report 16-0-0"
+   },
+   {
+    "run": "vs OTTER+EM sign test",
+    "ok": true,
+    "detail": "recomputed p = 3.052e-05, report <0.001 (value)"
+   },
+   {
+    "run": "vs OTTER+EM Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.000432, report <0.001 (decision at 0.05)"
+   },
+   {
+    "run": "vs OTTER+EM Holm-significant for/against",
+    "ok": true,
+    "detail": "recomputed 16/0, report 16/0"
+   }
+  ],
+  "T4": [
+   {
+    "run": "LLM vs cosine x1 W-L-T",
+    "ok": true,
+    "detail": "recomputed 10-2-0, report 10-2-0"
+   },
+   {
+    "run": "LLM vs cosine x1 mean delta",
+    "ok": true,
+    "detail": "recomputed 1.567, report 1.6 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs cosine x1 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.01758, report 0.021 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs cosine x1 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 10/2, report 10/2"
+   },
+   {
+    "run": "LLM vs cosine x10 W-L-T",
+    "ok": true,
+    "detail": "recomputed 10-1-1, report 10-1-1"
+   },
+   {
+    "run": "LLM vs cosine x10 mean delta",
+    "ok": true,
+    "detail": "recomputed 1.617, report 1.6 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs cosine x10 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.00293, report 0.003 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs cosine x10 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 10/1, report 10/1"
+   },
+   {
+    "run": "LLM vs cosine x50 W-L-T",
+    "ok": true,
+    "detail": "recomputed 11-0-1, report 11-0-1"
+   },
+   {
+    "run": "LLM vs cosine x50 mean delta",
+    "ok": true,
+    "detail": "recomputed 2.033, report 2.0 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs cosine x50 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.0009766, report <0.001 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs cosine x50 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 11/0, report 11/0"
+   },
+   {
+    "run": "LLM vs TransCLIP x1 W-L-T",
+    "ok": true,
+    "detail": "recomputed 2-10-0, report 2-10-0"
+   },
+   {
+    "run": "LLM vs TransCLIP x1 mean delta",
+    "ok": true,
+    "detail": "recomputed -1.825, report -1.8 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP x1 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.04883, report 0.042 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP x1 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 2/10, report 2/10"
+   },
+   {
+    "run": "LLM vs TransCLIP x10 W-L-T",
+    "ok": true,
+    "detail": "recomputed 7-5-0, report 7-5-0"
+   },
+   {
+    "run": "LLM vs TransCLIP x10 mean delta",
+    "ok": true,
+    "detail": "recomputed 0.908, report 0.9 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP x10 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.2749, report 0.3 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP x10 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 7/4, report 7/4"
+   },
+   {
+    "run": "LLM vs TransCLIP x50 W-L-T",
+    "ok": true,
+    "detail": "recomputed 11-1-0, report 11-1-0"
+   },
+   {
+    "run": "LLM vs TransCLIP x50 mean delta",
+    "ok": true,
+    "detail": "recomputed 2.900, report 2.9 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP x50 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.0009766, report <0.001 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP x50 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 11/0, report 11/0"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x1 W-L-T",
+    "ok": true,
+    "detail": "recomputed 4-6-2, report 4-6-2"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x1 mean delta",
+    "ok": true,
+    "detail": "recomputed -0.967, report -1.0 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x1 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.6973, report 0.68 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x1 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 3/5, report 3/5"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x10 W-L-T",
+    "ok": true,
+    "detail": "recomputed 5-6-1, report 5-6-1"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x10 mean delta",
+    "ok": true,
+    "detail": "recomputed 0.433, report 0.4 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x10 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.4316, report 0.52 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x10 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 4/5, report 4/5"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x50 W-L-T",
+    "ok": true,
+    "detail": "recomputed 7-3-2, report 7-3-2"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x50 mean delta",
+    "ok": true,
+    "detail": "recomputed 1.758, report 1.7 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x50 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.02539, report 0.034 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs TransCLIP+EM x50 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 7/2, report 7/2"
+   },
+   {
+    "run": "LLM vs StatA x1 W-L-T",
+    "ok": true,
+    "detail": "recomputed 4-7-1, report 4-7-1"
+   },
+   {
+    "run": "LLM vs StatA x1 mean delta",
+    "ok": true,
+    "detail": "recomputed -1.542, report -1.5 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs StatA x1 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.376, report 0.38 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs StatA x1 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 3/6, report 3/6"
+   },
+   {
+    "run": "LLM vs StatA x10 W-L-T",
+    "ok": true,
+    "detail": "recomputed 9-2-1, report 9-2-1"
+   },
+   {
+    "run": "LLM vs StatA x10 mean delta",
+    "ok": true,
+    "detail": "recomputed 1.892, report 1.9 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs StatA x10 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.005859, report 0.007 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs StatA x10 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 9/0, report 9/0"
+   },
+   {
+    "run": "LLM vs StatA x50 W-L-T",
+    "ok": true,
+    "detail": "recomputed 11-0-1, report 11-0-1"
+   },
+   {
+    "run": "LLM vs StatA x50 mean delta",
+    "ok": true,
+    "detail": "recomputed 3.467, report 3.5 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs StatA x50 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.0009766, report <0.001 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs StatA x50 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 11/0, report 11/0"
+   },
+   {
+    "run": "LLM vs ZLaP x1 W-L-T",
+    "ok": true,
+    "detail": "recomputed 5-7-0, report 5-7-0"
+   },
+   {
+    "run": "LLM vs ZLaP x1 mean delta",
+    "ok": true,
+    "detail": "recomputed -0.258, report -0.3 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs ZLaP x1 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.7471, report 0.73 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs ZLaP x1 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 4/5, report 4/5"
+   },
+   {
+    "run": "LLM vs ZLaP x10 W-L-T",
+    "ok": true,
+    "detail": "recomputed 9-3-0, report 9-3-0"
+   },
+   {
+    "run": "LLM vs ZLaP x10 mean delta",
+    "ok": true,
+    "detail": "recomputed 2.025, report 2.0 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs ZLaP x10 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.06104, report 0.064 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs ZLaP x10 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 7/1, report 7/1"
+   },
+   {
+    "run": "LLM vs ZLaP x50 W-L-T",
+    "ok": true,
+    "detail": "recomputed 11-1-0, report 11-1-0"
+   },
+   {
+    "run": "LLM vs ZLaP x50 mean delta",
+    "ok": true,
+    "detail": "recomputed 4.325, report 4.3 (tol 0.1)"
+   },
+   {
+    "run": "LLM vs ZLaP x50 Wilcoxon",
+    "ok": true,
+    "detail": "recomputed p = 0.001465, report 0.001 (decision at 0.05)"
+   },
+   {
+    "run": "LLM vs ZLaP x50 Holm for/against",
+    "ok": true,
+    "detail": "recomputed 11/1, report 11/1"
+   },
+   {
+    "run": "50x: per-run comparisons significant for/against",
+    "ok": true,
+    "detail": "recomputed 51/3, report 51/3"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 esc50/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 2.600, report 2.7 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 esc50/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 0.900, report 0.9 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 esc50/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 1.400, report 1.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 4.900, report 4.9 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 2.200, report 2.2 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 2.400, report 2.4 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 vggsound/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 2.100, report 2.1 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 vggsound/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 1.200, report 1.3 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 vggsound/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 0.700, report 0.7 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/languagebind/1",
+    "ok": true,
+    "detail": "recomputed 1.400, report 1.4 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/languagebind/10",
+    "ok": true,
+    "detail": "recomputed 1.800, report 1.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 us8k/languagebind/50",
+    "ok": true,
+    "detail": "recomputed 2.300, report 2.3 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 1.500, report 1.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 1.600, report 1.6 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 2.100, report 2.0 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/languagebind/1",
+    "ok": true,
+    "detail": "recomputed 0.900, report 0.9 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/languagebind/10",
+    "ok": true,
+    "detail": "recomputed 1.100, report 1.2 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 imagenet/languagebind/50",
+    "ok": true,
+    "detail": "recomputed 1.500, report 1.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 0.500, report 0.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 0.700, report 0.7 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 1.300, report 1.3 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/languagebind/1",
+    "ok": true,
+    "detail": "recomputed 0.900, report 0.9 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/languagebind/10",
+    "ok": true,
+    "detail": "recomputed 1.000, report 1.0 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 places365/languagebind/50",
+    "ok": true,
+    "detail": "recomputed 1.600, report 1.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/imagebind/1",
+    "ok": true,
+    "detail": "recomputed -2.100, report -2.1 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/imagebind/10",
+    "ok": true,
+    "detail": "recomputed -0.800, report -0.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 0.000, report -0.0 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/languagebind/1",
+    "ok": true,
+    "detail": "recomputed -0.700, report -0.7 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/languagebind/10",
+    "ok": true,
+    "detail": "recomputed 0.000, report -0.0 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 kinetics400/languagebind/50",
+    "ok": true,
+    "detail": "recomputed 0.900, report 0.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/imagebind/1",
+    "ok": true,
+    "detail": "recomputed 4.500, report 4.5 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/imagebind/10",
+    "ok": true,
+    "detail": "recomputed 3.700, report 3.8 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/imagebind/50",
+    "ok": true,
+    "detail": "recomputed 4.200, report 4.2 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/languagebind/1",
+    "ok": true,
+    "detail": "recomputed 2.200, report 2.2 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/languagebind/10",
+    "ok": true,
+    "detail": "recomputed 5.700, report 5.7 (tol 0.15)"
+   },
+   {
+    "run": "Tab.19 vs Tab.18 llvip/languagebind/50",
+    "ok": true,
+    "detail": "recomputed 6.100, report 6.2 (tol 0.15)"
+   }
+  ],
+  "T5": [
+   {
+    "run": "EM: centres step at 1x",
+    "ok": true,
+    "detail": "recomputed 2.400, report 2.4 (tol 0.1)"
+   },
+   {
+    "run": "EM: centres step at 50x",
+    "ok": true,
+    "detail": "recomputed -0.700, report -0.7 (tol 0.1)"
+   },
+   {
+    "run": "EM: full minus diagonal x1",
+    "ok": true,
+    "detail": "recomputed 0.200, report 0.2 (tol 0.1)"
+   },
+   {
+    "run": "EM: full minus diagonal x10",
+    "ok": true,
+    "detail": "recomputed 0.200, report 0.2 (tol 0.1)"
+   },
+   {
+    "run": "EM: full minus diagonal x50",
+    "ok": true,
+    "detail": "recomputed 1.300, report 1.3 (tol 0.1)"
+   },
+   {
+    "run": "EM: full covariance over the EM prior at 50x",
+    "ok": true,
+    "detail": "recomputed 1.000, report 1.0 (tol 0.1)"
+   },
+   {
+    "run": "EM: whitened minus raw graph at 50x",
+    "ok": true,
+    "detail": "recomputed 0.400, report 0.4 (tol 0.1)"
+   },
+   {
+    "run": "equal sizes: pseudo-labels alone at 50x vs cosine",
+    "ok": true,
+    "detail": "recomputed -13.500, report -13.5 (tol 0.1)"
+   },
+   {
+    "run": "total over cosine, CW-Bal 1x",
+    "ok": true,
+    "detail": "recomputed 6.100, report 6.1 (tol 0.15)"
+   },
+   {
+    "run": "total over cosine, CW-Bal 50x",
+    "ok": true,
+    "detail": "recomputed -12.800, report -12.9 (tol 0.15)"
+   },
+   {
+    "run": "total over cosine, CW-EM 1x",
+    "ok": true,
+    "detail": "recomputed 2.700, report 2.6 (tol 0.15)"
+   },
+   {
+    "run": "total over cosine, CW-EM 50x",
+    "ok": true,
+    "detail": "recomputed 1.500, report 1.5 (tol 0.15)"
+   }
+  ],
+  "T6": [
+   {
+    "run": "writers: smallest cosine gain",
+    "ok": true,
+    "detail": "recomputed 5.400, report 5.4 (tol 0.1)"
+   },
+   {
+    "run": "writers: largest cosine gain",
+    "ok": true,
+    "detail": "recomputed 8.000, report 8.0 (tol 0.1)"
+   },
+   {
+    "run": "writers: smallest BindBeam gain on top",
+    "ok": true,
+    "detail": "recomputed 3.100, report 3.1 (tol 0.1)"
+   },
+   {
+    "run": "writers: largest BindBeam gain on top",
+    "ok": true,
+    "detail": "recomputed 4.000, report 4.0 (tol 0.1)"
+   },
+   {
+    "run": "writers: BindBeam gain on top at 50x (mean)",
+    "ok": true,
+    "detail": "recomputed 1.900, report 2.0 (tol 0.3)"
+   },
+   {
+    "run": "writers: largest s.d. over generations",
+    "ok": true,
+    "detail": "recomputed 2.200, report 2.2 (tol 0.1)"
+   },
+   {
+    "run": "best writer",
+    "ok": true,
+    "detail": "recomputed DeepSeek-V3, report DeepSeek-V3"
+   },
+   {
+    "run": "best writer over template cosine",
+    "ok": true,
+    "detail": "recomputed 12.000, report 12.0 (tol 0.1)"
+   }
+  ],
+  "T7": [
+   {
+    "run": "bound, rho=10, min over C",
+    "ok": true,
+    "detail": "recomputed 0.706, report 0.71 (tol 0.006)"
+   },
+   {
+    "run": "bound, rho=10, max over C",
+    "ok": true,
+    "detail": "recomputed 0.731, report 0.73 (tol 0.006)"
+   },
+   {
+    "run": "bound, rho=50, min over C",
+    "ok": true,
+    "detail": "recomputed 0.562, report 0.56 (tol 0.006)"
+   },
+   {
+    "run": "bound, rho=50, max over C",
+    "ok": true,
+    "detail": "recomputed 0.589, report 0.59 (tol 0.006)"
+   },
+   {
+    "run": "bound, C=2, rho=50",
+    "ok": true,
+    "detail": "recomputed 0.520, report 0.52 (tol 0.006)"
+   }
+  ],
+  "X": [
+   {
+    "run": "esc50/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.1 vs Tab.18 79.1"
+   },
+   {
+    "run": "esc50/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 70.5 vs Tab.18 70.5"
+   },
+   {
+    "run": "esc50/imagebind TransCLIP 1x",
+    "ok": false,
+    "detail": "Tabs.11-14 70.8 vs Tab.18 70.9"
+   },
+   {
+    "run": "esc50/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.3 vs Tab.18 68.3"
+   },
+   {
+    "run": "esc50/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 63.5 vs Tab.18 63.5"
+   },
+   {
+    "run": "esc50/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 69.1 vs Tab.18 69.1"
+   },
+   {
+    "run": "esc50/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.7 vs Tab.18 68.7"
+   },
+   {
+    "run": "esc50/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.9 vs Tab.18 68.9"
+   },
+   {
+    "run": "esc50/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 51.0 vs Tab.18 51.0"
+   },
+   {
+    "run": "esc50/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 70.7 vs Tab.18 70.7"
+   },
+   {
+    "run": "esc50/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 67.8 vs Tab.18 67.8"
+   },
+   {
+    "run": "esc50/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 69.1 vs Tab.18 69.1"
+   },
+   {
+    "run": "imagenet/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.4 vs Tab.18 80.4"
+   },
+   {
+    "run": "imagenet/imagebind CW-EM 1x",
+    "ok": false,
+    "detail": "Tabs.11-14 79.2 vs Tab.18 79.1"
+   },
+   {
+    "run": "imagenet/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.8 vs Tab.18 79.8"
+   },
+   {
+    "run": "imagenet/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.5 vs Tab.18 77.5"
+   },
+   {
+    "run": "imagenet/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 66.9 vs Tab.18 66.9"
+   },
+   {
+    "run": "imagenet/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.8 vs Tab.18 78.8"
+   },
+   {
+    "run": "imagenet/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.6 vs Tab.18 78.6"
+   },
+   {
+    "run": "imagenet/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.4 vs Tab.18 77.4"
+   },
+   {
+    "run": "imagenet/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 57.2 vs Tab.18 57.2"
+   },
+   {
+    "run": "imagenet/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.5 vs Tab.18 79.5"
+   },
+   {
+    "run": "imagenet/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.5 vs Tab.18 77.5"
+   },
+   {
+    "run": "imagenet/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.4 vs Tab.18 77.4"
+   },
+   {
+    "run": "imagenet/languagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.8 vs Tab.18 80.8"
+   },
+   {
+    "run": "imagenet/languagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.6 vs Tab.18 79.6"
+   },
+   {
+    "run": "imagenet/languagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.7 vs Tab.18 80.7"
+   },
+   {
+    "run": "imagenet/languagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.7 vs Tab.18 78.7"
+   },
+   {
+    "run": "imagenet/languagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.0 vs Tab.18 68.0"
+   },
+   {
+    "run": "imagenet/languagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.6 vs Tab.18 79.6"
+   },
+   {
+    "run": "imagenet/languagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.8 vs Tab.18 79.8"
+   },
+   {
+    "run": "imagenet/languagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.5 vs Tab.18 78.5"
+   },
+   {
+    "run": "imagenet/languagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 58.7 vs Tab.18 58.7"
+   },
+   {
+    "run": "imagenet/languagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.0 vs Tab.18 80.0"
+   },
+   {
+    "run": "imagenet/languagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.6 vs Tab.18 78.6"
+   },
+   {
+    "run": "imagenet/languagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.5 vs Tab.18 78.5"
+   },
+   {
+    "run": "kinetics400/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 60.2 vs Tab.18 60.2"
+   },
+   {
+    "run": "kinetics400/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 50.6 vs Tab.18 50.6"
+   },
+   {
+    "run": "kinetics400/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 53.5 vs Tab.18 53.5"
+   },
+   {
+    "run": "kinetics400/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 52.9 vs Tab.18 52.9"
+   },
+   {
+    "run": "kinetics400/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 52.9 vs Tab.18 52.9"
+   },
+   {
+    "run": "kinetics400/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 52.8 vs Tab.18 52.8"
+   },
+   {
+    "run": "kinetics400/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 54.6 vs Tab.18 54.6"
+   },
+   {
+    "run": "kinetics400/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 53.5 vs Tab.18 53.5"
+   },
+   {
+    "run": "kinetics400/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 49.4 vs Tab.18 49.4"
+   },
+   {
+    "run": "kinetics400/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 53.7 vs Tab.18 53.7"
+   },
+   {
+    "run": "kinetics400/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 54.8 vs Tab.18 54.8"
+   },
+   {
+    "run": "kinetics400/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 53.2 vs Tab.18 53.2"
+   },
+   {
+    "run": "kinetics400/languagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 67.0 vs Tab.18 67.0"
+   },
+   {
+    "run": "kinetics400/languagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 63.1 vs Tab.18 63.1"
+   },
+   {
+    "run": "kinetics400/languagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 64.0 vs Tab.18 64.0"
+   },
+   {
+    "run": "kinetics400/languagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 63.7 vs Tab.18 63.7"
+   },
+   {
+    "run": "kinetics400/languagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 57.3 vs Tab.18 57.3"
+   },
+   {
+    "run": "kinetics400/languagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 63.2 vs Tab.18 63.2"
+   },
+   {
+    "run": "kinetics400/languagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 62.4 vs Tab.18 62.4"
+   },
+   {
+    "run": "kinetics400/languagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 63.1 vs Tab.18 63.1"
+   },
+   {
+    "run": "kinetics400/languagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 52.4 vs Tab.18 52.4"
+   },
+   {
+    "run": "kinetics400/languagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 64.0 vs Tab.18 64.0"
+   },
+   {
+    "run": "kinetics400/languagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 62.9 vs Tab.18 62.9"
+   },
+   {
+    "run": "kinetics400/languagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 62.7 vs Tab.18 62.7"
+   },
+   {
+    "run": "llvip/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 69.0 vs Tab.18 69.0"
+   },
+   {
+    "run": "llvip/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 57.6 vs Tab.18 57.6"
+   },
+   {
+    "run": "llvip/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 90.3 vs Tab.18 90.3"
+   },
+   {
+    "run": "llvip/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 59.8 vs Tab.18 59.8"
+   },
+   {
+    "run": "llvip/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 58.8 vs Tab.18 58.8"
+   },
+   {
+    "run": "llvip/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 85.3 vs Tab.18 85.3"
+   },
+   {
+    "run": "llvip/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.0 vs Tab.18 78.0"
+   },
+   {
+    "run": "llvip/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.9 vs Tab.18 77.9"
+   },
+   {
+    "run": "llvip/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 54.2 vs Tab.18 54.2"
+   },
+   {
+    "run": "llvip/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 91.2 vs Tab.18 91.2"
+   },
+   {
+    "run": "llvip/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 69.1 vs Tab.18 69.1"
+   },
+   {
+    "run": "llvip/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 81.1 vs Tab.18 81.1"
+   },
+   {
+    "run": "llvip/languagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 89.0 vs Tab.18 89.0"
+   },
+   {
+    "run": "llvip/languagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 87.3 vs Tab.18 87.3"
+   },
+   {
+    "run": "llvip/languagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 91.0 vs Tab.18 91.0"
+   },
+   {
+    "run": "llvip/languagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 84.4 vs Tab.18 84.4"
+   },
+   {
+    "run": "llvip/languagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 58.5 vs Tab.18 58.5"
+   },
+   {
+    "run": "llvip/languagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 84.8 vs Tab.18 84.8"
+   },
+   {
+    "run": "llvip/languagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 74.0 vs Tab.18 74.0"
+   },
+   {
+    "run": "llvip/languagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.0 vs Tab.18 78.0"
+   },
+   {
+    "run": "llvip/languagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 50.9 vs Tab.18 50.9"
+   },
+   {
+    "run": "llvip/languagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 84.0 vs Tab.18 84.0"
+   },
+   {
+    "run": "llvip/languagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.9 vs Tab.18 68.9"
+   },
+   {
+    "run": "llvip/languagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 77.0 vs Tab.18 77.0"
+   },
+   {
+    "run": "places365/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.9 vs Tab.18 47.9"
+   },
+   {
+    "run": "places365/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.7 vs Tab.18 46.7"
+   },
+   {
+    "run": "places365/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.7 vs Tab.18 47.7"
+   },
+   {
+    "run": "places365/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.1 vs Tab.18 46.1"
+   },
+   {
+    "run": "places365/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 42.6 vs Tab.18 42.6"
+   },
+   {
+    "run": "places365/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.0 vs Tab.18 47.0"
+   },
+   {
+    "run": "places365/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.6 vs Tab.18 47.6"
+   },
+   {
+    "run": "places365/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.2 vs Tab.18 46.2"
+   },
+   {
+    "run": "places365/imagebind CW-Bal 50x",
+    "ok": false,
+    "detail": "Tabs.11-14 37.2 vs Tab.18 37.3"
+   },
+   {
+    "run": "places365/imagebind CW-EM 50x",
+    "ok": false,
+    "detail": "Tabs.11-14 47.8 vs Tab.18 47.7"
+   },
+   {
+    "run": "places365/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.2 vs Tab.18 47.2"
+   },
+   {
+    "run": "places365/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.3 vs Tab.18 46.3"
+   },
+   {
+    "run": "places365/languagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.1 vs Tab.18 47.1"
+   },
+   {
+    "run": "places365/languagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 45.9 vs Tab.18 45.9"
+   },
+   {
+    "run": "places365/languagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.4 vs Tab.18 46.4"
+   },
+   {
+    "run": "places365/languagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 44.8 vs Tab.18 44.8"
+   },
+   {
+    "run": "places365/languagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 42.2 vs Tab.18 42.2"
+   },
+   {
+    "run": "places365/languagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.3 vs Tab.18 46.3"
+   },
+   {
+    "run": "places365/languagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.7 vs Tab.18 46.7"
+   },
+   {
+    "run": "places365/languagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 45.0 vs Tab.18 45.0"
+   },
+   {
+    "run": "places365/languagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 37.4 vs Tab.18 37.4"
+   },
+   {
+    "run": "places365/languagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.8 vs Tab.18 46.8"
+   },
+   {
+    "run": "places365/languagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 46.0 vs Tab.18 46.0"
+   },
+   {
+    "run": "places365/languagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 45.1 vs Tab.18 45.1"
+   },
+   {
+    "run": "us8k/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 53.7 vs Tab.18 53.7"
+   },
+   {
+    "run": "us8k/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 51.7 vs Tab.18 51.7"
+   },
+   {
+    "run": "us8k/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 50.4 vs Tab.18 50.4"
+   },
+   {
+    "run": "us8k/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 48.9 vs Tab.18 48.9"
+   },
+   {
+    "run": "us8k/imagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 45.2 vs Tab.18 45.2"
+   },
+   {
+    "run": "us8k/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 49.8 vs Tab.18 49.8"
+   },
+   {
+    "run": "us8k/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 50.2 vs Tab.18 50.2"
+   },
+   {
+    "run": "us8k/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 48.4 vs Tab.18 48.4"
+   },
+   {
+    "run": "us8k/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 37.4 vs Tab.18 37.4"
+   },
+   {
+    "run": "us8k/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.1 vs Tab.18 47.1"
+   },
+   {
+    "run": "us8k/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 47.6 vs Tab.18 47.6"
+   },
+   {
+    "run": "us8k/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 45.8 vs Tab.18 45.8"
+   },
+   {
+    "run": "us8k/languagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 84.2 vs Tab.18 84.2"
+   },
+   {
+    "run": "us8k/languagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 83.2 vs Tab.18 83.2"
+   },
+   {
+    "run": "us8k/languagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 84.0 vs Tab.18 84.0"
+   },
+   {
+    "run": "us8k/languagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.2 vs Tab.18 80.2"
+   },
+   {
+    "run": "us8k/languagebind CW-Bal 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 68.6 vs Tab.18 68.6"
+   },
+   {
+    "run": "us8k/languagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 82.1 vs Tab.18 82.1"
+   },
+   {
+    "run": "us8k/languagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 82.0 vs Tab.18 82.0"
+   },
+   {
+    "run": "us8k/languagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 79.7 vs Tab.18 79.7"
+   },
+   {
+    "run": "us8k/languagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 55.3 vs Tab.18 55.3"
+   },
+   {
+    "run": "us8k/languagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 80.9 vs Tab.18 80.9"
+   },
+   {
+    "run": "us8k/languagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.3 vs Tab.18 78.3"
+   },
+   {
+    "run": "us8k/languagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 78.6 vs Tab.18 78.6"
+   },
+   {
+    "run": "vggsound/imagebind CW-Bal 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 32.2 vs Tab.18 32.2"
+   },
+   {
+    "run": "vggsound/imagebind CW-EM 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 30.0 vs Tab.18 30.0"
+   },
+   {
+    "run": "vggsound/imagebind TransCLIP 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 28.7 vs Tab.18 28.7"
+   },
+   {
+    "run": "vggsound/imagebind cosine 1x",
+    "ok": true,
+    "detail": "Tabs.11-14 27.6 vs Tab.18 27.6"
+   },
+   {
+    "run": "vggsound/imagebind CW-Bal 10x",
+    "ok": false,
+    "detail": "Tabs.11-14 28.4 vs Tab.18 28.5"
+   },
+   {
+    "run": "vggsound/imagebind CW-EM 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 28.2 vs Tab.18 28.2"
+   },
+   {
+    "run": "vggsound/imagebind TransCLIP 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 27.7 vs Tab.18 27.7"
+   },
+   {
+    "run": "vggsound/imagebind cosine 10x",
+    "ok": true,
+    "detail": "Tabs.11-14 27.1 vs Tab.18 27.1"
+   },
+   {
+    "run": "vggsound/imagebind CW-Bal 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 25.1 vs Tab.18 25.1"
+   },
+   {
+    "run": "vggsound/imagebind CW-EM 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 27.5 vs Tab.18 27.5"
+   },
+   {
+    "run": "vggsound/imagebind TransCLIP 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 27.5 vs Tab.18 27.5"
+   },
+   {
+    "run": "vggsound/imagebind cosine 50x",
+    "ok": true,
+    "detail": "Tabs.11-14 26.7 vs Tab.18 26.7"
+   }
+  ]
+ },
+ "claims": {
+  "T1": [
+   "Balanced: BindBeam-Bal improves 20 of 21 encoder-benchmark pairs, +4.0 on average (+6.2 emergent, +3.1 direct).",
+   "recompute Fig. 3 gains and means from balanced_pairs.csv",
+   "statistical"
+  ],
+  "T2": [
+   "Imbalance, template anchors: the Table 2 / Table 10 means and runs-below-cosine counts.",
+   "recompute from template_runs.csv (16 runs, 3 groups)",
+   "deterministic"
+  ],
+  "T3": [
+   "At 50x BindBeam leads TransCLIP 11-5 and ties TransCLIP+EM 9-6-1 (Wilcoxon p = 0.42).",
+   "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with Tabs. 11-13",
+   "statistical"
+  ],
+  "T4": [
+   "LLM anchors: BindBeam is the only method never below cosine at 50x; 51 of 60 per-run comparisons favour it.",
+   "recompute Table 17 (LLM rows) from delta_llm.csv; deltas agree with Table 18",
+   "statistical"
+  ],
+  "T5": [
+   "Ablation: re-estimated centres give the balanced gain, the full covariance the 50x gain, whitening the graph +0.4.",
+   "recompute the steps quoted in the text from ablation.csv",
+   "deterministic"
+  ],
+  "T6": [
+   "Anchors written by four open LLMs: +5.4 to +8.0 for cosine, BindBeam +3.1 to +4.0 on top of every writer.",
+   "recompute from writers.csv",
+   "deterministic"
+  ],
+  "T7": [
+   "Proposition 1: balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
+   "evaluate the bound for C in {10, 50, 309, 1000} and C = 2",
+   "deterministic"
+  ],
+  "X": [
+   "Cross-table consistency of the paper's per-run numbers (informational).",
+   "compare the same cell where two tables report it",
+   "deterministic"
+  ]
+ }
+}

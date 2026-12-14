@@ -51,6 +51,83 @@ environment, smoke, tables and CPU configurations, a deterministic trace that re
 whose gate is recomputed from the evidence.
 \end{abstract}
 
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+% ---- (a) anchor gap
+\begin{scope}
+\fill[cEM!12,rotate around={30:(2.2,1.3)}] (2.2,1.3) ellipse (0.95 and 0.5);
+\foreach \p in {(1.7,1.0),(2.0,1.5),(2.5,1.4),(2.8,1.7),(1.9,1.1),(2.4,1.0),(2.6,1.9),(2.1,1.3)}
+  \fill[cEM!80!black] \p circle (1.4pt);
+\draw[->,thick] (0,0) -- (2.2,1.3) node[pos=1.0,below right,font=\scriptsize] {$\bmu_c$};
+\draw[->,thick,cTC] (0,0) -- (0.9,2.35) node[above,font=\scriptsize] {$\tv_c$};
+\draw[cBal] (0.85,0.5) arc[start angle=30.6,end angle=69,radius=0.99];
+\node[cBal,font=\scriptsize,align=center] at (0.15,1.55) {anchor\\gap};
+\fill (0,0) circle (1pt);
+\node[font=\small] at (1.4,-0.6) {(a) anchor gap};
+\end{scope}
+% ---- (b) stretched noise
+\begin{scope}[xshift=4.6cm,yshift=1.1cm]
+\fill[cTC!12,rotate around={40:(-0.7,0)}] (-0.7,0) ellipse (1.35 and 0.32);
+\fill[cZL!14,rotate around={40:(0.7,0)}] (0.7,0) ellipse (1.35 and 0.32);
+\draw[densely dotted,thick] (0,-1.4) -- (0,1.4);
+\node[font=\scriptsize,above] at (0,1.35) {cosine boundary};
+\node[font=\small] at (-0.7,0) {$+$};
+\node[font=\small] at (0.7,0) {$+$};
+\foreach \p in {(-1.2,-0.45),(-0.4,0.2),(-0.9,-0.1),(-1.5,-0.7)} \fill[cTC] \p circle (1.4pt);
+\foreach \p in {(1.2,0.45),(0.4,-0.2),(0.9,0.1),(1.5,0.7)} \fill[cZL] \p circle (1.4pt);
+\fill[cTC] (0.15,0.65) circle (1.4pt); \draw[cBal,thick] (0.15,0.65) circle (4pt);
+\fill[cZL] (-0.15,-0.65) circle (1.4pt); \draw[cBal,thick] (-0.15,-0.65) circle (4pt);
+\draw[<->,gray] (-1.75,-0.95) -- (-1.15,-0.45);
+\node[font=\scriptsize,gray] at (-1.75,-1.2) {nuisance};
+\node[font=\small] at (0,-1.7) {(b) stretched noise};
+\end{scope}
+% ---- (c) whitening
+\begin{scope}[xshift=8.6cm,yshift=1.1cm]
+\fill[cTC!12,rotate around={40:(0,0)}] (0,0) ellipse (1.15 and 0.3);
+\draw[cTC!70,rotate around={40:(0,0)}] (0,0) ellipse (1.15 and 0.3);
+\node[font=\small] at (0,0) {$+$};
+\node[font=\scriptsize] at (0,-1.2) {raw: $\Sw$};
+\draw[->,thick] (1.0,0) -- (1.9,0) node[midway,above,font=\scriptsize] {$\Sh^{-1/2}$};
+\fill[cTC!12] (2.65,0) circle (0.55); \draw[cTC!70] (2.65,0) circle (0.55);
+\node[font=\small] at (2.65,0) {$+$};
+\node[font=\scriptsize] at (2.65,-1.2) {whitened: $\I$};
+\node[font=\small] at (1.3,-1.7) {(c) whitening};
+\end{scope}
+% ---- (d) k-NN smoothing in the whitened space
+\begin{scope}[xshift=14.1cm,yshift=1.1cm]
+\node[circle,draw=black,fill=cBal!20,inner sep=1.2pt,font=\scriptsize] (i) at (0,0) {$i$};
+\node[circle,fill=cTC,inner sep=2pt] (n1) at (-1.2,0.6) {};
+\node[circle,fill=cTC,inner sep=2pt] (n2) at (1.1,0.75) {};
+\node[circle,fill=cTC,inner sep=2pt] (n3) at (-0.9,-0.75) {};
+\draw[thick,cTC!70] (i) -- (n1); \draw[thick,cTC!70] (i) -- (n2); \draw[thick,cTC!70] (i) -- (n3);
+\node[font=\tiny,above] at (n1.north) {0.90};
+\node[font=\tiny,above] at (n2.north) {0.80};
+\node[font=\tiny,left] at (n3.west) {0.85};
+\node[circle,fill=cZL,inner sep=2pt] (n4) at (1.45,-0.6) {};
+\draw[dashed,gray] (i) -- (n4);
+\node[font=\tiny,gray,align=center,right] at (n4.east) {cat: not\\a neighbor};
+\node[font=\tiny,cBal,align=center] at (0.05,1.45) {before: $P_0(\mathrm{dog}){=}0.45$ $\to$ cat (wrong)};
+\node[font=\tiny,cEM,align=center] at (0.05,-1.3) {after: $P(\mathrm{dog}){=}0.65$ $\to$ dog (correct)};
+\node[font=\small] at (0.05,-1.7) {(d) $k$-NN smoothing};
+\end{scope}
+\end{tikzpicture}
+\caption{Why cosine fails in a binding space and what BindBeam does about it (schematic). (a) The text
+anchor $\tv_c$ points away from the class center $\bmu_c$; the angle between them
+is the anchor gap. (b) Within-class spread is stretched along one nuisance
+direction. Even with anchors placed exactly at the class centers ($+$), the
+cosine boundary (dotted) misclassifies the circled points. (c) Whitening by
+$\Sh^{-1/2}$ makes the within-class spread round, so that a shift along the
+nuisance direction counts no more than any other shift. (d) Label propagation on
+a $k$-nearest-neighbor graph built in the whitened space fixes borderline inputs:
+input $i$ starts with $P_0(\mathrm{dog})=0.45$ and is labeled cat; its whitened
+neighbors have dog probabilities 0.90, 0.80, and 0.85, and one propagation step
+with $\alpha=0.5$ and equal edge weights gives $0.5\cdot0.45+0.5\cdot0.85=0.65$.
+A cat input that is close along the nuisance direction is not among its whitened
+neighbors.}
+\label{fig:assumptions}
+\end{figure*}
+
 % =====================================================================
 \section{Introduction}
 Audio and text can share an embedding space without placing a class's text anchor near the center of its audio
@@ -71,7 +148,7 @@ BindBeam's design draws on signal detection, where a receiver estimates signal d
 correlated interference when constructing its decision rule~\cite{vanveen}. It starts from fixed text-anchor scores;
 expectation--maximization (EM) estimates class frequencies and produces soft assignments~\cite{saerens}; these
 determine class centers and a shrunk full covariance; a linear discriminant replaces cosine; and class probabilities
-are propagated on a neighbor graph in whitened space (Alg.~\ref{alg:bb}). BindBeam-Bal enforces equal assignment mass
+are propagated on a neighbor graph in whitened space (Fig.~\ref{fig:assumptions}, Alg.~\ref{alg:bb}). BindBeam-Bal enforces equal assignment mass
 instead. Both leave the encoders unchanged.
 
 \textbf{Contributions.} (1) A diagnostic showing that the two assumptions behind cosine (well-aimed anchors, isotropic
@@ -219,7 +296,7 @@ $-$1.4 (LanguageBind).
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=5.3cm,xbar,bar width=3.3pt,bar shift=0pt,xmin=-2.5,xmax=12.5,ymin=0.3,ymax=21.7,
+\begin{axis}[width=0.96\columnwidth,height=5.3cm,xbar,bar width=3.3pt,bar shift=0pt,xmin=-2.5,xmax=12.5,ymin=0.3,ymax=21.7,
   ytick={1,...,21},tick label style={font=\tiny},label style={font=\scriptsize},
   yticklabels={AudioSet$^\ddagger$ LB,P365 IB,P365 SigLIP,IN-1k LB,IN-1k SigLIP,P365 LB,P365 CLIP,IN-1k IB,IN-1k CLIP,
    AudioSet$^\ddagger$ IB,K400 LB,US8K LB,ESC-50 CLAP-G,LLVIP LB,VGGSound IB,ESC-10 IB,US8K IB,ESC-50 CLAP-H,K400 IB,LLVIP IB,ESC-50 IB},
@@ -231,8 +308,8 @@ $-$1.4 (LanguageBind).
   \addlegendentry{emergent, via images (mean +6.2, $n{=}6$)}
 \end{axis}
 \end{tikzpicture}
-\caption{Every balanced benchmark we ran, sorted by gain. $^\ddagger$mAP (multi-label); the single loss is multi-label.
-Per-run values: \code{artifacts/paper/balanced\_pairs.csv}.}
+\caption{Every balanced benchmark we ran, sorted by gain. $^\ddagger$AudioSet, mAP (multi-label), has the only loss.
+Per-run values are cached in the repository.}
 \label{fig:bal}
 \end{figure}
 
@@ -335,12 +412,13 @@ gain moves by at most 0.6 points and never changes sign.
 The objective of the system is that every number above can be re-derived on a CPU, and that a reader can tell which
 claims are backed by which evidence. Table~\ref{tab:profiles} lists the three configurations; each is run by
 \code{python scripts/run\_config.py config/<profile>.yaml} in a Python 3.12 environment installed from a hash-pinned
-lockfile (\code{requirements.lock}: NumPy, SciPy, PyYAML, pytest).
+lockfile (\code{requirements.lock}: NumPy, SciPy, PyYAML, pytest). Figure~\ref{fig:system} shows the dataflow and
+Table~\ref{tab:claims} the status of every claim.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{2.6pt}
-\caption{Configurations, measured on a 2-core CPU (\code{experiments/compute.json}). Gate from
-\code{experiments/receipt.json}.}
+\caption{Configurations on a 2-core CPU. Time and peak RSS from \code{compute.json}, gate from
+\code{receipt.json} (both in \code{experiments/}).}
 \label{tab:profiles}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.15cm}rrl@{}}
 \toprule
@@ -348,7 +426,57 @@ Profile & Inputs and checks & time & RSS & gate\\
 \midrule
 \code{smoke} & synthetic bundle (\code{cache\_smoke}); C1--C4, F3, F4; replay of all \SmokeTrace{} fits & \SmokeTime{}\,s & \SmokeRSS{}\,MB & \SmokeGate\\
 \code{tables} & per-run results (\code{artifacts/paper}); \TablesChecks{} checks T1--T7 & \TablesTime{}\,s & \TablesRSS{}\,MB & \TablesGate\\
-\code{cpu} & pinned embeddings (\code{cache/MANIFEST.json}); R, C1, C2 gated & 1--2\,h & -- & \CpuGate\\
+\code{cpu} & pinned embeddings (\code{cache/} \code{MANIFEST.json}); R, C1, C2 gated & 1--2\,h & -- & \CpuGate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\tiny,>=Stealth,x=1cm,y=1cm,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=0.55cm,minimum width=1.55cm,inner sep=1.5pt},
+  data/.style={box,fill=cTC!10},proc/.style={box,fill=cEM!12},chk/.style={box,fill=cZL!15}]
+\newcommand{\cc}[1]{{\ttfamily #1}}
+\node[data] (lock) at (0,2.2) {\cc{requirements.lock}\\hash-pinned env};
+\node[data] (cfg) at (1.9,2.2) {\cc{config/*.yaml}\\smoke, tables, cpu};
+\node[data] (cache) at (5.6,2.2) {cached inputs\\SHA-256 pinned};
+\node[proc] (run) at (1.9,1.1) {\cc{run\_config.py}\\fixed BLAS threads};
+\node[proc] (pp) at (5.6,1.1) {\cc{predict\_part}\\one code path};
+\node[data] (comp) at (0,0) {\cc{compute.json}\\time, peak RSS};
+\node[chk] (ver) at (1.9,0) {\cc{verify.py}\\claim checks};
+\node[chk] (rep) at (3.75,0) {\cc{replay.py}\\bit-exact};
+\node[data] (tr) at (5.6,0) {\cc{trace.jsonl}\\+ predictions};
+\node[chk] (rec) at (2.8,-1.15) {\cc{receipt.json}\\gate: act / request / refuse};
+\node[chk] (val) at (5.6,-1.15) {\cc{validate\_receipt}\\\cc{--strict}};
+\draw[->] (lock) -- (run); \draw[->] (cfg) -- (run); \draw[->] (cache) -- (pp);
+\draw[->] (run) -- (pp); \draw[->] (pp) -- (tr); \draw[->] (tr) -- (rep);
+\draw[->] (rep.north) -- node[left,pos=0.55]{re-exec.} (pp.south west);
+\draw[->] (run) -- (comp); \draw[->] (run) -- (ver);
+\draw[->] (comp) -- (rec); \draw[->] (ver) -- (rec); \draw[->] (rep) -- (rec); \draw[->] (rec) -- (val);
+\draw[->,dashed] (val) -- node[right]{re-hash} (tr);
+\end{tikzpicture}
+\caption{The reproducible system. Every fit goes through one traced function; the replay re-executes it; the receipt
+binds claims, hashes and compute, and its gate is recomputed by the validator.}
+\label{fig:system}
+\end{figure}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Claims, their checkers and their status. Synthetic: smoke profile (receipt). Real: the paper's runs
+(13 balanced, 16 imbalanced); F3 and F4 have not yet been run on real data.}
+\label{tab:claims}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.25cm}cc@{}}
+\toprule
+& Claim (checker \code{verify.py}) & Synth. & Real\\
+\midrule
+C1 & BindBeam-Bal $>$ cosine, every balanced run & pass & 13/13\\
+C2 & BindBeam-Bal $<$ cosine at 50$\times$ (expected failure) & pass & 16/16\\
+C3 & BindBeam $\ge$ cosine $-$0.5 at 10$\times$, 50$\times$ & pass & 31/32\\
+C4 & label-free policy $\ge$ cosine $-$0.5 & pass & fails\\
+F3 & LLM gain specific (shuffled, random words) & pass & --\\
+F4 & inductive split still beats cosine & pass & --\\
+T1--T7 & report statistics follow from per-run results (\code{paper\_stats.py}) & -- & \TablesChecks/\TablesChecks\\
 \bottomrule
 \end{tabular}
 \end{table}

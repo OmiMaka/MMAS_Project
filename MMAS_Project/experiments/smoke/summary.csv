@@ -1,0 +1,14 @@
+dataset,encoder,split,method,anchor,balanced_top1,IR10_top1,IR10_sd_top1,IR50_top1,IR50_sd_top1,balanced_mrec,IR10_mrec,IR10_sd_mrec,IR50_mrec,IR50_sd_mrec
+synthetic,imagebind,dev,cosine,T,60.67,61.47,1.16,61.38,1.43,60.67,61.54,2.14,60.22,6.27
+synthetic,imagebind,dev,WO+P,T,99.92,76.44,0.26,58.73,1.3,99.92,85.66,1.31,72.6,6.77
+synthetic,imagebind,dev,PA-WO+P,T,99.33,97.78,0.55,88.15,1.08,99.33,98.2,0.25,87.28,4.95
+synthetic,imagebind,dev,EM-WO+P,T,96.0,91.96,0.35,87.72,2.65,96.0,93.13,0.91,84.4,4.53
+synthetic,imagebind,dev,cosine,T+D,72.17,71.79,1.48,70.05,1.43,72.17,72.8,0.9,68.22,4.61
+synthetic,imagebind,dev,WO+P,T+D,100.0,78.93,0.78,61.27,0.9,100.0,89.27,0.7,80.84,4.22
+synthetic,imagebind,dev,PA-WO+P,T+D,99.25,98.2,0.2,92.49,1.65,99.25,98.7,0.35,93.18,4.56
+synthetic,imagebind,dev,EM-WO+P,T+D,97.67,95.91,0.71,91.11,0.78,97.67,96.79,0.94,89.71,6.41
+synthetic,imagebind,dev,cosine,T+D:audio_sensor,70.33,70.69,1.22,70.26,0.79,70.33,70.17,2.35,68.45,4.77
+synthetic,imagebind,dev,EM-WO+P,T+D:audio_sensor,98.75,96.88,0.17,92.7,2.3,98.75,97.37,0.42,88.89,5.77
+synthetic,imagebind,dev,cosine,T+D:scene,68.33,68.61,1.19,67.51,1.52,68.33,69.54,1.88,67.47,7.69
+synthetic,imagebind,dev,EM-WO+P,T+D:scene,95.67,93.14,0.95,89.74,0.75,95.67,94.1,1.42,87.27,7.66
+synthetic,imagebind,dev,policy,auto,100.0,95.91,0.71,91.11,0.78,100.0,96.79,0.94,89.71,6.41

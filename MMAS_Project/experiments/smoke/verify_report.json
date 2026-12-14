@@ -1,0 +1,106 @@
+{
+ "status": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "R": null,
+  "F3": true,
+  "F4": true
+ },
+ "verdict": "undecided (held-out C1, C3 or C4 not yet run)",
+ "checks": {
+  "C1": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "[dev] WO+P 99.92 vs cosine 60.67"
+   }
+  ],
+  "C2": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 58.73 vs cosine 61.38"
+   }
+  ],
+  "C3": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 91.96 vs cosine 61.47"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 87.72 vs cosine 61.38"
+   }
+  ],
+  "C4": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 100.00 vs cosine 60.67"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 95.91 vs cosine 61.47"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 91.11 vs cosine 61.38"
+   }
+  ],
+  "R": [],
+  "F3": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "balanced: LLM gain +1.67 vs T+D:shuffled gain -51.75"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR10: LLM gain +3.95 vs T+D:shuffled gain -47.47"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR50: LLM gain +3.39 vs T+D:shuffled gain -46.56"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "balanced: LLM gain +1.67 vs T+D:random gain -13.50"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR10: LLM gain +3.95 vs T+D:random gain -19.61"
+   },
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "IR50: LLM gain +3.39 vs T+D:random gain -23.92"
+   }
+  ],
+  "F4": [
+   {
+    "run": "synthetic/imagebind",
+    "ok": true,
+    "detail": "inductive WO 98.67 vs cosine 61.56 (transductive WO 98.44)"
+   }
+  ]
+ },
+ "policy": {
+  "ratio_thr": 2.0,
+  "agree_thr": 0.0,
+  "estimator": "wo",
+  "calibrated_on": [
+   "synthetic/imagebind"
+  ],
+  "calibration_metric": "top1"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "ratio_thr": 2.0,
+ "agree_thr": 0.0,
+ "estimator": "wo",
+ "calibrated_on": [
+  "synthetic/imagebind"
+ ],
+ "calibration_metric": "top1"
+}

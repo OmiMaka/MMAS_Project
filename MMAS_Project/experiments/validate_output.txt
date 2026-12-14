@@ -1,0 +1,3 @@
+[smoke] gate = act; claims: C1=pass*, C2=pass*, C3=pass*, C4=pass*, R=no_data, F3=pass*, F4=pass*  (* gated)
+[tables] gate = act; claims: T1=pass*, T2=pass*, T3=pass*, T4=pass*, T5=pass*, T6=pass*, T7=pass*, X=fail  (* gated)
+RECEIPT VALID

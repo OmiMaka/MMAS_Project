@@ -1,0 +1,9 @@
+{
+ "trace": "experiments/smoke/trace.jsonl",
+ "trace_lines": 161,
+ "checked": 161,
+ "stride": 1,
+ "mode": "re-executed",
+ "mismatches": [],
+ "passed": true
+}

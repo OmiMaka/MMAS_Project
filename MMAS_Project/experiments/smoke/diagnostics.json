@@ -1,0 +1,9 @@
+{
+ "synthetic/imagebind": {
+  "anchor_gap_mean": 0.6799810196642209,
+  "anchor_gap_min": 0.6010470617566459,
+  "anchor_gap_max": 0.7868916373473382,
+  "anisotropy": 398.41430015457735,
+  "misaimed_fraction": 0.0
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "schema": "mmas-receipt/1",
+ "updated_utc": "2026-12-14T23:46:27+00:00",
+ "project": "BindBeam: re-aiming zero-shot classifiers in multimodal binding spaces",
+ "repository": {
+  "url": "https://github.com/OmiMaka/MMAS_Project",
+  "path_in_repo": "MMAS_Project",
+  "commit": "f4a0c4ca9e4ce31c6dce38ba5c0558c7c95ff6c8",
+  "branch": "final-submission",
+  "tracked_files_modified": []
+ },
+ "environment": {
+  "lockfile": "requirements.lock",
+  "lockfile_sha256": "17df15b6a79b419aa4c03ebb0a3e3143f3c7ad61f14022bde41ed0259c9fd4e5",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "device": "cpu",
+  "compute_record": "experiments/compute.json"
+ },
+ "profiles": {
+  "smoke": {
+   "profile": "smoke",
+   "description": "Synthetic end-to-end run of diagnose, evaluate, failure, calibrate, report, verify and replay.",
+   "scope": "Synthetic data with both failure modes built in. Supports claims about the code, not about real encoders.",
+   "config": "config/smoke.yaml",
+   "config_sha256": "e7585206697034c5a195c9e2e324b101f132ccf5851fe178f1f4e17dfda98dfe",
+   "compute": {
+    "finished_utc": "2026-12-14T23:46:26+00:00",
+    "wall_time_s": 3.32,
+    "peak_rss_mb": 76.9,
+    "threads": 1,
+    "cpu_count": 2,
+    "all_steps_ok": true
+   },
+   "evidence_missing": false,
+   "inputs": {
+    "cache_smoke/synthetic_imagebind.npz": "96e226d06ce361883f655d13abd3a5682b693fcb21cf51803cd6d9b49016c4ef",
+    "cache_smoke/synthetic_imagebind_desc.npz": "84acb47f1b4367feed148a1fc3807530c541dc109305e69d46b0b96c1a87d1b5",
+    "cache_smoke/synthetic_imagebind_desc_random.npz": "74cd1e6d3851d29b26c56784777aac781712808bac7c9b3d9fe26728fa437cdd",
+    "configs/runs_synthetic.json": "9821de96fbd1e40363f8b208b4cb8dba547328415ddc53a56f5a6ef47f0bfa80"
+   },
+   "claims": [
+    {
+     "claim_id": "C1",
+     "text": "BindBeam-Bal (code: WO+P) beats reproduced cosine on every balanced run.",
+     "obligation": "balanced top-1 of 'WO+P | T' > 'cosine | T' on every eval_*.json",
+     "checker_kind": "deterministic",
+     "checker": "experiments/smoke/verify_report.json#status.C1",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 1,
+     "checks_total": 1,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "C2",
+     "text": "BindBeam-Bal falls below cosine under 50x class imbalance (expected failure F1).",
+     "obligation": "IR50 top-1 of 'WO+P | T' < 'cosine | T' on every run",
+     "checker_kind": "deterministic",
+     "checker": "experiments/smoke/verify_report.json#status.C2",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 1,
+     "checks_total": 1,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "C3",
+     "text": "BindBeam (code: EM-WO+P) is never more than 0.5 points below cosine at 10x or 50x imbalance.",
+     "obligation": "IR10 and IR50 top-1 of 'EM-WO+P | T' >= cosine - 0.5 on every run",
+     "checker_kind": "statistical",
+     "checker": "experiments/smoke/verify_report.json#status.C3",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 2,
+     "checks_total": 2,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "C4",
+     "text": "The label-free policy is never more than 0.5 points below cosine (balanced, 10x, 50x).",
+     "obligation": "policy choice looked up from the computed variants, >= cosine - 0.5",
+     "checker_kind": "statistical",
+     "checker": "experiments/smoke/verify_report.json#status.C4",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 3,
+     "checks_total": 3,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "R",
+     "text": "The cached bundles reproduce the balanced cosine and BindBeam-Bal numbers of Table 1.",
+     "obligation": "balanced top-1 within 0.1 of configs/expected.json",
+     "checker_kind": "deterministic",
+     "checker": "experiments/smoke/verify_report.json#status.R",
+     "status": "no_data",
+     "gated": false,
+     "checks_passed": 0,
+     "checks_total": 0,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "F3",
+     "text": "The LLM-description gain is specific: shuffled and random-word descriptions gain less.",
+     "obligation": "gain of 'F3 | EM-WO+P | T+D' over T exceeds the gain of each control, every condition",
+     "checker_kind": "statistical",
+     "checker": "experiments/smoke/verify_report.json#status.F3",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 6,
+     "checks_total": 6,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "F4",
+     "text": "The gain survives an inductive split: mu_c and Sigma fitted on half A beat cosine on half B.",
+     "obligation": "'F4 | WO inductive A->B' > 'F4 | cosine | B', balanced",
+     "checker_kind": "statistical",
+     "checker": "experiments/smoke/verify_report.json#status.F4",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 1,
+     "checks_total": 1,
+     "failed_checks": []
+    }
+   ],
+   "hypothesis_verdict": "undecided (held-out C1, C3 or C4 not yet run)",
+   "replay": {
+    "trace": "experiments/smoke/trace.jsonl",
+    "trace_sha256": "18793aa63f1e66cd23dc980ade94ca71b129ac6a668cda90d5d242cdd9cf66de",
+    "trace_lines": 161,
+    "checked": 161,
+    "stride": 1,
+    "mode": "re-executed",
+    "passed": true,
+    "mismatches": 0
+   },
+   "artifacts": {
+    "experiments/smoke/diagnostics.json": "92ca44f583fbfed02da17f308188fb41ace6f5335aca7462b30ede979ce3c74c",
+    "experiments/smoke/eval_synthetic_imagebind.json": "d35aef3d29e2dd52d7d48a154a44d7b85c6b8db54fdacf1f04fc3712ab126502",
+    "experiments/smoke/failure_synthetic_imagebind.json": "f06eb32e43590a1e5af2fcc2622d9c0ffccbd24548b52fd5f9b188313be25104",
+    "experiments/smoke/policy.json": "3a3e760bae62aac5f13cf88145095015a4779a904ab5ae701c940a644946db72",
+    "experiments/smoke/predictions/eval_synthetic_imagebind.npz": "9b7e4aa4a2978cef47ae0511806d162896b3e9e2f273651180b1b8bd8ff4d1b9",
+    "experiments/smoke/predictions/failure_synthetic_imagebind.npz": "24266fcdccb1ee8d6de9d309ba9717edd0f577e984476e4e9d5e8959ee86403a",
+    "experiments/smoke/replay_report.json": "d7c54ab1e8b12970819f96ed0ef09907238d37d824f44699ff3df69499b3813b",
+    "experiments/smoke/summary.csv": "b506dd448b1631faf9f46f28e84cd2e34706712c07d552688debae8937a39de9",
+    "experiments/smoke/tables.md": "ab886e51462fbae435231c8b556789a50a3b319620d8f1527c6f6f0f55574e8f",
+    "experiments/smoke/trace.jsonl": "18793aa63f1e66cd23dc980ade94ca71b129ac6a668cda90d5d242cdd9cf66de",
+    "experiments/smoke/verify_report.json": "35b4eff0a837a730fd001748fa7b5e6939569b941703269951b9fee3a88b397f"
+   },
+   "gate": {
+    "outcome": "act",
+    "gated_claims": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "F3",
+     "F4"
+    ],
+    "reasons": [
+     "all gated claims passed (C1, C2, C3, C4, F3, F4); steps ok; replay bit-exact"
+    ]
+   }
+  },
+  "tables": {
+   "profile": "tables",
+   "description": "Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.",
+   "scope": "Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.",
+   "config": "config/tables.yaml",
+   "config_sha256": "c80e2de348cf8dc64085d5cbd2c45f918863ea623c6e7d7e42fb3c8308abb117",
+   "compute": {
+    "finished_utc": "2026-12-14T23:46:27+00:00",
+    "wall_time_s": 0.69,
+    "peak_rss_mb": 106.6,
+    "threads": 1,
+    "cpu_count": 2,
+    "all_steps_ok": true
+   },
+   "evidence_missing": false,
+   "inputs": {
+    "artifacts/paper/README.md": "542330b9a011e20e96cb39ad6f60a160489927824fab1a789fb12d8354878497",
+    "artifacts/paper/ablation.csv": "4d14244c6fc94501dfe996284cdea2541cc2a5e764d2a210bfa31c34d0cf3aee",
+    "artifacts/paper/balanced_pairs.csv": "c6fe54f14d603282c082b1238775d390e8e0e4d4b1cca24fc7563357d8e84b7f",
+    "artifacts/paper/delta50_template.csv": "4a5f7bc76ee41e4b551c48ede02bd3ac2b5f9ce1d904d9917ab6c67b3448979d",
+    "artifacts/paper/delta_llm.csv": "be8ff27ba3132a84bf6635eb2e432e16ec849257521113f1831f42ee51571331",
+    "artifacts/paper/expected.json": "fccdf94e3dca68368986b56f4b81ab96aa9091d92844cc51528dd8dd22cc38ae",
+    "artifacts/paper/llm_runs.csv": "b17f32853f098a0bdf7281e91522e07311c3a9e9067c330b3b91f55811e4b507",
+    "artifacts/paper/template_runs.csv": "16d860206fcb31f3a05f35c76d0388ec94ee237a58841195d460880ad2c77c49",
+    "artifacts/paper/writers.csv": "06d4a576e50cabed60a5a66f6bf46b53706d32b58f62123ba59d3167ed1c8989"
+   },
+   "claims": [
+    {
+     "claim_id": "T1",
+     "text": "Balanced: BindBeam-Bal improves 20 of 21 encoder-benchmark pairs, +4.0 on average (+6.2 emergent, +3.1 direct).",
+     "obligation": "recompute Fig. 3 gains and means from balanced_pairs.csv",
+     "checker_kind": "statistical",
+     "checker": "experiments/tables/paper_stats.json#status.T1",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 28,
+     "checks_total": 28,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T2",
+     "text": "Imbalance, template anchors: the Table 2 / Table 10 means and runs-below-cosine counts.",
+     "obligation": "recompute from template_runs.csv (16 runs, 3 groups)",
+     "checker_kind": "deterministic",
+     "checker": "experiments/tables/paper_stats.json#status.T2",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 72,
+     "checks_total": 72,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T3",
+     "text": "At 50x BindBeam leads TransCLIP 11-5 and ties TransCLIP+EM 9-6-1 (Wilcoxon p = 0.42).",
+     "obligation": "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with Tabs. 11-13",
+     "checker_kind": "statistical",
+     "checker": "experiments/tables/paper_stats.json#status.T3",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 34,
+     "checks_total": 34,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T4",
+     "text": "LLM anchors: BindBeam is the only method never below cosine at 50x; 51 of 60 per-run comparisons favour it.",
+     "obligation": "recompute Table 17 (LLM rows) from delta_llm.csv; deltas agree with Table 18",
+     "checker_kind": "statistical",
+     "checker": "experiments/tables/paper_stats.json#status.T4",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 97,
+     "checks_total": 97,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T5",
+     "text": "Ablation: re-estimated centres give the balanced gain, the full covariance the 50x gain, whitening the graph +0.4.",
+     "obligation": "recompute the steps quoted in the text from ablation.csv",
+     "checker_kind": "deterministic",
+     "checker": "experiments/tables/paper_stats.json#status.T5",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 12,
+     "checks_total": 12,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T6",
+     "text": "Anchors written by four open LLMs: +5.4 to +8.0 for cosine, BindBeam +3.1 to +4.0 on top of every writer.",
+     "obligation": "recompute from writers.csv",
+     "checker_kind": "deterministic",
+     "checker": "experiments/tables/paper_stats.json#status.T6",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 8,
+     "checks_total": 8,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "T7",
+     "text": "Proposition 1: balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
+     "obligation": "evaluate the bound for C in {10, 50, 309, 1000} and C = 2",
+     "checker_kind": "deterministic",
+     "checker": "experiments/tables/paper_stats.json#status.T7",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 5,
+     "checks_total": 5,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "X",
+     "text": "Cross-table consistency of the paper's per-run numbers (informational).",
+     "obligation": "compare the same cell where two tables report it",
+     "checker_kind": "deterministic",
+     "checker": "experiments/tables/paper_stats.json#status.X",
+     "status": "fail",
+     "gated": false,
+     "checks_passed": 139,
+     "checks_total": 144,
+     "failed_checks": [
+      "esc50/imagebind TransCLIP 1x: Tabs.11-14 70.8 vs Tab.18 70.9",
+      "imagenet/imagebind CW-EM 1x: Tabs.11-14 79.2 vs Tab.18 79.1",
+      "places365/imagebind CW-Bal 50x: Tabs.11-14 37.2 vs Tab.18 37.3",
+      "places365/imagebind CW-EM 50x: Tabs.11-14 47.8 vs Tab.18 47.7",
+      "vggsound/imagebind CW-Bal 10x: Tabs.11-14 28.4 vs Tab.18 28.5"
+     ]
+    }
+   ],
+   "hypothesis_verdict": "every recomputed statistic matches the report",
+   "replay": null,
+   "artifacts": {
+    "experiments/tables/paper_stats.json": "2ee34fd96e924a8bfd08003d9b033a60776a688ea14da57282538f857f60cc26"
+   },
+   "gate": {
+    "outcome": "act",
+    "gated_claims": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "T6",
+     "T7"
+    ],
+    "reasons": [
+     "all gated claims passed (T1, T2, T3, T4, T5, T6, T7); steps ok"
+    ]
+   }
+  }
+ }
+}
