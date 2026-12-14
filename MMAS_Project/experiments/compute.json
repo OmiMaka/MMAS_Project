@@ -3,7 +3,7 @@
   "smoke": {
    "profile": "smoke",
    "config": "config/smoke.yaml",
-   "finished_utc": "2026-12-14T23:46:26+00:00",
+   "finished_utc": "2026-12-14T23:50:31+00:00",
    "device": "cpu",
    "threads": 1,
    "cpu_count": 2,
@@ -15,64 +15,64 @@
     "scipy": "1.18.1",
     "yaml": "6.0.4"
    },
-   "wall_time_s": 3.32,
-   "peak_rss_mb": 76.9,
+   "wall_time_s": 3.42,
+   "peak_rss_mb": 75.6,
    "steps": [
     {
      "step": "synthesize",
      "command": "python scripts/make_synthetic.py --out cache_smoke --C 20 --D 64 --n 60 --seed 0",
      "exit_code": 0,
-     "wall_time_s": 0.11,
-     "peak_rss_mb": 38.7
+     "wall_time_s": 0.12,
+     "peak_rss_mb": 37.9
     },
     {
      "step": "diagnose",
      "command": "python scripts/run_experiments.py diagnose --runs configs/runs_synthetic.json --cache cache_smoke --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
-     "wall_time_s": 0.1,
-     "peak_rss_mb": 37.8
+     "wall_time_s": 0.12,
+     "peak_rss_mb": 37.1
     },
     {
      "step": "evaluate",
      "command": "python scripts/run_experiments.py evaluate --runs configs/runs_synthetic.json --cache cache_smoke --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
-     "wall_time_s": 1.02,
-     "peak_rss_mb": 76.9
+     "wall_time_s": 1.05,
+     "peak_rss_mb": 75.6
     },
     {
      "step": "failure",
      "command": "python scripts/run_experiments.py failure --runs configs/runs_synthetic.json --cache cache_smoke --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
-     "wall_time_s": 0.75,
-     "peak_rss_mb": 76.4
+     "wall_time_s": 0.74,
+     "peak_rss_mb": 75.2
     },
     {
      "step": "calibrate",
      "command": "python scripts/run_experiments.py calibrate --runs configs/runs_synthetic.json --cache cache_smoke --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
      "wall_time_s": 0.08,
-     "peak_rss_mb": 31.2
+     "peak_rss_mb": 30.7
     },
     {
      "step": "report",
      "command": "python scripts/run_experiments.py report --runs configs/runs_synthetic.json --cache cache_smoke --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
      "wall_time_s": 0.08,
-     "peak_rss_mb": 31.3
+     "peak_rss_mb": 30.9
     },
     {
      "step": "verify",
      "command": "python verify.py --results experiments/smoke --policy experiments/smoke/policy.json",
      "exit_code": 0,
-     "wall_time_s": 0.07,
-     "peak_rss_mb": 27.2
+     "wall_time_s": 0.08,
+     "peak_rss_mb": 26.7
     },
     {
      "step": "replay",
      "command": "python scripts/replay.py experiments/smoke/trace.jsonl --runs configs/runs_synthetic.json --cache cache_smoke --stride 1",
      "exit_code": 0,
-     "wall_time_s": 1.11,
-     "peak_rss_mb": 76.5
+     "wall_time_s": 1.14,
+     "peak_rss_mb": 75.2
     }
    ],
    "all_steps_ok": true,
@@ -89,7 +89,7 @@
   "tables": {
    "profile": "tables",
    "config": "config/tables.yaml",
-   "finished_utc": "2026-12-14T23:46:27+00:00",
+   "finished_utc": "2026-12-14T23:50:32+00:00",
    "device": "cpu",
    "threads": 1,
    "cpu_count": 2,
@@ -101,15 +101,15 @@
     "scipy": "1.18.1",
     "yaml": "6.0.4"
    },
-   "wall_time_s": 0.69,
-   "peak_rss_mb": 106.6,
+   "wall_time_s": 0.8,
+   "peak_rss_mb": 102.0,
    "steps": [
     {
      "step": "paper_stats",
      "command": "python scripts/paper_stats.py --tables artifacts/paper --expected artifacts/paper/expected.json --out experiments/tables",
      "exit_code": 0,
-     "wall_time_s": 0.69,
-     "peak_rss_mb": 106.6
+     "wall_time_s": 0.8,
+     "peak_rss_mb": 102.0
     }
    ],
    "all_steps_ok": true,

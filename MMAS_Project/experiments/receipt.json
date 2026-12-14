@@ -1,13 +1,20 @@
 {
  "schema": "mmas-receipt/1",
- "updated_utc": "2026-12-14T23:46:27+00:00",
+ "updated_utc": "2026-12-14T23:50:32+00:00",
  "project": "BindBeam: re-aiming zero-shot classifiers in multimodal binding spaces",
  "repository": {
   "url": "https://github.com/OmiMaka/MMAS_Project",
   "path_in_repo": "MMAS_Project",
-  "commit": "f4a0c4ca9e4ce31c6dce38ba5c0558c7c95ff6c8",
+  "commit": "bad0c0b522f134d8b207486074e48210380c76ea",
   "branch": "final-submission",
-  "tracked_files_modified": []
+  "tracked_files_modified": [
+   "MAS_Project/experiments/compute.json",
+   "MMAS_Project/experiments/pytest_output.txt",
+   "MMAS_Project/experiments/receipt.json",
+   "MMAS_Project/experiments/smoke/eval_synthetic_imagebind.json",
+   "MMAS_Project/experiments/smoke/failure_synthetic_imagebind.json",
+   "MMAS_Project/experiments/smoke/trace.jsonl"
+  ]
  },
  "environment": {
   "lockfile": "requirements.lock",
@@ -23,11 +30,11 @@
    "description": "Synthetic end-to-end run of diagnose, evaluate, failure, calibrate, report, verify and replay.",
    "scope": "Synthetic data with both failure modes built in. Supports claims about the code, not about real encoders.",
    "config": "config/smoke.yaml",
-   "config_sha256": "e7585206697034c5a195c9e2e324b101f132ccf5851fe178f1f4e17dfda98dfe",
+   "config_sha256": "4250ff2f73a584fb33e0064d8e79c8128d39c8c80b74ed63e25d1ce962d108cf",
    "compute": {
-    "finished_utc": "2026-12-14T23:46:26+00:00",
-    "wall_time_s": 3.32,
-    "peak_rss_mb": 76.9,
+    "finished_utc": "2026-12-14T23:50:31+00:00",
+    "wall_time_s": 3.42,
+    "peak_rss_mb": 75.6,
     "threads": 1,
     "cpu_count": 2,
     "all_steps_ok": true
@@ -128,7 +135,7 @@
    "hypothesis_verdict": "undecided (held-out C1, C3 or C4 not yet run)",
    "replay": {
     "trace": "experiments/smoke/trace.jsonl",
-    "trace_sha256": "18793aa63f1e66cd23dc980ade94ca71b129ac6a668cda90d5d242cdd9cf66de",
+    "trace_sha256": "5c31b507344f1a4fc56f0315aaca3ed674bf5540ec22247a8dcef21a94117354",
     "trace_lines": 161,
     "checked": 161,
     "stride": 1,
@@ -138,15 +145,15 @@
    },
    "artifacts": {
     "experiments/smoke/diagnostics.json": "92ca44f583fbfed02da17f308188fb41ace6f5335aca7462b30ede979ce3c74c",
-    "experiments/smoke/eval_synthetic_imagebind.json": "d35aef3d29e2dd52d7d48a154a44d7b85c6b8db54fdacf1f04fc3712ab126502",
-    "experiments/smoke/failure_synthetic_imagebind.json": "f06eb32e43590a1e5af2fcc2622d9c0ffccbd24548b52fd5f9b188313be25104",
+    "experiments/smoke/eval_synthetic_imagebind.json": "bc3482dc86da21e725b4252f390b0215760c1937d7fd040e9abdc974a58dffaa",
+    "experiments/smoke/failure_synthetic_imagebind.json": "a6c2e6da6a2e5152d7979c3cba48437e5222dcefd69d067dd98fb3a3a9953cdb",
     "experiments/smoke/policy.json": "3a3e760bae62aac5f13cf88145095015a4779a904ab5ae701c940a644946db72",
     "experiments/smoke/predictions/eval_synthetic_imagebind.npz": "9b7e4aa4a2978cef47ae0511806d162896b3e9e2f273651180b1b8bd8ff4d1b9",
     "experiments/smoke/predictions/failure_synthetic_imagebind.npz": "24266fcdccb1ee8d6de9d309ba9717edd0f577e984476e4e9d5e8959ee86403a",
     "experiments/smoke/replay_report.json": "d7c54ab1e8b12970819f96ed0ef09907238d37d824f44699ff3df69499b3813b",
     "experiments/smoke/summary.csv": "b506dd448b1631faf9f46f28e84cd2e34706712c07d552688debae8937a39de9",
     "experiments/smoke/tables.md": "ab886e51462fbae435231c8b556789a50a3b319620d8f1527c6f6f0f55574e8f",
-    "experiments/smoke/trace.jsonl": "18793aa63f1e66cd23dc980ade94ca71b129ac6a668cda90d5d242cdd9cf66de",
+    "experiments/smoke/trace.jsonl": "5c31b507344f1a4fc56f0315aaca3ed674bf5540ec22247a8dcef21a94117354",
     "experiments/smoke/verify_report.json": "35b4eff0a837a730fd001748fa7b5e6939569b941703269951b9fee3a88b397f"
    },
    "gate": {
@@ -169,11 +176,11 @@
    "description": "Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.",
    "scope": "Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.",
    "config": "config/tables.yaml",
-   "config_sha256": "c80e2de348cf8dc64085d5cbd2c45f918863ea623c6e7d7e42fb3c8308abb117",
+   "config_sha256": "2b00b8afe76cab898461c308247896105b876d5df2da775b00135a2ed845c064",
    "compute": {
-    "finished_utc": "2026-12-14T23:46:27+00:00",
-    "wall_time_s": 0.69,
-    "peak_rss_mb": 106.6,
+    "finished_utc": "2026-12-14T23:50:32+00:00",
+    "wall_time_s": 0.8,
+    "peak_rss_mb": 102.0,
     "threads": 1,
     "cpu_count": 2,
     "all_steps_ok": true
