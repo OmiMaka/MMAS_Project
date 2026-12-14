@@ -93,10 +93,11 @@ def main():
 
     mode = "offline (saved predictions)" if a.offline else "re-executed"
     report = {"trace": os.path.relpath(a.trace, ROOT), "trace_lines": len(trace), "checked": checked,
-              "stride": a.stride, "mode": mode, "mismatches": problems, "passed": not problems and checked > 0,
-              "seconds": round(time.time() - t0, 1)}
+              "stride": a.stride, "mode": mode, "mismatches": problems, "passed": not problems and checked > 0}
+    # no wall time in the report: re-running the replay must rewrite identical bytes (timing is in compute.json)
     json.dump(report, open(os.path.join(tdir, "replay_report.json"), "w"), indent=1)
-    print(f"replay ({mode}): {checked} of {len(trace)} trace lines checked, {len(problems)} mismatch(es)")
+    print(f"replay ({mode}): {checked} of {len(trace)} trace lines checked, {len(problems)} mismatch(es), "
+          f"{time.time() - t0:.1f} s")
     for msg in problems[:20]:
         print("  MISMATCH", msg)
     print("REPLAY " + ("PASSED" if report["passed"] else "FAILED"))
