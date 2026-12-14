@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+# Large cached embeddings: published as release assets, pinned in cache/MANIFEST.json (see cache/README.md)
+cache/*.npz
+cache/*.pt
+!cache/MANIFEST.json
+# Outputs of ad-hoc runs with the default paths (the submitted evidence lives in experiments/)
+results/
+results_smoke/
+_baselines/
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+*.tmp
+*.tmp.npz
+*.part

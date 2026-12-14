@@ -36,3 +36,14 @@ def anisotropy(Z, y):
     R = Z - np.stack([Z[y == c].mean(0) for c in range(y.max() + 1)])[y]
     lam = np.clip(np.linalg.eigvalsh(R.T @ R / len(R)), 0, None)
     return float(lam[-1] / max(np.median(lam), 1e-300))
+
+
+def misaimed_fraction(Z, y, T):
+    """Share of classes whose text anchor has a higher cosine with another class centre than with its own.
+    For such a class, cosine misclassifies even an input lying exactly at its own centre."""
+    C = len(T)
+    mu = unit(np.stack([Z[y == c].mean(0) for c in range(C)]))
+    G = T @ mu.T                                   # G[c, j] = cos(t_c, mu_j)
+    own = np.diag(G).copy()
+    np.fill_diagonal(G, -np.inf)
+    return float(np.mean(G.max(1) > own))

@@ -1,0 +1,25 @@
+# Tables configuration: re-derive every aggregate statistic the report quotes from the cached per-run
+# results in artifacts/paper/ (means over runs, runs below cosine, wins-losses-ties, sign and Wilcoxon
+# tests, ablation steps, LLM-writer gains, the Proposition 1 bound). CPU only, a few seconds, no downloads.
+#
+#   python scripts/run_config.py config/tables.yaml
+#
+# This checks that the report's numbers follow from the per-run results. Re-deriving the per-run results
+# themselves from embeddings is config/cpu.yaml.
+
+name: tables
+description: Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.
+scope: Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.
+
+threads: 1
+
+paths:
+  tables: artifacts/paper
+  expected: artifacts/paper/expected.json
+  results: experiments/tables
+
+report_file: paper_stats.json
+steps: [paper_stats]
+
+# X (cross-table consistency) is informational: the paper prints five cells 0.1 apart in two tables.
+expect_pass: [T1, T2, T3, T4, T5, T6, T7]

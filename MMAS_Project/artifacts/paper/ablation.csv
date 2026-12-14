@@ -1,0 +1,15 @@
+sigma,graph,prior,x1,x10,x50
+none,none,equal,57.7,49.6,41.5
+I,none,equal,59.3,47.6,39.1
+diag,none,equal,60.0,47.9,39.2
+full,none,equal,61.2,49.0,39.8
+full,raw,equal,61.9,51.1,41.8
+diag,whitened,equal,60.9,50.1,41.1
+full,whitened,equal,62.3,51.5,42.2
+none,none,em,55.0,55.2,54.9
+I,none,em,57.4,55.9,54.2
+diag,none,em,58.0,56.5,54.6
+full,none,em,58.2,56.7,55.9
+full,raw,em,58.4,57.0,56.1
+diag,whitened,em,58.4,56.8,54.9
+full,whitened,em,58.9,57.3,56.5

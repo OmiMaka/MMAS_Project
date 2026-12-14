@@ -1,0 +1,194 @@
+{
+ "_comment": "Filled in by scripts/export_cache.py (sha256 = content hash of the arrays, url = where the file can be downloaded). Until every entry has a sha256, config/cpu.yaml stops at its fetch step with request_evidence.",
+ "files": {
+  "esc10_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "esc10/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "esc10_imagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "esc10/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "esc10_imagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "esc10/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "esc50_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "esc50/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "esc50_imagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "esc50/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "esc50_imagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "esc50/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "imagenet_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "imagenet/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "imagenet_languagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "imagenet/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "kinetics400_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "kinetics400/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "kinetics400_languagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "kinetics400/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "llvip/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_imagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "llvip/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_imagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "llvip/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_languagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "llvip/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_languagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "llvip/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "llvip_languagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "llvip/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "places365_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "places365/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "places365_languagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "places365/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "us8k/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_imagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "us8k/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_imagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "us8k/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_languagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "us8k/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_languagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "us8k/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "us8k_languagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "us8k/languagebind",
+   "sha256": null,
+   "url": null
+  },
+  "vggsound_imagebind.npz": {
+   "bytes": null,
+   "kind": "bundle",
+   "run": "vggsound/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "vggsound_imagebind_desc.npz": {
+   "bytes": null,
+   "kind": "desc",
+   "run": "vggsound/imagebind",
+   "sha256": null,
+   "url": null
+  },
+  "vggsound_imagebind_desc_random.npz": {
+   "bytes": null,
+   "kind": "desc_random",
+   "run": "vggsound/imagebind",
+   "sha256": null,
+   "url": null
+  }
+ }
+}

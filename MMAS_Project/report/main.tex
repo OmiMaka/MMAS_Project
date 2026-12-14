@@ -1,0 +1,421 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+% Final project report. Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Every system number (runtimes, trace lines, tests) is \input from numbers.tex, written by make_numbers.py
+% from experiments/compute.json, experiments/receipt.json and the replay / pytest outputs.
+\usepackage[letterpaper,top=1in,bottom=1in,left=0.8125in,right=0.8125in,columnsep=0.3125in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,array}
+\usepackage[table]{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{algorithm,algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\newcommand{\z}{\mathbf{z}}\newcommand{\tv}{\mathbf{t}}\newcommand{\bmu}{\bm{\mu}}
+\newcommand{\Sw}{\bm{\Sigma}_W}\newcommand{\Sh}{\hat{\bm{\Sigma}}}\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\I}{\mathbf{I}}\newcommand{\lbar}{\bar\lambda}
+\DeclareMathOperator*{\argmax}{arg\,max}\DeclareMathOperator{\tr}{tr}
+\newcommand{\etal}{et~al.}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\definecolor{cCos}{RGB}{110,110,110}\definecolor{cTC}{RGB}{31,119,180}\definecolor{cZL}{RGB}{214,120,20}
+\definecolor{cBal}{RGB}{200,40,40}\definecolor{cEM}{RGB}{20,140,70}\definecolor{cEmerg}{RGB}{120,60,160}
+\input{numbers}
+
+\title{\vspace{-0.6cm}\textbf{BindBeam: Re-Aiming Zero-Shot Classifiers in Multimodal Binding Spaces}\vspace{-0.2cm}}
+\author{Omikumar Bhavinkumar Makadia\\ {\small ECE / WINLAB, Rutgers University \quad Graduate track \quad
+\href{https://github.com/OmiMaka/MMAS_Project}{github.com/OmiMaka/MMAS\_Project}}}
+\date{\vspace{-0.9cm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pretrained zero-shot classifiers use text anchors as class directions, even when those anchors poorly reflect the
+geometry of input embeddings. Across three ImageBind audio benchmarks, 20--49\% of anchors are closer by cosine to
+another class center than to their own, while within-class covariance is strongly anisotropic. We introduce
+BindBeam, a full-covariance transductive classifier that adapts class scoring and neighborhood structure to an
+unlabeled test batch without updating the pretrained encoders. Starting from anchor scores, BindBeam estimates class
+frequencies and soft assignments, fits class centers and a shrunk full shared covariance, replaces cosine scoring
+with a linear discriminant, and propagates predictions over a neighbor graph in whitened space. At 50$\times$ class
+imbalance with template anchors, BindBeam improves on cosine in all 16 tested configurations (64.9\% vs.\ 63.4\% mean
+top-1). BindBeam-Bal, which assigns equal class mass, improves on cosine in 20 of 21 balanced pairs across four
+modalities, by 4.0 points on average. Every number is reproducible on a CPU: the repository ships a hash-pinned
+environment, smoke, tables and CPU configurations, a deterministic trace that replays bit-exactly, and a receipt
+whose gate is recomputed from the evidence.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Audio and text can share an embedding space without placing a class's text anchor near the center of its audio
+recordings. Yet pretrained zero-shot classifiers use these anchors to assign classes by cosine similarity. Given a
+unit input embedding $\z$ and a unit text anchor $\tv_c$ for each class $c$, the classifier predicts
+$\hat y=\argmax_c\tv_c^\top\z$. ImageBind~\cite{imagebind} aligns audio through an image encoder whose weights remain
+fixed during training; LanguageBind~\cite{languagebind} aligns audio directly with language. Despite these different
+alignment paths, both follow CLIP~\cite{clip} and use the same cosine rule. We examine whether this rule accounts for
+the geometry of the resulting spaces.
+
+We measure anchor correspondence and within-class variation using labeled audio embeddings. In ImageBind, 20\% of
+anchors on ESC-50 and UrbanSound8K, and 49\% on VGGSound, have higher cosine similarity to another class center than
+to their own; LanguageBind has none on UrbanSound8K. The largest eigenvalue of the shared within-class covariance
+$\Sw$ is roughly 1,000 to 20,000 times the median. These measurements motivate fitting class centers and weighting
+directions through covariance-aware classification.
+
+BindBeam's design draws on signal detection, where a receiver estimates signal directions and accounts for
+correlated interference when constructing its decision rule~\cite{vanveen}. It starts from fixed text-anchor scores;
+expectation--maximization (EM) estimates class frequencies and produces soft assignments~\cite{saerens}; these
+determine class centers and a shrunk full covariance; a linear discriminant replaces cosine; and class probabilities
+are propagated on a neighbor graph in whitened space (Alg.~\ref{alg:bb}). BindBeam-Bal enforces equal assignment mass
+instead. Both leave the encoders unchanged.
+
+\textbf{Contributions.} (1) A diagnostic showing that the two assumptions behind cosine (well-aimed anchors, isotropic
+noise) fail, most where text alignment is emergent. (2) A label-free classifier, with a variant for unknown class
+sizes, evaluated on six encoders, five modalities and three imbalance levels against eight label-free baselines.
+(3) A reproducible system (Sec.~\ref{sec:system}): every prediction passes through one traced code path, every run
+replays bit-exactly, and a receipt binds each claim to a checker, hashed evidence and a recomputed gate.
+
+% =====================================================================
+\section{Related Work}
+Prior work on zero-shot classification in a binding space changes the embeddings, the anchors, the rule, or the
+class prior. UniBind~\cite{unibind} recenters the space on LLM-written descriptions, OmniBind~\cite{omnibind} fuses
+pretrained spaces and GRAM~\cite{gram} trains with the volume spanned by the modality vectors; the modality
+gap~\cite{modalitygap} is usually treated as a defect for training to remove. All are still classified by cosine.
+LLM-written class descriptions improve CLIP~\cite{menon,cupl}, although part of the gain survives random
+words~\cite{waffle}; we use descriptions as a starting point for the rule, not a replacement for it.
+Transductive methods fit the unlabeled batch: ZLaP~\cite{zlap} propagates labels over a raw-space neighbor
+graph~\cite{zhou}, TransCLIP~\cite{transclip} fits a Gaussian mixture with a shared \emph{diagonal} covariance,
+Martin \etal~\cite{martin} cluster zero-shot probabilities with a Dirichlet mixture, and GDA~\cite{gda} fits the
+shared-covariance discriminant to \emph{labeled} few-shot CLIP features. A diagonal covariance cannot whiten a
+nuisance direction that mixes coordinates, and MOON's~\cite{moon} von Mises--Fisher components are isotropic, the
+round noise our spectra rule out. Online test-time adaptation~\cite{tpt,tda} updates one input at a time; we study the
+batch setting. For prior shift, OTTER~\cite{otter} needs the target label distribution, FROLIC~\cite{frolic}
+estimates a logit adjustment, and StatA~\cite{stata} regularizes for batches with few classes. Correcting a prior
+does not move the anchors; in BindBeam the EM posteriors are the pseudo-labels from which centers and covariance are
+rebuilt. The MVDR beamformer~\cite{vanveen} weights an array by the inverse interference covariance; an estimate needs
+about $2D$ snapshots~\cite{reed}, and diagonal loading~\cite{carlson} lowers that requirement.
+
+% =====================================================================
+\section{Why Cosine Falls Short}\label{sec:why}
+Write $\z=\bmu_y+\mathbf n$, the center of its class plus within-class noise with covariance $\Sw$. For Gaussian noise
+shared by all classes, the optimal rule is the linear discriminant
+\begin{equation}
+s_c(\z)=\bmu_c^\top\Sw^{-1}\z-\tfrac12\bmu_c^\top\Sw^{-1}\bmu_c .\label{eq:lda}
+\end{equation}
+Setting $\Sw=\I$ and $\bmu_c=\tv_c$ gives $\tv_c^\top\z-\tfrac12$, i.e.\ cosine. Cosine is optimal only if (i)
+$\tv_c\propto\bmu_c$ and (ii) $\Sw\propto\I$. For this section only, we use test labels to check both
+(Fig.~\ref{fig:diag}). The mean $\cos(\tv_c,\bmu_c)$ is only 0.27--0.34, the modality gap~\cite{modalitygap}. In
+ImageBind, 20\%, 20\% and 49\% of ESC-50, UrbanSound8K and VGGSound classes have an anchor closer to another class's
+center; for these, cosine misclassifies an input sitting exactly at its own center, and nothing done to the input
+can fix it. ImageBind's audio never saw text, and an alignment that emerges through a third modality need not target
+the classes. The ratio $\lambda_{\max}/\lambda_{\mathrm{median}}$ of $\Sw$ is 19,400, 11,800 and 6,800 for ImageBind
+and 1,000 for LanguageBind: a displacement along the top direction is thousands of times less surprising than along a
+typical one, yet cosine charges both the same. Three predictions follow: replacing anchors and metric should help
+broadly, most where alignment is emergent; better anchors and a better rule should add rather than substitute; and
+the gain should grow with the number of unlabeled inputs, because a $D\times D$ covariance is estimated from them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=A,width=0.55\columnwidth,height=3.6cm,ybar,bar width=8pt,ymin=0,ymax=60,
+  symbolic x coords={ESC50 IB,US8K IB,VGGS IB,US8K LB},xtick=data,
+  x tick label style={rotate=30,anchor=east,font=\scriptsize},tick label style={font=\scriptsize},
+  ylabel={\scriptsize misaimed anchors (\%)},nodes near coords,nodes near coords style={font=\tiny},
+  title={\scriptsize (a) anchor closer to another center},title style={yshift=-5pt}]
+  \addplot[fill=cEmerg!55,draw=cEmerg] coordinates {(ESC50 IB,20)(US8K IB,20)(VGGS IB,49)(US8K LB,0)};
+\end{axis}
+\begin{axis}[at={(A.east)},anchor=west,xshift=26pt,width=0.55\columnwidth,height=3.6cm,ybar,bar width=8pt,
+  ymode=log,ymin=300,ymax=60000,log origin=infty,
+  symbolic x coords={ESC50 IB,US8K IB,VGGS IB,US8K LB},xtick=data,
+  x tick label style={rotate=30,anchor=east,font=\scriptsize},tick label style={font=\scriptsize},
+  ylabel={\scriptsize $\lambda_{\max}/\lambda_{\mathrm{med}}$ of $\bm\Sigma_W$},
+  title={\scriptsize (b) anisotropic noise},title style={yshift=-5pt}]
+  \addplot[fill=cTC!55,draw=cTC] coordinates {(ESC50 IB,19400)(US8K IB,11800)(VGGS IB,6800)(US8K LB,1000)};
+\end{axis}
+\end{tikzpicture}
+\caption{Text anchors are misaimed and the noise is anisotropic, most where alignment with text is emergent
+(ImageBind audio). Measured with labels (\code{run\_experiments.py diagnose}).}
+\label{fig:diag}
+\end{figure}
+
+% =====================================================================
+\section{BindBeam}\label{sec:method}
+\textbf{A receiver view.} The class is a transmitted symbol, the encoder an unknown channel mapping it to $\bmu_y$,
+and $\z$ what the receiver observes in interference $\Sw$. Scoring $\z$ against $\tv_c$ is a matched filter for a
+nominal steering vector. A receiver without pilots estimates the channel from its own tentative decisions: here the
+anchors make the tentative decisions, the centers are re-estimated from them, and the anchors are discarded. The
+detector in colored noise whitens and then matches, $\mathbf R^{-1}\mathbf a$ with $\mathbf R=\Sw$, $\mathbf a=\bmu_c$;
+$\mathbf R$ must be the interference alone, hence within-class scatter and pseudo-labels.
+
+\textbf{The covariance score.} Given unlabeled embeddings $\{\z_i\}_{i=1}^N$ and soft pseudo-labels
+$\Q\in\mathbb R^{N\times C}$ (rows sum to one), we estimate
+\begin{equation}
+\bmu_c=\frac{\sum_iQ_{ic}\z_i}{\sum_iQ_{ic}},\quad \Sw=\frac1N\sum_{i,c}Q_{ic}(\z_i-\bmu_c)(\z_i-\bmu_c)^\top ,\label{eq:fit}
+\end{equation}
+load the diagonal~\cite{carlson,ledoitwolf}, $\Sh=(1-\gamma)\Sw+\gamma\lbar\I$ with $\lbar=\tr\Sw/D$, and score
+with~\eqref{eq:lda} using $\Sh$. Shrinkage keeps the eigenvectors and moves each eigenvalue toward the mean, so no
+eigenvalue reaches zero although $\Sw$ has rank at most $N-C$; at $\gamma=0.1$ no direction weighs more than
+$1/(\gamma\lbar)$ and $\kappa(\Sh)\le1+9\lambda_{\max}/\lbar$. At $\gamma=1$ the score is cosine-like with re-estimated
+centers.
+
+\textbf{Pseudo-labels.} Everything in~\eqref{eq:fit} depends on $\Q$, and $\Q$ on a belief about class sizes.
+BindBeam-Bal balances the columns of $\exp(S/\varepsilon)$, $S_{ic}=\tv_c^\top\z_i$, with Sinkhorn
+iterations~\cite{cuturi} ($\varepsilon=0.02$), so every class receives $N/C$ of the mass. BindBeam estimates the
+priors by the EM recursion for prior shift~\cite{saerens},
+\begin{equation}
+Q_{ic}\propto\pi_c\exp(S_{ic}/\tau),\qquad \pi_c\leftarrow\tfrac1N\textstyle\sum_iQ_{ic},\label{eq:em}
+\end{equation}
+iterated to convergence ($\tau=0.01$); its log-likelihood is concave in $\bm\pi$, so the fixed point is the global
+maximum. The prior enters only through $\Q$:~\eqref{eq:lda} carries no $\log\pi_c$ term. With balanced pseudo-labels,
+the fraction of mass on the true classes is at most $1-\mathrm{TV}(\mathbf p,\mathbf 1/C)$ for \emph{any} scores
+(Proposition~1 of the paper): 0.71--0.73 at 10$\times$ and 0.56--0.59 at 50$\times$ for our class counts.
+Algorithm~\ref{alg:bb} uses one configuration for every encoder, dataset and imbalance level; the constants were set
+on ESC-50 and VGGSound with ImageBind and frozen before any other run. Nothing is initialized at random, so the output
+is a deterministic function of embeddings and anchors, which Sec.~\ref{sec:system} exploits.
+
+\begin{algorithm}[t]
+\caption{BindBeam (\code{EM-WO+P}). BindBeam-Bal (\code{WO+P}) replaces steps 2 and 4 by Sinkhorn balancing.}
+\label{alg:bb}\small
+\begin{algorithmic}[1]
+\Require embeddings $\{\z_i\}$, anchors $\{\tv_c\}$; $\gamma{=}0.1,\tau{=}0.01,k{=}10,\alpha{=}0.5$
+\State $S_{ic}\gets\tv_c^\top\z_i$ \Comment{anchor scores}
+\State $\Q\gets$ EM posteriors with priors $\bm\pi$, Eq.~\eqref{eq:em}
+\State $\bmu_c,\Sw\gets$ Eq.~\eqref{eq:fit};\ $\Sh\gets(1-\gamma)\Sw+\gamma\lbar\I$
+\State $P_0\gets\mathrm{softmax}(s(\z_i)/(0.1\,\sigma_s))$, $s_c$ from Eq.~\eqref{eq:lda} with $\Sh$
+\State $W\gets k$-NN graph on re-normalized $\Sh^{-1/2}(\z_i-\bar\z)$, weights $\cos^3$
+\State \textbf{repeat} 10 times: $P\gets(1-\alpha)P_0+\alpha WP$
+\State \Return $\hat y_i=\argmax_cP_{ic}$
+\end{algorithmic}
+\end{algorithm}
+
+% =====================================================================
+\section{Experiments}\label{sec:exp}
+\textbf{Setup.} Six released encoders: ImageBind-huge and LanguageBind with their own templates, and, trained against
+text, CLIP ViT-L/14~\cite{clip}, SigLIP So400m~\cite{siglip} and two CLAP checkpoints~\cite{clap}. Benchmarks: audio
+ESC-50/ESC-10~\cite{esc}, UrbanSound8K~\cite{us8k}, VGGSound~\cite{vggsound} and multi-label AudioSet; image
+ImageNet-1k~\cite{imagenet} and Places365~\cite{places}; video a 3,998-clip stratified subset of
+Kinetics-400~\cite{kinetics}; thermal LLVIP~\cite{llvip}; and, with natural class sizes, NYU-D depth and FLIR.
+Labels are used only to score. An anchor can also be the normalized sum of the template prototype and the mean
+embedding of about 20 LLM-written descriptions per class from two role prompts; Llama-3.3 70B~\cite{llama} wrote them
+three independent times (temperature 0.7, none selected). TransCLIP, ZLaP and StatA run with their authors' code and
+default zero-shot settings; OTTER with a uniform prior and with our EM prior; EM on cosine scores alone; and
+TransCLIP given our EM prior. Imbalanced test sets decay class sizes geometrically to a largest-to-smallest ratio of
+10 or 50, redrawn with three seeds; all methods see the same subsamples. Within a run we use McNemar's exact
+test~\cite{mcnemar}, Holm-corrected~\cite{holm}; across runs, wins--losses--ties, the sign test and the Wilcoxon test.
+
+\textbf{Balanced test sets.} Figure~\ref{fig:bal} shows all 21 balanced pairs with BindBeam-Bal, whose assumption
+matches the data. Our cosine re-runs are within 3 points of every published number except ImageBind on LLVIP (3.6
+lower). The score improves 20 of 21 pairs by +4.0 on average ($p<10^{-4}$, sign test); each of the 19 single-label
+gains is significant on its own test set, and on average 21\% of cosine's errors are removed. The six pairs whose
+text alignment is emergent gain +6.2, the fifteen direct pairs +3.1, as the first prediction requires. AudioSet clips
+carry several labels, which breaks the one-symbol-per-input model of~\eqref{eq:lda}: mAP moves by +3.2 (ImageBind) and
+$-$1.4 (LanguageBind).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=5.3cm,xbar,bar width=3.3pt,bar shift=0pt,xmin=-2.5,xmax=12.5,ymin=0.3,ymax=21.7,
+  ytick={1,...,21},tick label style={font=\tiny},label style={font=\scriptsize},
+  yticklabels={AudioSet$^\ddagger$ LB,P365 IB,P365 SigLIP,IN-1k LB,IN-1k SigLIP,P365 LB,P365 CLIP,IN-1k IB,IN-1k CLIP,
+   AudioSet$^\ddagger$ IB,K400 LB,US8K LB,ESC-50 CLAP-G,LLVIP LB,VGGSound IB,ESC-10 IB,US8K IB,ESC-50 CLAP-H,K400 IB,LLVIP IB,ESC-50 IB},
+  xlabel={gain of BindBeam-Bal over cosine, balanced (points)},xmajorgrids,grid style={gray!20},
+  legend style={font=\tiny,at={(0.98,0.03)},anchor=south east,draw=none,fill=white,fill opacity=0.85,text opacity=1}]
+  \addplot[fill=cTC!60,draw=cTC] coordinates {(-1.4,1)(1.8,2)(1.9,3)(2.1,4)(2.1,5)(2.4,6)(2.6,7)(2.9,8)(3.0,9)(3.3,11)(4.1,12)(4.4,13)(4.6,14)(5.5,18)(7.4,19)};
+  \addlegendentry{direct text alignment (mean +3.1, $n{=}15$)}
+  \addplot[fill=cEmerg!70,draw=cEmerg] coordinates {(3.2,10)(4.7,15)(4.8,16)(4.8,17)(9.2,20)(10.8,21)};
+  \addlegendentry{emergent, via images (mean +6.2, $n{=}6$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Every balanced benchmark we ran, sorted by gain. $^\ddagger$mAP (multi-label); the single loss is multi-label.
+Per-run values: \code{artifacts/paper/balanced\_pairs.csv}.}
+\label{fig:bal}
+\end{figure}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\caption{Ten label-free methods under class imbalance, template anchors. Mean top-1 (\%) over 16 runs; at 50$\times$:
+runs below cosine, BindBeam's wins--losses--ties against the method and the Wilcoxon $p$.}
+\label{tab:imb}
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+Method & 1$\times$ & 10$\times$ & 50$\times$ & $<$cos & W--L--T & $p$\\
+\midrule
+Cosine & 63.7 & 63.6 & 63.4 & -- & 16--0--0 & $<$.001\\
+\multicolumn{7}{@{}l}{\emph{assume equal class sizes}}\\
+OTTER, uniform~\cite{otter} & 65.3 & 51.9 & 42.9 & 16 & 16--0--0 & $<$.001\\
+BindBeam-Bal & \textbf{67.7} & 57.1 & 49.3 & 16 & 16--0--0 & $<$.001\\
+\multicolumn{7}{@{}l}{\emph{no class-size model}}\\
+ZLaP~\cite{zlap} & 65.8 & 64.4 & 62.4 & 12 & 15--1--0 & $<$.001\\
+TransCLIP~\cite{transclip} & 65.7 & \textbf{64.9} & 64.0 & 3 & 11--5--0 & .009\\
+StatA~\cite{stata} & 62.8 & 61.1 & 61.3 & 10 & 13--3--0 & $<$.001\\
+\multicolumn{7}{@{}l}{\emph{estimate class sizes (the same EM prior)}}\\
+EM prior only & 61.3 & 62.0 & 62.9 & 6 & 16--0--0 & $<$.001\\
+TransCLIP + EM & 64.7 & 64.7 & 64.7 & 1 & 9--6--1 & .42\\
+OTTER + EM~\cite{otter} & 61.1 & 61.7 & 62.6 & 7 & 16--0--0 & $<$.001\\
+\rowcolor{cEM!10}BindBeam & 65.2 & 64.7 & \textbf{64.9} & 0 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Class imbalance.} We expected equal sizes to cost a few points. At 10$\times$ BindBeam-Bal is below cosine on
+15 of 16 runs and at 50$\times$ on all 16, by 14.1 points on average and by 30 on ESC-50 with CLAP, an encoder it had
+just improved by five points (Table~\ref{tab:imb}): balancing pushes inputs out of the large classes before any center
+is estimated, as Proposition~1 predicts. BindBeam replaces the belief with an estimate. It has the highest 50$\times$
+mean (64.9), is above cosine on all 16 runs ($p<10^{-4}$, sign test), including the 14 not used to set the constants,
+and leads TransCLIP 11 to 5 by +0.9; at 10$\times$ the order reverses, 6 to 10. The last group of
+Table~\ref{tab:imb} gives every method the same EM estimate: EM on cosine scores and OTTER with that prior stay below
+cosine, whereas TransCLIP, whose mixture we let re-estimate its proportions, becomes as safe as BindBeam and ties it
+(9--6--1, $p=0.42$). What makes a transductive method safe is estimating the prior \emph{and} rebuilding the class
+model from the re-weighted pseudo-labels. Not knowing the class sizes costs 2.5 points when they happen to be equal;
+assuming they are equal costs 15.6 when they are not. That asymmetry is the argument for BindBeam.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.4pt}
+\caption{LLM-written anchors, the same for every method; 12 subsampled runs (audio, image, video, thermal), means of
+three Llama-3.3 70B generations. mR: mean per-class recall at 50$\times$.}
+\label{tab:llm}
+\begin{tabular}{@{}lccrrc@{}}
+\toprule
+Method & 1$\times$ & 50$\times$ & $<$cos & W--L--T & mR\\
+\midrule
+Cosine & 64.0 & 61.9 & -- & 11--0--1 & 64.3\\
+BindBeam-Bal & \textbf{67.8} & 47.7 & 12 & 12--0--0 & 60.0\\
+ZLaP & 65.8 & 59.6 & 10 & 11--1--0 & 64.5\\
+TransCLIP & 67.3 & 61.0 & 5 & 11--1--0 & 64.7\\
+StatA & 67.1 & 60.4 & 8 & 11--0--1 & 63.4\\
+TransCLIP + EM & 66.5 & 62.2 & 5 & 7--3--2 & 64.6\\
+\rowcolor{cEM!10}BindBeam & 65.5 & \textbf{63.9} & 0 & & \textbf{65.2}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{LLM-written anchors.} Descriptions add +4.0, +3.8 and +4.3 points to cosine on audio at 1, 10 and
+50$\times$, about +2 on video, +0.5 on images and nothing on depth; per run from 0.0 on ImageNet, for which CLIP's
+templates were written, to +9.3 on UrbanSound8K with ImageBind. With the same LLM anchors, BindBeam is above cosine at
+50$\times$ in every modality, ahead on 11 of 12 runs and level on the twelfth, with the highest mean and mean recall
+(Table~\ref{tab:llm}); of its 60 per-run comparisons at 50$\times$, 51 are significant in its favor after Holm
+correction and 3 against. Anchors and rule add rather than substitute (second prediction): on audio the gains sum to
++6.8, +5.4 and +6.1 over template cosine. Four open writers from 27B to 671B parameters each add 5.4--8.0 points to
+cosine on ESC-50 and UrbanSound8K, and BindBeam adds 3.1--4.0 on top of every one; the best, DeepSeek-V3, reaches
+70.6$\pm$0.3, 12.0 above template cosine.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.6pt}
+\caption{Ablation, mean top-1 of the four audio runs (templates); EM pseudo-labels. Cosine: 56.2 / 56.0 / 55.0.}
+\label{tab:abl}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$\Sh$ & graph & 1$\times$ & 10$\times$ & 50$\times$\\
+\midrule
+-- (EM prior only) & -- & 55.0 & 55.2 & 54.9\\
+$\I$ (re-estimated centers) & -- & 57.4 & 55.9 & 54.2\\
+diagonal (TransCLIP-like) & -- & 58.0 & 56.5 & 54.6\\
+full (GDA-style) & -- & 58.2 & 56.7 & 55.9\\
+full & raw & 58.4 & 57.0 & 56.1\\
+\rowcolor{cEM!10}full & whitened & \textbf{58.9} & \textbf{57.3} & \textbf{56.5}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ablation and batch size.} Re-aiming is the largest balanced step (+2.4 at 1$\times$), but at 50$\times$ the
+same step loses 0.7 and only the full shrunk covariance turns it into a gain; the full covariance beats the diagonal
+in every column (0.2, 0.2, 1.3), and whitening the graph adds 0.4 at 50$\times$ (Table~\ref{tab:abl}). With equal
+sizes the pseudo-labels alone lose 13.5 points at 50$\times$ and no later component repairs it. As the third
+prediction requires, the gain grows with the batch: from +2.2 with 10\% of the test set to +6.1 with all of it
+(BindBeam-Bal), and from +0.5 to +2.6 (BindBeam). Across a 50-fold range of $\gamma$ and an 8-fold range of $k$ the
+gain moves by at most 0.6 points and never changes sign.
+
+% =====================================================================
+\section{Reproducible System}\label{sec:system}
+The objective of the system is that every number above can be re-derived on a CPU, and that a reader can tell which
+claims are backed by which evidence. Table~\ref{tab:profiles} lists the three configurations; each is run by
+\code{python scripts/run\_config.py config/<profile>.yaml} in a Python 3.12 environment installed from a hash-pinned
+lockfile (\code{requirements.lock}: NumPy, SciPy, PyYAML, pytest).
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.6pt}
+\caption{Configurations, measured on a 2-core CPU (\code{experiments/compute.json}). Gate from
+\code{experiments/receipt.json}.}
+\label{tab:profiles}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.15cm}rrl@{}}
+\toprule
+Profile & Inputs and checks & time & RSS & gate\\
+\midrule
+\code{smoke} & synthetic bundle (\code{cache\_smoke}); C1--C4, F3, F4; replay of all \SmokeTrace{} fits & \SmokeTime{}\,s & \SmokeRSS{}\,MB & \SmokeGate\\
+\code{tables} & per-run results (\code{artifacts/paper}); \TablesChecks{} checks T1--T7 & \TablesTime{}\,s & \TablesRSS{}\,MB & \TablesGate\\
+\code{cpu} & pinned embeddings (\code{cache/MANIFEST.json}); R, C1, C2 gated & 1--2\,h & -- & \CpuGate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{One traced code path.} Every prediction, in every experiment, is made by one function
+(\code{mmas.pipeline.predict\_part}). Each fit appends a line to \code{trace.jsonl} with the run, method, anchor,
+condition and seed, the SHA-256 of the exact inputs (embedding subset, anchor matrix, scored labels), the SHA-256 of
+the prediction vector, both metrics and a hash of the frozen constants, and saves the prediction vector.
+\code{scripts/replay.py} re-executes each traced fit through the same function and compares hashes and metrics; it
+also recomputes the metrics from the saved predictions alone. Because BindBeam has no random initialization and the
+runner fixes the BLAS thread count, the replay is bit-exact: on the smoke profile all \SmokeTrace{} fits reproduce
+(we also obtained identical predictions with one and two threads). Tests inject a changed prediction and a changed
+metric, and the replay fails on both.
+
+\textbf{Receipt and gate.} \code{scripts/make\_receipt.py} writes, per profile, each claim with its obligation, the
+checker report it cites and its status copied from that report; SHA-256 hashes of the lockfile, the config, every
+input and every artifact; the git commit; the compute record; and the replay result. The gate is computed, not
+written: \emph{act} if every gated claim passed, every step exited 0 and the replay was exact; \emph{request evidence}
+if inputs are missing; \emph{refuse} otherwise. \code{validate\_receipt.py --strict} re-hashes everything, re-reads the
+reports and recomputes the gate, so an edited result file, a forged status or a stale compute record invalidates the
+receipt (each is a test). Claims that are measured but not gated stay visible: on real data C3 has one exception
+(Kinetics-400 with ImageBind at 10$\times$, 52.8 vs.\ 53.5) and the label-free policy C4 fails at moderate imbalance,
+so neither is gated.
+
+\textbf{Failing closed.} The CPU profile first verifies the content hash of every cached embedding bundle against
+\code{cache/MANIFEST.json}; a missing bundle stops it with \emph{request evidence} and a mismatching one with
+\emph{refuse}, before any fit runs. Injecting a fault into a result file (BindBeam-Bal's balanced accuracy set below
+cosine) makes \code{verify.py --strict} fail C1 and exit 1.
+
+\textbf{Cached artifacts.} Three levels of evidence are cached so that each can be checked on a CPU without
+re-running the level below: the synthetic bundle (end-to-end code path), the per-run results behind every table
+(\code{artifacts/paper}; the \code{tables} profile recomputes all \TablesChecks{} quoted aggregates, means, counts,
+sign and Wilcoxon tests, ablation steps and the Proposition~1 bound, and they all agree), and the frozen embeddings
+for the CPU profile. Re-deriving the tables also cross-checks them: five cells are printed 0.1 apart in two tables of
+the paper, which the receipt records as an informational finding. The test suite (\TestsPassed{} tests,
+\TestsTime{}\,s) covers the derivations (shrinkage bounds, Proposition~1, propagation contraction, the cosine special
+case), label-freeness (shuffling labels leaves every prediction unchanged), determinism, replay, receipt tampering
+and the fail-closed fetch.
+
+% =====================================================================
+\section{Discussion, Limitations and Conclusion}
+BindBeam needs a batch, and with about ten inputs per class (Kinetics) it can fall below cosine on balanced data. It
+is not the best method on balanced data with either kind of anchor: BindBeam-Bal and TransCLIP are better there, and
+picking the variant from the batch fails at moderate imbalance (the best of eight label-free statistics falls below
+cosine on 7 of 14 held-out runs at 10$\times$). With template anchors at 50$\times$, TransCLIP given our prior matches
+it, so in that setting most of the margin comes from the prior. Everything BindBeam estimates starts from the
+anchors' first guess, so a class whose anchor mostly misses it starts with mostly wrong members and re-estimation
+refines that error; a better rule can sharpen a class its anchor roughly finds, but cannot recover one it misses.
+Descriptions do nothing for depth; on two-class thermal data they trade top-1 for recall and differ between
+generations. On natural skew (NYU-D, FLIR) the gains are small. On the systems side, the CPU profile needs the frozen
+embeddings, which are published as hash-pinned release assets; the TransCLIP and ZLaP baselines need a GPU and the
+authors' code at pinned commits, so their per-run results are cached rather than re-run on a CPU.
+
+The two things cosine takes for granted, well-aimed anchors and isotropic noise, are measurably false, most of all
+where text alignment is emergent. Seen as a receiver problem, each has a known repair. The repaired rule needs no
+training and no labels, improves 20 of 21 balanced benchmarks when the classes are known to be equally frequent, and is
+the only method we tested that does not fall below cosine at strong imbalance, with template or LLM-written anchors.
+When a binding model is deployed on a new sensor, the decision rule deserves the same scrutiny as the representation.
+
+\textbf{LLM usage.} Open-weight LLMs (Gemma-2 27B, Llama-3.3 70B, Qwen2.5 72B, DeepSeek-V3) generate the class
+descriptions used as anchors; three generations per model, none selected. No LLM produced, selected or modified any
+result, embedding or label. An LLM-based assistant (Claude, Anthropic) helped edit prose, check that numbers matched
+the tables, and write the reproducibility tooling (trace, replay, receipt, tests); the author reviewed every change.
+
+{\small
+\bibliographystyle{abbrvnat}
+\setlength{\bibsep}{1pt}
+\bibliography{references}
+}
+\end{document}

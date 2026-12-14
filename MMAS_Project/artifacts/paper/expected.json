@@ -1,0 +1,40 @@
+{
+ "_comment": "Numbers as written in the report / BindBeam paper text and tables. scripts/paper_stats.py recomputes each from the per-run CSVs in this folder.",
+ "T1": {"improved": "20 of 21", "mean_gain": 4.0, "emergent_mean": 6.2, "direct_mean": 3.1, "n_emergent_direct": "6/15",
+        "emergent_mean_sub": 7.4, "direct_mean_sub": 3.4, "sign_p": "<1e-4", "errors_removed_pct": 21},
+ "T2": {
+  "mean16": {"cosine": [63.7, 63.6, 63.4], "TransCLIP": [65.7, 64.9, 64.0], "ZLaP": [65.8, 64.4, 62.4],
+             "CW-Bal": [67.7, 57.1, 49.3], "CW-EM": [65.2, 64.7, 64.9]},
+  "groups": {
+   "audio":   {"cosine": [56.2, 56.0, 55.1], "TransCLIP": [58.5, 57.2, 55.3], "ZLaP": [59.0, 57.7, 54.7], "CW-Bal": [62.3, 51.5, 42.2], "CW-EM": [58.9, 57.3, 56.5]},
+   "imgvid":  {"cosine": [60.6, 60.6, 60.5], "TransCLIP": [62.0, 61.6, 61.2], "ZLaP": [62.7, 61.2, 59.6], "CW-Bal": [63.9, 55.0, 48.7], "CW-EM": [60.9, 61.3, 62.0]},
+   "textenc": {"cosine": [71.8, 71.7, 71.9], "TransCLIP": [74.2, 73.4, 72.6], "ZLaP": [73.3, 72.0, 70.4], "CW-Bal": [75.0, 62.9, 54.7], "CW-EM": [73.7, 72.9, 73.4]}
+  },
+  "below_cosine_x50": {"CW-Bal": 16, "ZLaP": 12, "TransCLIP": 3, "CW-EM": 0},
+  "cwbal_below_x10": 15, "cwbal_mean_loss_x50": -14.1, "cwbal_worst_loss_x50": -30.0,
+  "cwem_vs_transclip_wlt": {"x1": "4-12-0", "x10": "6-10-0", "x50": "11-5-0"},
+  "cost_unknown": 2.5, "cost_equal": 15.6
+ },
+ "T3": {
+  "TransCLIP":    {"wlt": "11-5-0", "sign_p": 0.21, "wilcoxon_p": 0.009, "mean": 0.9, "holm_for_against": "10/0"},
+  "TransCLIP+EM": {"wlt": "9-6-1",  "sign_p": 0.61, "wilcoxon_p": 0.42,  "mean": 0.2, "holm_for_against": "5/1"},
+  "StatA":        {"wlt": "13-3-0", "sign_p": 0.021, "wilcoxon_p": "<0.001", "holm_for_against": "12/0"},
+  "OTTER+EM":     {"wlt": "16-0-0", "sign_p": "<0.001", "wilcoxon_p": "<0.001", "holm_for_against": "16/0"}
+ },
+ "T4": {
+  "table17": {
+   "cosine":       {"x1": {"wlt": "10-2-0", "mean": 1.6, "wilcoxon_p": 0.021, "holm": "10/2"}, "x10": {"wlt": "10-1-1", "mean": 1.6, "wilcoxon_p": 0.003, "holm": "10/1"}, "x50": {"wlt": "11-0-1", "mean": 2.0, "wilcoxon_p": "<0.001", "holm": "11/0"}},
+   "TransCLIP":    {"x1": {"wlt": "2-10-0", "mean": -1.8, "wilcoxon_p": 0.042, "holm": "2/10"}, "x10": {"wlt": "7-5-0", "mean": 0.9, "wilcoxon_p": 0.30, "holm": "7/4"}, "x50": {"wlt": "11-1-0", "mean": 2.9, "wilcoxon_p": "<0.001", "holm": "11/0"}},
+   "TransCLIP+EM": {"x1": {"wlt": "4-6-2", "mean": -1.0, "wilcoxon_p": 0.68, "holm": "3/5"}, "x10": {"wlt": "5-6-1", "mean": 0.4, "wilcoxon_p": 0.52, "holm": "4/5"}, "x50": {"wlt": "7-3-2", "mean": 1.7, "wilcoxon_p": 0.034, "holm": "7/2"}},
+   "StatA":        {"x1": {"wlt": "4-7-1", "mean": -1.5, "wilcoxon_p": 0.38, "holm": "3/6"}, "x10": {"wlt": "9-2-1", "mean": 1.9, "wilcoxon_p": 0.007, "holm": "9/0"}, "x50": {"wlt": "11-0-1", "mean": 3.5, "wilcoxon_p": "<0.001", "holm": "11/0"}},
+   "ZLaP":         {"x1": {"wlt": "5-7-0", "mean": -0.3, "wilcoxon_p": 0.73, "holm": "4/5"}, "x10": {"wlt": "9-3-0", "mean": 2.0, "wilcoxon_p": 0.064, "holm": "7/1"}, "x50": {"wlt": "11-1-0", "mean": 4.3, "wilcoxon_p": 0.001, "holm": "11/1"}}
+  },
+  "sig_50x": "51/3"
+ },
+ "T5": {"cosine": [56.2, 56.0, 55.0], "centres_x1": 2.4, "centres_x50": -0.7, "full_minus_diag": [0.2, 0.2, 1.3],
+        "full_over_prior_x50": 1.0, "whiten_graph_x50": 0.4, "equal_first_row_x50": -13.5,
+        "total_bal_x1": 6.1, "total_bal_x50": -12.9, "total_em_x1": 2.6, "total_em_x50": 1.5},
+ "T6": {"cos_gain": [5.4, 8.0], "em_on_top": [3.1, 4.0], "em_on_top_x50": 2.0, "max_sd": 2.2,
+        "best_writer": "DeepSeek-V3", "best_over_template_cosine": 12.0},
+ "T7": {"rho10": [0.71, 0.73], "rho50": [0.56, 0.59], "C2_rho50": 0.52}
+}

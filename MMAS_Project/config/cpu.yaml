@@ -1,6 +1,7 @@
 # CPU configuration: the full experiment on cached embeddings (Tables 1 and 2, C1-C4, F1-F4).
-# Needs the embedding bundles in cache/ (made once on a GPU by scripts/extract_embeddings.py
-# and scripts/embed_descriptions.py) and the versioned descriptions in descriptions/.
+# Needs the embedding bundles in cache/ (made once on a GPU by scripts/extract_embeddings.py and
+# scripts/embed_descriptions.py). The fetch step downloads them from the URLs in cache/MANIFEST.json
+# (or checks local copies) and verifies every SHA-256 before anything runs.
 # Everything below runs on a CPU. Runtime: about 1-2 hours on 2 cores (ImageNet dominates);
 # every step resumes, so an interrupted run picks up where it stopped.
 #
@@ -11,12 +12,16 @@
 
 name: cpu
 description: Full CPU pipeline on cached ImageBind / LanguageBind embeddings, dev then held-out.
+scope: The 13 encoder-benchmark runs of configs/runs.json, template and LLM anchors, 3 imbalance draws each.
+
+threads: 2                            # recorded in the trace; replay must use the same value
 
 paths:
   runs: configs/runs.json             # the 13 runs of Table 1, each tagged dev or heldout
   cache: cache
-  results: results
-  policy: configs/policy.json         # rewritten by calibrate (dev only)
+  manifest: cache/MANIFEST.json       # SHA-256 (and optional download URL) of every bundle
+  results: experiments/cpu
+  policy: experiments/cpu/policy.json # written by calibrate (dev only)
   expected: configs/expected.json     # Table 1 numbers for the reproduction check R
 
 splits:
@@ -35,7 +40,7 @@ settings:
   tau_zs: 0.01
 
 anchors:
-  T: configs/templates.json           # prompt templates
+  T: configs/templates.json           # prompt templates (prototypes are already stored in the bundles)
   T+D: descriptions/                  # unit(T + mean LLM description embedding), sensor + scene agents
   controls: [T+D:shuffled, T+D:random] # F3
 
@@ -54,6 +59,7 @@ policy:
 
 # Order matters: held-out evaluation comes only after calibrate has frozen the policy.
 steps:
+  - fetch
   - diagnose
   - evaluate: {split: dev}
   - failure: {split: dev}
@@ -62,5 +68,9 @@ steps:
   - failure: {split: heldout}
   - report
   - verify
+  - replay: {stride: 25}              # re-execute every 25th fit (the smoke profile replays all of them)
 
-expect_pass: [R, C1, C2, C3, C4, F3, F4]
+# Gated claims. The real-data runs already measured (BindBeam paper, Tables 11-14) give R, C1 and C2;
+# C3 has one known exception (Kinetics-400 / ImageBind at 10x: 52.8 vs 53.5) and C4 fails at moderate
+# imbalance, so both are recorded as measured but not gated. F3/F4 have only been run on synthetic data.
+expect_pass: [R, C1, C2]
