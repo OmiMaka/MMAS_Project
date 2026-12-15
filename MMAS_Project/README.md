@@ -1,6 +1,6 @@
 # BindBeam: re-aiming zero-shot classifiers in multimodal binding spaces
 
-**Omikumar Bhavinkumar Makadia** · ECE / WINLAB, Rutgers University · Graduate track · final project
+**Omikumar Bhavinkumar Makadia** · ECE / SNR LAB, Rutgers University · Graduate track · final project
 
 ImageBind and LanguageBind put audio, video, thermal and depth inputs into one embedding space with text, so an
 infrared frame or a sound clip can be classified from class names alone, by cosine similarity to a text anchor.
