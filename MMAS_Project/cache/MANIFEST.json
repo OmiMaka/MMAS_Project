@@ -2,193 +2,81 @@
  "_comment": "Filled in by scripts/export_cache.py (sha256 = content hash of the arrays, url = where the file can be downloaded). Until every entry has a sha256, config/cpu.yaml stops at its fetch step with request_evidence.",
  "files": {
   "esc10_imagebind.npz": {
-   "bytes": null,
+   "bytes": 1562496,
    "kind": "bundle",
    "run": "esc10/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "esc10_imagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "esc10/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "esc10_imagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "esc10/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "esc50_imagebind.npz": {
-   "bytes": null,
-   "kind": "bundle",
-   "run": "esc50/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "esc50_imagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "esc50/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "esc50_imagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "esc50/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "0f955ee25f45a0ddf58cb170a34e77a5904b2142caa9145faa8430173682f206",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/esc10_imagebind.npz"
   },
   "imagenet_imagebind.npz": {
-   "bytes": null,
+   "bytes": 180615725,
    "kind": "bundle",
    "run": "imagenet/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "7fd23049909ebea371b9489734b57d0123b9c90d829a2962d7c55e0037aa2d23",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/imagenet_imagebind.npz"
   },
   "imagenet_languagebind.npz": {
-   "bytes": null,
+   "bytes": 137915018,
    "kind": "bundle",
    "run": "imagenet/languagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "2615ea1954117a1964d57717c70a5b27800ccc72cd23f4ff0fec34b5267b28d3",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/imagenet_languagebind.npz"
   },
   "kinetics400_imagebind.npz": {
-   "bytes": null,
+   "bytes": 16754977,
    "kind": "bundle",
    "run": "kinetics400/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "277b526a22e0d0978b040a6755983cc229cc8de9a02e83b5b168efcdcec18b09",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/kinetics400_imagebind.npz"
   },
   "kinetics400_languagebind.npz": {
-   "bytes": null,
+   "bytes": 11941846,
    "kind": "bundle",
    "run": "kinetics400/languagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "f95d022e4dbddf3e65f19f405fb6dc6de4e4d7228ceefb85b37955ded04f990c",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/kinetics400_languagebind.npz"
   },
   "llvip_imagebind.npz": {
-   "bytes": null,
+   "bytes": 55224827,
    "kind": "bundle",
    "run": "llvip/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "llvip_imagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "llvip/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "llvip_imagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "llvip/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "a6180987c1ff7cb41812013b337d9972009a4802f76a4a891ef12c17c17eb374",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/llvip_imagebind.npz"
   },
   "llvip_languagebind.npz": {
-   "bytes": null,
+   "bytes": 42072864,
    "kind": "bundle",
    "run": "llvip/languagebind",
-   "sha256": null,
-   "url": null
-  },
-  "llvip_languagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "llvip/languagebind",
-   "sha256": null,
-   "url": null
-  },
-  "llvip_languagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "llvip/languagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "1fed07af3bb1f1d36fdb0a2a9d9ba17af570fd81bdc46fd052b1a1ef5eebf412",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/llvip_languagebind.npz"
   },
   "places365_imagebind.npz": {
-   "bytes": null,
+   "bytes": 130525627,
    "kind": "bundle",
    "run": "places365/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "aaba9c2437d1dade158563bc8bf6fd97e129cdf304bfed50109fe3dcecce853c",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/places365_imagebind.npz"
   },
   "places365_languagebind.npz": {
-   "bytes": null,
+   "bytes": 99703211,
    "kind": "bundle",
    "run": "places365/languagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "751705cfbbeab7bf6fe6731889de5ea4f7bd25cd5b72da51cce610f5743d08cc",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/places365_languagebind.npz"
   },
   "us8k_imagebind.npz": {
-   "bytes": null,
+   "bytes": 33292310,
    "kind": "bundle",
    "run": "us8k/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "us8k_imagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "us8k/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "us8k_imagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "us8k/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "de1662dbb15ea13d8e961bf8e11b3a064317c617ca1361b1e8ba08da2cb05b6a",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/us8k_imagebind.npz"
   },
   "us8k_languagebind.npz": {
-   "bytes": null,
+   "bytes": 24969944,
    "kind": "bundle",
    "run": "us8k/languagebind",
-   "sha256": null,
-   "url": null
-  },
-  "us8k_languagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "us8k/languagebind",
-   "sha256": null,
-   "url": null
-  },
-  "us8k_languagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "us8k/languagebind",
-   "sha256": null,
-   "url": null
-  },
-  "vggsound_imagebind.npz": {
-   "bytes": null,
-   "kind": "bundle",
-   "run": "vggsound/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "vggsound_imagebind_desc.npz": {
-   "bytes": null,
-   "kind": "desc",
-   "run": "vggsound/imagebind",
-   "sha256": null,
-   "url": null
-  },
-  "vggsound_imagebind_desc_random.npz": {
-   "bytes": null,
-   "kind": "desc_random",
-   "run": "vggsound/imagebind",
-   "sha256": null,
-   "url": null
+   "sha256": "829d4b7ff9a9a18a1e34daa164b0d686b21786f28c4e642f241fd5c4399e00d0",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/us8k_languagebind.npz"
   }
  }
 }
