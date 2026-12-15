@@ -23,7 +23,7 @@ python -m pip install --require-hashes -r requirements.lock         # exact envi
 python -m pytest | tee experiments/pytest_output.txt                # 21 tests, ~15 s
 python scripts/run_config.py config/smoke.yaml                      # synthetic end to end + replay, ~5 s
 python scripts/run_config.py config/tables.yaml                     # report statistics from cached per-run results, ~1 s
-python scripts/fetch_cache.py && python scripts/run_config.py config/cpu.yaml   # real embeddings, ~1-2 h on 2 cores
+python scripts/fetch_cache.py && python scripts/run_config.py config/cpu.yaml   # real embeddings, once released (est. 1-2 h on 2 cores)
 python scripts/validate_receipt.py experiments/receipt.json --strict | tee experiments/validate_output.txt
 ```
 
@@ -44,7 +44,7 @@ fails or a gated claim does not pass.
 | `compute.json` | `experiments/compute.json`: one record per profile (wall time and peak RSS per step, threads, versions) |
 | `receipt.json` | `experiments/receipt.json`, checked by `scripts/validate_receipt.py --strict` |
 | deterministic trace / replay | `experiments/<profile>/trace.jsonl`, `predictions/`, `replay_report.json`; `scripts/replay.py` |
-| cached artifacts for CPU evaluation | `cache_smoke/` (smoke), `artifacts/paper/` (per-run results, tables profile), `cache/MANIFEST.json` (pinned embeddings for the CPU profile) |
+| cached artifacts for CPU evaluation | `cache_smoke/` (smoke), `artifacts/paper/` (per-run results, tables profile), `cache/MANIFEST.json` (embeddings for the CPU profile; hashes and URLs filled in by `scripts/publish_cache.sh` when they are released) |
 | `CONTRIBUTIONS.md` | `CONTRIBUTIONS.md` |
 
 ## The three profiles
@@ -53,7 +53,7 @@ fails or a gated claim does not pass.
 |---|---|---|---|
 | `smoke` | synthetic bundle, regenerated bit-identically (`cache_smoke/`) | the whole pipeline (diagnose, evaluate, failure tests, calibrate, report, verify) runs and every fit replays bit-exactly; C1-C4, F3, F4 on data with both failure modes built in | ~5 s |
 | `tables` | per-run results of the paper (`artifacts/paper/*.csv`) | every aggregate the report quotes (means over runs, runs below cosine, wins-losses-ties, sign and Wilcoxon tests, ablation steps, LLM-writer gains, Proposition 1) follows from the per-run numbers; the tables agree with each other | ~1 s |
-| `cpu` | cached ImageBind / LanguageBind embeddings (`cache/MANIFEST.json`) | the 13 runs of `configs/runs.json` from embeddings: R (Table 1 reproduced), C1, C2 gated; C3, C4, F3, F4 measured | 1-2 h |
+| `cpu` | cached ImageBind / LanguageBind embeddings (`cache/MANIFEST.json`) | the 13 runs of `configs/runs.json` from embeddings: R (Table 1 reproduced), C1, C2 gated; C3, C4, F3, F4 measured | est. 1-2 h, not yet measured |
 
 The CPU profile fails closed: `scripts/fetch_cache.py` verifies the content SHA-256 of every bundle before any
 step runs. Until the bundles are published (`cache/README.md`), it stops with gate `request_evidence`.
@@ -118,7 +118,7 @@ config/        smoke.yaml, tables.yaml, cpu.yaml
 configs/       runs.json (13 runs, dev / heldout), runs_synthetic.json, expected.json (Table 1), policy.json, templates.json
 baselines/     TransCLIP and ZLaP wrappers (authors' code, pinned commits), restored from git history
 artifacts/     paper/: per-run results behind every table of the report, expected.json (quoted numbers)
-cache/         MANIFEST.json (pinned embeddings), README.md;   cache_smoke/: synthetic bundle
+cache/         MANIFEST.json (embedding list; hashes filled in on release), README.md;   cache_smoke/: synthetic bundle
 descriptions/  versioned LLM descriptions (README.md)
 experiments/   compute.json, receipt.json, pytest / validate outputs; smoke/ and tables/ evidence
 report/        LaTeX source of report.pdf
@@ -131,7 +131,8 @@ verify.py      claim checks C1-C4, R, F3, F4 and the hypothesis verdict
 1. **Embeddings (GPU, once).** `scripts/extract_embeddings.py --encoder imagebind --modality audio --manifest
    manifests/esc50.csv --classnames classnames/esc50.txt --out cache/esc50_imagebind.pt` (bundle keys `emb`,
    `text_emb`, `labels`, `classnames`). The bundles used in the report were built in Colab;
-   `scripts/export_cache.py` turns them into the pinned `.npz` files of `cache/MANIFEST.json`.
+   `bash scripts/publish_cache.sh <bundle folder> [<description folder>]` exports them to `.npz`, writes their
+   hashes and release URLs into `cache/MANIFEST.json` and uploads them to the `cache-v1` release.
 2. **Descriptions (once).** `scripts/make_descriptions.py --model meta-llama/Llama-3.3-70B-Instruct
    --generation g` against any OpenAI-compatible endpoint (temperature 0.7, g = 0, 1, 2); `--random-control`
    writes the F3 twin. Then `scripts/embed_descriptions.py` (GPU).

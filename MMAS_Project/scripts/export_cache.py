@@ -50,10 +50,13 @@ def main():
     p.add_argument("--out", default=os.path.join(ROOT, "cache"))
     p.add_argument("--runs", default=os.path.join(ROOT, "configs", "runs.json"))
     p.add_argument("--base-url", default="", help="URL prefix the files will be downloadable from")
+    p.add_argument("--prune", action="store_true",
+                   help="drop manifest entries for files not exported in this run, so the manifest lists exactly the release")
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     man_path = os.path.join(a.out, "MANIFEST.json")
     manifest = json.load(open(man_path)) if os.path.exists(man_path) else {"files": {}}
+    exported = set()
     for r in D.load_runs_config(a.runs):
         stems = [f"{s}_{r['encoder']}" for s in r.get("aliases", [r["dataset"]])]
         for suffix, fn in (("", export_bundle), ("_desc", export_desc), ("_desc_random", export_desc)):
@@ -68,7 +71,12 @@ def main():
             manifest["files"][name] = {"run": f"{r['dataset']}/{r['encoder']}", "kind": suffix.strip("_") or "bundle",
                                        "bytes": os.path.getsize(dst), "sha256": sha256_content(dst),
                                        "url": (a.base_url.rstrip("/") + "/" + name) if a.base_url else None}
+            exported.add(name)
             print(f"[ok] {name}  {os.path.getsize(dst) / 2**20:7.1f} MB  {manifest['files'][name]['sha256'][:16]}")
+    if a.prune:
+        for name in sorted(set(manifest["files"]) - exported):
+            print(f"[pruned] {name}: not found in {a.src}, removed from the manifest")
+            del manifest["files"][name]
     json.dump(manifest, open(man_path, "w"), indent=1, sort_keys=True)
     total = sum(f["bytes"] or 0 for f in manifest["files"].values()) / 2**20
     print(f"manifest: {len(manifest['files'])} file(s), {total:.0f} MB -> {man_path}")

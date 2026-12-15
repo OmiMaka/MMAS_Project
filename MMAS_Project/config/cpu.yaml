@@ -2,7 +2,8 @@
 # Needs the embedding bundles in cache/ (made once on a GPU by scripts/extract_embeddings.py and
 # scripts/embed_descriptions.py). The fetch step downloads them from the URLs in cache/MANIFEST.json
 # (or checks local copies) and verifies every SHA-256 before anything runs.
-# Everything below runs on a CPU. Runtime: about 1-2 hours on 2 cores (ImageNet dominates);
+# Everything below runs on a CPU. Runtime: estimated 1-2 hours on 2 cores (ImageNet dominates; not yet
+# measured, experiments/compute.json records it once run);
 # every step resumes, so an interrupted run picks up where it stopped.
 #
 #   python scripts/run_config.py config/cpu.yaml

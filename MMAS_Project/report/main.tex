@@ -268,13 +268,13 @@ descriptions of the class, about 20 per class from two role prompts (what the se
 sounds; what the visible scene looks like). One open LLM (Llama-3.3 70B~\cite{llama}) wrote them three independent
 times for 2,147 classes in five modalities; this changes only $S$ in step 1 of Alg.~\ref{alg:bb}.
 
-All methods receive the same frozen embeddings and the same anchors. Cosine, re-run with each paper's weights and
-prompts, with and without LLM descriptions in the anchor~\cite{unibind,menon,cupl}. TransCLIP~\cite{transclip},
-ZLaP~\cite{zlap} and StatA~\cite{stata}, with their authors' code and default zero-shot settings. OTTER~\cite{otter}
+All methods receive the same frozen embeddings and the same anchors. We compare cosine, re-run with each paper's weights and
+prompts, with and without LLM descriptions in the anchor~\cite{unibind,menon,cupl}; TransCLIP~\cite{transclip},
+ZLaP~\cite{zlap} and StatA~\cite{stata} with their authors' code and default zero-shot settings; OTTER~\cite{otter}
 with a uniform prior, and with our EM prior; EM on the cosine scores alone; and TransCLIP given our EM prior. We
 subsample a balanced test set so that class sizes decay geometrically, with a largest-to-smallest ratio of 10 or 50
 and at least one input per class. Which class is large is redrawn with each of three seeds; all methods see the same
-subsamples, and we report the mean. The methods have no seed to average over, we report wins, losses and mean
+subsamples, and we report the mean. The methods have no seed to average over; we report wins, losses and mean
 differences over all of them. Within a run we use McNemar's exact test~\cite{mcnemar} on the paired predictions,
 Holm-corrected~\cite{holm} over runs. We report every benchmark we ran and the mean and standard deviation over draws
 and generations.
@@ -319,7 +319,7 @@ OTTER + EM~\cite{otter} & 61.1 & 61.7 & 62.6 & 7 & 16--0--0 & $<$0.001\\
 \end{tabular}
 \end{table}
 
-If anchors and metric are what limit cosine, re-estimating both should help broadly, and at ImageBind's non-image
+If anchors and metric are what limit cosine, re-estimating both should help broadly, and most at ImageBind's non-image
 modalities. Figure~\ref{fig:bal} shows all 21 balanced pairs, using BindBeam-Bal, whose assumption matches the data.
 Our cosine re-runs are within 3 points of every published number except ImageBind on LLVIP (3.6 lower). The
 covariance score improves 20 of the 21 by +4.0 points on average ($p<10^{-4}$, sign test), and each of the 19
@@ -333,7 +333,7 @@ the 16 runs of Tab.~\ref{tab:imb}.
 
 We expected equal sizes to cost a few points. At 10$\times$ imbalance BindBeam-Bal is below cosine on 15 of 16 runs,
 and at 50$\times$ on all 16, by 14.1 points on average and by 30 on ESC-50 with CLAP, an encoder it had just improved
-by five points. Table~\ref{tab:abl} shows why balancing pushes inputs out of the large classes before any center is
+by five points. The reason is that balancing pushes inputs out of the large classes before any center is
 estimated. BindBeam replaces the belief with an estimate (Eq.~\eqref{eq:em}). On the cosine scores alone it is slightly
 below cosine at every level (Tab.~\ref{tab:abl}). Re-weighting misaimed anchors leaves them misaimed; the prior helps
 through the pseudo-labels from which centers and covariance are rebuilt. Table~\ref{tab:imb} groups ten methods by what
@@ -450,9 +450,9 @@ beat cosine on the other half. A hash-pinned lockfile
 F3 and F4 (\SmokeTime\,s, gate \SmokeGate).
 \item \code{tables}: recomputes the \TablesChecks{} aggregate numbers quoted above (means, counts, sign and Wilcoxon
 tests, ablation steps) from the cached per-run results in \code{artifacts/paper/} (\TablesTime\,s, gate \TablesGate).
-\item \code{cpu}: the full experiment on the cached ImageBind and LanguageBind embeddings, whose hashes are pinned in
-\code{cache/MANIFEST.json}; it stops before any fit if a file is missing or differs (1--2\,h). Until the embeddings
-are attached to a release, this configuration reports \emph{request evidence}.
+\item \code{cpu}: the full experiment on the cached ImageBind and LanguageBind embeddings listed in
+\code{cache/MANIFEST.json}, whose hashes are filled in when the embeddings are released; it stops before any fit if a
+file is missing or differs, and until the release it reports \emph{request evidence}.
 \end{itemize}
 Every prediction goes through one function, and each fit writes a line to \code{trace.jsonl} with the hashes of its
 inputs and of its predictions. \code{scripts/replay.py} re-executes the traced fits; because nothing is initialized at
