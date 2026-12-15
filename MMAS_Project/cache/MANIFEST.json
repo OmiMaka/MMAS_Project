@@ -8,6 +8,13 @@
    "sha256": "0f955ee25f45a0ddf58cb170a34e77a5904b2142caa9145faa8430173682f206",
    "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/esc10_imagebind.npz"
   },
+  "esc50_imagebind.npz": {
+   "bytes": 7787236,
+   "kind": "bundle",
+   "run": "esc50/imagebind",
+   "sha256": "21f3057847647adc7725f3fdee90dbdaf9a662512524bd176fe21f7d9362ce56",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/esc50_imagebind.npz"
+  },
   "imagenet_imagebind.npz": {
    "bytes": 180615725,
    "kind": "bundle",
@@ -77,6 +84,13 @@
    "run": "us8k/languagebind",
    "sha256": "829d4b7ff9a9a18a1e34daa164b0d686b21786f28c4e642f241fd5c4399e00d0",
    "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/us8k_languagebind.npz"
+  },
+  "vggsound_imagebind.npz": {
+   "bytes": 38704632,
+   "kind": "bundle",
+   "run": "vggsound/imagebind",
+   "sha256": "ca69d9af23087deba66292a5398b8a0423b70c3f55b314e4a76ec5259fd0de5e",
+   "url": "https://github.com/OmiMaka/MMAS_Project/releases/download/cache-v1/vggsound_imagebind.npz"
   }
  }
 }
