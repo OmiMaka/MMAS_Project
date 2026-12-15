@@ -34,7 +34,7 @@
 \maketitle
 \vspace{-0.4cm}
 \begin{center}
-\includegraphics[width=0.92\textwidth]{figures/fig1.pdf}
+\includegraphics[width=0.86\textwidth]{figures/fig1.pdf}
 \captionof{figure}{Why cosine fails in a binding space and what our score implies. (a) The text anchor $\tv_c$ misses
 the class center $\bmu_c$. (b) Within-class noise is stretched along the nuisance directions, so cosine makes errors
 (red rings). (c) Whitening by $\Sh^{-1/2}$ makes the noise round and the classes separable. (d) $k$-NN smoothing in
@@ -99,8 +99,7 @@ mean average precision for two multilabel AudioSet pairs.
 
 The batch-size analysis shows that gains
 depend on the number of unlabeled inputs. Results on naturally imbalanced NYU-D and FLIR are mixed across accuracy and
-mean per-class recall. The code, the per-run results and the checks behind every aggregate number in this report are
-in the public repository (Sec.~\ref{sec:system}).
+mean per-class recall.
 
 % =====================================================================
 \section{Related Work}
@@ -109,7 +108,8 @@ the change in embeddings, through training; the anchors, through language; the r
 batch; or the uniform class prior assumption. None has questioned the rule where alignment with text is emergent,
 which is where we find it fails most.
 
-UniBind~\cite{unibind} recenters the space
+ImageBind~\cite{imagebind} showed that image-paired data alone can bind six modalities, and
+LanguageBind~\cite{languagebind} binds each modality directly to language. UniBind~\cite{unibind} recenters the space
 on LLM-written descriptions, OmniBind~\cite{omnibind} fuses several pretrained spaces, and GRAM~\cite{gram} trains
 with the volume spanned by the modality vectors. The modality gap~\cite{modalitygap} is a known side effect, usually
 treated as a defect for training to remove. Yet all of these models are classified by cosine, and none checks whether
@@ -134,9 +134,10 @@ developed on text-trained image encoders, almost all with equal class sizes. MOO
 test batches, with a von Mises--Fisher mixture whose estimates shrink toward the zero-shot predictions; a von
 Mises--Fisher component is isotropic about its mean direction, the round noise our spectra rule out. Online test-time
 adaptation instead updates prompts or a feature cache one input at a time~\cite{tda,tpt}; we study the batch setting,
-which sees all unlabeled inputs at once, and compare with the batch methods above. Our ablations show that
+which sees all unlabeled inputs at once, and compare with the batch methods above. At 50$\times$ imbalance, TransCLIP
+and ZLaP fall below cosine on 3 and 12 of 16 runs, and BindBeam on none (Tab.~\ref{tab:imb}). Our ablations show that
 much of the margin over TransCLIP comes from the estimated prior: given our prior, TransCLIP ties BindBeam with
-template anchors but trails it 7 to 3 with LLM anchors (Tab.~\ref{tab:llm}). Prior shift is an older problem with a
+template anchors but trails it 7 to 3 with LLM anchors (Tab.~\ref{tab:abl}). Prior shift is an older problem with a
 classical EM solution~\cite{saerens}. For vision-language models, OTTER~\cite{otter} reassigns predictions to a label
 distribution that must be given, FROLIC~\cite{frolic} corrects the label bias of a zero-shot model with a logit
 adjustment estimated from unlabeled test images, and StatA~\cite{stata} regularizes a transductive model to survive
@@ -144,6 +145,7 @@ batches with few classes; its components assume the round noise our spectra rule
 move the anchors: EM re-weighting of cosine scores alone is worse than cosine, and StatA falls below it on 10 of 16
 runs at 50$\times$ (Tab.~\ref{tab:imb}). In BindBeam the EM posteriors are the pseudo-labels from which the centers
 and covariance are rebuilt, so the prior and the anchors are estimated together.
+
 
 
 % =====================================================================
@@ -174,7 +176,7 @@ from them.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fig2.pdf}
+\includegraphics[width=0.86\columnwidth]{figures/fig2.pdf}
 \caption{Text anchors are misaimed and the noise is anisotropic. (a) Each point is a class. Points below the diagonal
 have a text anchor closer to another class's center than to their own; legend percentages give the share of such
 classes. (b) Sorted eigenvalues of the within-class covariance $\Sw$ over their median; one line per run, markers as
@@ -196,6 +198,7 @@ within-class scatter and pseudo-labels. The total covariance would also suppress
 classes. An estimated MVDR filter needs about $2D$ snapshots to be within 3\,dB of the optimum~\cite{reed}; with
 $D{=}1024$ that is the whole ESC-50 test set. Loading the diagonal~\cite{carlson} lowers the requirement and tolerates
 a steering vector that is still slightly off.
+
 
 
 \subsection{The covariance score}
@@ -278,7 +281,7 @@ and generations.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\columnwidth]{figures/fig3.pdf}
+\includegraphics[width=0.76\columnwidth]{figures/fig3.pdf}
 \caption{Every balanced benchmark we ran, sorted by gain, for BindBeam-Bal, the variant that assumes equal class
 sizes, as these test sets have; BindBeam, which estimates them, is in Tab.~\ref{tab:imb}. Open: cosine. Filled:
 BindBeam-Bal. Purple pairs reach text only through images (mean +6.2, $n{=}6$); blue pairs are trained against text
@@ -289,10 +292,11 @@ and +3.4 ($n{=}14$). $^\ddagger$mAP; the single loss is multi-label.}
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.2pt}
-\caption{Ten label-free methods under class imbalance, template anchors. Mean top-1 (\%) over all 16 runs (binding
+\caption{\textbf{Ten label-free methods under class imbalance, template anchors.} Mean top-1 (\%) over all 16 runs (binding
 encoders, CLIP, SigLIP, CLAP) on balanced test sets (1$\times$) and on subsamples with a largest/smallest class ratio
-of 10 or 50. The last group shares one EM estimate of the class sizes. Right: runs below cosine, and BindBeam's
-wins--losses--ties against the method with the Wilcoxon $p$. Bold: best.}
+of 10 or 50. The last group shares \emph{one} EM estimate of the class sizes. Right: runs below cosine, and
+BindBeam's wins--losses--ties against the method with the Wilcoxon $p$. \textbf{Bold}: best, \underline{underlined}:
+second.}
 \label{tab:imb}
 \begin{tabular}{@{}lccc|crr@{}}
 \toprule
@@ -303,14 +307,14 @@ Cosine & 63.7 & 63.6 & 63.4 & & 16--0--0 & $<$0.001\\
 OTTER, uniform~\cite{otter} & 65.3 & 51.9 & 42.9 & 16 & 16--0--0 & $<$0.001\\
 BindBeam-Bal (ours) & \textbf{67.7} & 57.1 & 49.3 & 16 & 16--0--0 & $<$0.001\\
 \midrule
-ZLaP~\cite{zlap} & 65.8 & 64.4 & 62.4 & 12 & 15--1--0 & $<$0.001\\
+ZLaP~\cite{zlap} & \underline{65.8} & 64.4 & 62.4 & 12 & 15--1--0 & $<$0.001\\
 TransCLIP~\cite{transclip} & 65.7 & \textbf{64.9} & 64.0 & 3 & 11--5--0 & 0.009\\
 StatA~\cite{stata} & 62.8 & 61.1 & 61.3 & 10 & 13--3--0 & $<$0.001\\
 \midrule
 EM prior only & 61.3 & 62.0 & 62.9 & 6 & 16--0--0 & $<$0.001\\
-TransCLIP + EM & 64.7 & 64.7 & 64.7 & 1 & 9--6--1 & 0.42\\
+TransCLIP + EM & 64.7 & \underline{64.7} & \underline{64.7} & 1 & 9--6--1 & 0.42\\
 OTTER + EM~\cite{otter} & 61.1 & 61.7 & 62.6 & 7 & 16--0--0 & $<$0.001\\
-\rowcolor{cEM!10}BindBeam (ours) & 65.2 & 64.7 & \textbf{64.9} & 0 & & \\
+\rowcolor{cEM!10}BindBeam (ours) & 65.2 & \underline{64.7} & \textbf{64.9} & 0 & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -346,13 +350,14 @@ costs 15.6 when they are not. That asymmetry is the argument for BindBeam. The b
 label-free statistics, frozen on the audio runs, falls below cosine on 7 of 14 held-out runs at 10$\times$.
 
 
+
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{2.6pt}
-\caption{Ten label-free methods with LLM-written anchors, the same for every method. 12 subsampled runs in four
+\caption{\textbf{Ten label-free methods with LLM-written anchors, the same for every method.} 12 subsampled runs in four
 modalities (audio, image, video, two-class thermal); one open LLM (Llama-3.3 70B) wrote the descriptions three
 independent times, and entries are means over the generations. Top-1 (\%) on balanced data (1$\times$) and at
 50$\times$ imbalance; at 50$\times$: runs below cosine, BindBeam's wins--losses--ties against the method with the
-Wilcoxon $p$, and mean per-class recall (mR). Bold: best.}
+Wilcoxon $p$, and mean per-class recall (mR). \textbf{Bold}: best, \underline{underlined}: second.}
 \label{tab:llm}
 \begin{tabular}{@{}lc|ccrrc@{}}
 \toprule
@@ -364,10 +369,10 @@ OTTER, uniform~\cite{otter} & 65.0 & 43.4 & 12 & 12--0--0 & $<$0.001 & 58.2\\
 BindBeam-Bal (ours) & \textbf{67.8} & 47.7 & 12 & 12--0--0 & $<$0.001 & 60.0\\
 \midrule
 ZLaP~\cite{zlap} & 65.8 & 59.6 & 10 & 11--1--0 & 0.001 & 64.5\\
-TransCLIP~\cite{transclip} & 67.3 & 61.0 & 5 & 11--1--0 & $<$0.001 & 64.7\\
+TransCLIP~\cite{transclip} & \underline{67.3} & 61.0 & 5 & 11--1--0 & $<$0.001 & \underline{64.7}\\
 StatA~\cite{stata} & 67.1 & 60.4 & 8 & 11--0--1 & $<$0.001 & 63.4\\
 \midrule
-EM prior only & 61.9 & 63.2 & 3 & 10--2--0 & 0.18 & 61.4\\
+EM prior only & 61.9 & \underline{63.2} & 3 & 10--2--0 & 0.18 & 61.4\\
 TransCLIP + EM & 66.5 & 62.2 & 5 & 7--3--2 & 0.034 & 64.6\\
 OTTER + EM~\cite{otter} & 62.0 & 62.6 & 3 & 10--2--0 & 0.13 & 61.6\\
 \rowcolor{cEM!10}BindBeam (ours) & 65.5 & \textbf{63.9} & 0 & & & \textbf{65.2}\\
@@ -388,6 +393,8 @@ balanced data and gone at 50$\times$, where 5 to 10 of their 12 runs fall below 
 balanced data TransCLIP leads BindBeam on 10 of the 12 runs, and BindBeam-Bal is best in three of four modalities.
 
 
+
+
 Anchors and rule do not substitute for each other. On audio the rule adds 1.5 points to cosine at 50$\times$ with
 templates and 1.7 with descriptions, so the gains add +6.8, +5.4 and +6.1 points over template cosine at 1, 10 and
 50$\times$ (the separate gains sum to 6.6, 5.1 and 5.8), the best of the ten methods at 10$\times$ and 50$\times$. The LLM is the one stochastic input in the
@@ -398,9 +405,9 @@ of 0.2 to 2.2 points. The best writer, DeepSeek-V3, takes BindBeam to 70.6$\pm$0
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3.4pt}
-\caption{Ablation. Mean top-1 (\%) of the four audio runs, templates. Pseudo-labels with equal (Sinkhorn) or
+\caption{\textbf{Ablation.} Mean top-1 (\%) of the four audio runs, templates. Pseudo-labels with equal (Sinkhorn) or
 EM-estimated class sizes. $\Sh$: no class model (--), or centers with identity, diagonal or full shrunk covariance.
-Graph: $k$-NN on raw or whitened embeddings. Shaded: the full methods. Diagonal rows: TransCLIP's shared diagonal
+\emph{Graph}: $k$-NN on raw or whitened embeddings. Shaded: the full methods. Diagonal rows: TransCLIP's shared diagonal
 covariance~\cite{transclip}. $^\S$A GDA-style classifier~\cite{gda} fitted on our pseudo-labels.}
 \label{tab:abl}
 \begin{tabular}{@{}ll|ccc|ccc@{}}
@@ -414,7 +421,7 @@ diag & -- & 60.0 & 47.9 & 39.2 & 58.0 & 56.5 & 54.6\\
 full$^\S$ & -- & 61.2 & 49.0 & 39.8 & 58.2 & 56.7 & 55.9\\
 full & raw & 61.9 & 51.1 & 41.8 & 58.4 & 57.0 & 56.1\\
 diag & whitened & 60.9 & 50.1 & 41.1 & 58.4 & 56.8 & 54.9\\
-\rowcolor{cEM!10}full & whitened & 62.3 & 51.5 & 42.2 & 58.9 & 57.3 & 56.5\\
+\rowcolor{cEM!10}full & whitened & \textbf{62.3} & \textbf{51.5} & \textbf{42.2} & \textbf{58.9} & \textbf{57.3} & \textbf{56.5}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -486,7 +493,7 @@ generations per model, and all reported results are means over these generations
 descriptions are the only stochastic input to our pipeline. No LLM was used to produce, select, or modify any
 experimental results, embeddings, or labels. The authors used an LLM-based assistant (Claude, Anthropic) to edit and
 restructure the prose of the Related Work, suggest wording, check that numbers in the text matched the tables, and
-help with \LaTeX{} formatting; it also helped write the reproducibility tooling of Sec.~\ref{sec:system}. All scientific content (the research question, method, experiments, analysis and
+help with \LaTeX{} formatting. All scientific content (the research question, method, experiments, analysis and
 conclusions) is the authors' own. The authors reviewed every sentence, checked every number against our experimental
 logs, and verified every citation against the cited paper. The authors take full responsibility for this paper's
 content.
