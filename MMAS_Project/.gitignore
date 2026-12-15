@@ -22,3 +22,6 @@ report/main.pdf
 *.tmp
 *.tmp.npz
 *.part
+report/figures/BindBeam_12.pdf
+report/figures/*.aux
+report/figures/*.log
