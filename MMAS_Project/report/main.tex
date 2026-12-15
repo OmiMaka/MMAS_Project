@@ -99,8 +99,8 @@ mean average precision for two multilabel AudioSet pairs.
 
 The batch-size analysis shows that gains
 depend on the number of unlabeled inputs. Results on naturally imbalanced NYU-D and FLIR are mixed across accuracy and
-mean per-class recall. Every number in this report can be re-derived on a CPU from the public repository
-(Sec.~\ref{sec:system}).
+mean per-class recall. The code, the per-run results and the checks behind every aggregate number in this report are
+in the public repository (Sec.~\ref{sec:system}).
 
 % =====================================================================
 \section{Related Work}
@@ -431,7 +431,11 @@ points and never changes sign.
 
 % =====================================================================
 \section{Reproducibility}\label{sec:system}
-All code, configurations and evidence are in the public repository. A hash-pinned lockfile
+The repository checks four claims and two failure tests: C1, BindBeam-Bal beats cosine on every balanced run; C2,
+it falls below cosine at 50$\times$; C3, BindBeam is never more than 0.5 points below cosine at 10$\times$ or
+50$\times$; C4, a label-free choice between the two variants is never more than 0.5 below cosine; F3, shuffled or
+random-word descriptions gain less than the real ones; F4, centers and covariance fitted on one half of the batch still
+beat cosine on the other half. A hash-pinned lockfile
 (\code{requirements.lock}, Python 3.12, CPU only) fixes the environment. Three configurations are run with
 \code{python scripts/run\_config.py config/<name>.yaml}; times are from \code{experiments/compute.json} on a 2-core CPU.
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
@@ -440,7 +444,8 @@ F3 and F4 (\SmokeTime\,s, gate \SmokeGate).
 \item \code{tables}: recomputes the \TablesChecks{} aggregate numbers quoted above (means, counts, sign and Wilcoxon
 tests, ablation steps) from the cached per-run results in \code{artifacts/paper/} (\TablesTime\,s, gate \TablesGate).
 \item \code{cpu}: the full experiment on the cached ImageBind and LanguageBind embeddings, whose hashes are pinned in
-\code{cache/MANIFEST.json}; it stops before any fit if a file is missing or differs (1--2\,h).
+\code{cache/MANIFEST.json}; it stops before any fit if a file is missing or differs (1--2\,h). Until the embeddings
+are attached to a release, this configuration reports \emph{request evidence}.
 \end{itemize}
 Every prediction goes through one function, and each fit writes a line to \code{trace.jsonl} with the hashes of its
 inputs and of its predictions. \code{scripts/replay.py} re-executes the traced fits; because nothing is initialized at
@@ -450,7 +455,7 @@ the compute record; \code{scripts/validate\_receipt.py --strict} re-checks all o
 method's properties, determinism, replay, tampering with results and the fail-closed data check. On the real runs C1
 (BindBeam-Bal above cosine, balanced) and C2 (below it at 50$\times$) hold on every run; C3 (BindBeam within 0.5 of
 cosine) has one exception, Kinetics-400 with ImageBind at 10$\times$; the label-free choice of variant (C4) fails, as
-reported above.
+reported above. F3 and F4 have so far been run on the synthetic data only.
 
 % =====================================================================
 \section{Discussion and Conclusion}
