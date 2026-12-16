@@ -22,7 +22,7 @@ It exports every bundle to `cache/*.npz`, writes each file's content SHA-256 and
 `descriptions/`, uploads the `.npz` files to the release `cache-v1` if the `gh` CLI is signed in (otherwise it
 lists them for upload on GitHub), and commits the manifest and descriptions. Push, then run `config/cpu.yaml`
 and commit `experiments/` so `compute.json` and `receipt.json` gain the cpu record.
-Arrays are kept in float32, unchanged, so results are identical to the paper's runs.
+Arrays are kept in float32, unchanged, so results are identical to the paper's runs, except ESC-50 and VGGSound with ImageBind: their original bundles were not available, so they were re-extracted (ESC-50 from its release, VGGSound from the 9,888-clip mirror `mteb/VGGSound`). Their balanced accuracies differ from Table 1 by up to 2.1 points, so `configs/expected.json` checks them against their own values and keeps the paper's under `_rebuilt`.
 
 `cache_smoke/` (in the repository) is the synthetic bundle of `config/smoke.yaml`; it is regenerated
 bit-identically by `scripts/make_synthetic.py --seed 0`.
