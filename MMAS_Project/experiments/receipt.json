@@ -1,26 +1,36 @@
 {
  "schema": "mmas-receipt/1",
- "updated_utc": "2026-12-14T23:50:32+00:00",
+ "updated_utc": "2026-12-19T02:07:34+00:00",
  "project": "BindBeam: re-aiming zero-shot classifiers in multimodal binding spaces",
  "repository": {
   "url": "https://github.com/OmiMaka/MMAS_Project",
   "path_in_repo": "MMAS_Project",
-  "commit": "bad0c0b522f134d8b207486074e48210380c76ea",
-  "branch": "final-submission",
+  "commit": "4ff6c2d9f3bbbb4a31e60c8f3b4b2e4b65ee3210",
+  "branch": "main",
   "tracked_files_modified": [
-   "MAS_Project/experiments/compute.json",
+   "MMAS_Project/config/cpu.yaml",
+   "MMAS_Project/config/tables.yaml",
+   "MMAS_Project/experiments/compute.json",
    "MMAS_Project/experiments/pytest_output.txt",
    "MMAS_Project/experiments/receipt.json",
    "MMAS_Project/experiments/smoke/eval_synthetic_imagebind.json",
    "MMAS_Project/experiments/smoke/failure_synthetic_imagebind.json",
-   "MMAS_Project/experiments/smoke/trace.jsonl"
+   "MMAS_Project/experiments/smoke/trace.jsonl",
+   "MMAS_Project/experiments/tables/paper_stats.json",
+   "MMAS_Project/mmas/geometry.py",
+   "MMAS_Project/report.pdf",
+   "MMAS_Project/report/main.tex",
+   "MMAS_Project/report/make_numbers.py",
+   "MMAS_Project/report/numbers.tex",
+   "MMAS_Project/scripts/make_receipt.py",
+   "MMAS_Project/scripts/paper_stats.py"
   ]
  },
  "environment": {
   "lockfile": "requirements.lock",
   "lockfile_sha256": "17df15b6a79b419aa4c03ebb0a3e3143f3c7ad61f14022bde41ed0259c9fd4e5",
-  "python": "3.12.3",
-  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
   "device": "cpu",
   "compute_record": "experiments/compute.json"
  },
@@ -32,9 +42,9 @@
    "config": "config/smoke.yaml",
    "config_sha256": "4250ff2f73a584fb33e0064d8e79c8128d39c8c80b74ed63e25d1ce962d108cf",
    "compute": {
-    "finished_utc": "2026-12-14T23:50:31+00:00",
-    "wall_time_s": 3.42,
-    "peak_rss_mb": 75.6,
+    "finished_utc": "2026-12-19T02:04:12+00:00",
+    "wall_time_s": 3.14,
+    "peak_rss_mb": 76.6,
     "threads": 1,
     "cpu_count": 2,
     "all_steps_ok": true
@@ -135,7 +145,7 @@
    "hypothesis_verdict": "undecided (held-out C1, C3 or C4 not yet run)",
    "replay": {
     "trace": "experiments/smoke/trace.jsonl",
-    "trace_sha256": "5c31b507344f1a4fc56f0315aaca3ed674bf5540ec22247a8dcef21a94117354",
+    "trace_sha256": "c3ed447a1dba57fb61bc13eafb6ef2dd53e5671f289cf0f7e8bd8d139e7abfe2",
     "trace_lines": 161,
     "checked": 161,
     "stride": 1,
@@ -145,15 +155,15 @@
    },
    "artifacts": {
     "experiments/smoke/diagnostics.json": "92ca44f583fbfed02da17f308188fb41ace6f5335aca7462b30ede979ce3c74c",
-    "experiments/smoke/eval_synthetic_imagebind.json": "bc3482dc86da21e725b4252f390b0215760c1937d7fd040e9abdc974a58dffaa",
-    "experiments/smoke/failure_synthetic_imagebind.json": "a6c2e6da6a2e5152d7979c3cba48437e5222dcefd69d067dd98fb3a3a9953cdb",
+    "experiments/smoke/eval_synthetic_imagebind.json": "79b707056e6a9302b13c6bbaacd47fa8dd8aa647c37f1317a57a6031e739c56f",
+    "experiments/smoke/failure_synthetic_imagebind.json": "cde5e1eaa3e010842584c0db07436f5b8934137b7f3fb4605b1f49a4916bc9d6",
     "experiments/smoke/policy.json": "3a3e760bae62aac5f13cf88145095015a4779a904ab5ae701c940a644946db72",
     "experiments/smoke/predictions/eval_synthetic_imagebind.npz": "9b7e4aa4a2978cef47ae0511806d162896b3e9e2f273651180b1b8bd8ff4d1b9",
     "experiments/smoke/predictions/failure_synthetic_imagebind.npz": "24266fcdccb1ee8d6de9d309ba9717edd0f577e984476e4e9d5e8959ee86403a",
     "experiments/smoke/replay_report.json": "d7c54ab1e8b12970819f96ed0ef09907238d37d824f44699ff3df69499b3813b",
     "experiments/smoke/summary.csv": "b506dd448b1631faf9f46f28e84cd2e34706712c07d552688debae8937a39de9",
     "experiments/smoke/tables.md": "ab886e51462fbae435231c8b556789a50a3b319620d8f1527c6f6f0f55574e8f",
-    "experiments/smoke/trace.jsonl": "5c31b507344f1a4fc56f0315aaca3ed674bf5540ec22247a8dcef21a94117354",
+    "experiments/smoke/trace.jsonl": "c3ed447a1dba57fb61bc13eafb6ef2dd53e5671f289cf0f7e8bd8d139e7abfe2",
     "experiments/smoke/verify_report.json": "35b4eff0a837a730fd001748fa7b5e6939569b941703269951b9fee3a88b397f"
    },
    "gate": {
@@ -174,13 +184,13 @@
   "tables": {
    "profile": "tables",
    "description": "Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.",
-   "scope": "Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.",
+   "scope": "Per-run top-1 behind Tables 1-3 and Fig. 3 of the report (artifacts/paper/*.csv). Arithmetic and tests, not new fits.",
    "config": "config/tables.yaml",
-   "config_sha256": "2b00b8afe76cab898461c308247896105b876d5df2da775b00135a2ed845c064",
+   "config_sha256": "81c057b7c1a0119d432a5fd0320f0ee616cc8976e9497f4eba01bc4cd247538e",
    "compute": {
-    "finished_utc": "2026-12-14T23:50:32+00:00",
-    "wall_time_s": 0.8,
-    "peak_rss_mb": 102.0,
+    "finished_utc": "2026-12-19T02:04:56+00:00",
+    "wall_time_s": 0.68,
+    "peak_rss_mb": 102.8,
     "threads": 1,
     "cpu_count": 2,
     "all_steps_ok": true
@@ -212,7 +222,7 @@
     },
     {
      "claim_id": "T2",
-     "text": "Imbalance, template anchors: the Table 2 / Table 10 means and runs-below-cosine counts.",
+     "text": "Imbalance, template anchors: the Table 1 means and runs-below-cosine counts.",
      "obligation": "recompute from template_runs.csv (16 runs, 3 groups)",
      "checker_kind": "deterministic",
      "checker": "experiments/tables/paper_stats.json#status.T2",
@@ -225,7 +235,7 @@
     {
      "claim_id": "T3",
      "text": "At 50x BindBeam leads TransCLIP 11-5 and ties TransCLIP+EM 9-6-1 (Wilcoxon p = 0.42).",
-     "obligation": "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with Tabs. 11-13",
+     "obligation": "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with the per-run results in artifacts/paper/",
      "checker_kind": "statistical",
      "checker": "experiments/tables/paper_stats.json#status.T3",
      "status": "pass",
@@ -237,7 +247,7 @@
     {
      "claim_id": "T4",
      "text": "LLM anchors: BindBeam is the only method never below cosine at 50x; 51 of 60 per-run comparisons favour it.",
-     "obligation": "recompute Table 17 (LLM rows) from delta_llm.csv; deltas agree with Table 18",
+     "obligation": "recompute Table 2 from delta_llm.csv; deltas agree with the per-run results in artifacts/paper/",
      "checker_kind": "statistical",
      "checker": "experiments/tables/paper_stats.json#status.T4",
      "status": "pass",
@@ -272,7 +282,7 @@
     },
     {
      "claim_id": "T7",
-     "text": "Proposition 1: balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
+     "text": "Supplementary bound (not in the 6-page report): balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
      "obligation": "evaluate the bound for C in {10, 50, 309, 1000} and C = 2",
      "checker_kind": "deterministic",
      "checker": "experiments/tables/paper_stats.json#status.T7",
@@ -304,7 +314,7 @@
    "hypothesis_verdict": "every recomputed statistic matches the report",
    "replay": null,
    "artifacts": {
-    "experiments/tables/paper_stats.json": "2ee34fd96e924a8bfd08003d9b033a60776a688ea14da57282538f857f60cc26"
+    "experiments/tables/paper_stats.json": "393c76c29499fab088b0a74de559a76a77c4b62f876ca612816a078be30103be"
    },
    "gate": {
     "outcome": "act",
@@ -319,6 +329,225 @@
     ],
     "reasons": [
      "all gated claims passed (T1, T2, T3, T4, T5, T6, T7); steps ok"
+    ]
+   }
+  },
+  "cpu": {
+   "profile": "cpu",
+   "description": "Full CPU pipeline on cached ImageBind / LanguageBind embeddings, dev then held-out.",
+   "scope": "The 13 encoder-benchmark runs of configs/runs.json, template and LLM anchors, 3 imbalance draws each.",
+   "config": "config/cpu.yaml",
+   "config_sha256": "79f683ffe413a631b5cada516430ac9672af72d5ee5479c6d1e3c34171caa030",
+   "compute": {
+    "finished_utc": "2026-12-19T01:58:58+00:00",
+    "wall_time_s": 4447.13,
+    "peak_rss_mb": 5333.2,
+    "threads": 2,
+    "cpu_count": 2,
+    "all_steps_ok": true
+   },
+   "evidence_missing": false,
+   "inputs": {
+    "cache/esc10_imagebind.npz": "0f955ee25f45a0ddf58cb170a34e77a5904b2142caa9145faa8430173682f206",
+    "cache/esc50_imagebind.npz": "21f3057847647adc7725f3fdee90dbdaf9a662512524bd176fe21f7d9362ce56",
+    "cache/imagenet_imagebind.npz": "7fd23049909ebea371b9489734b57d0123b9c90d829a2962d7c55e0037aa2d23",
+    "cache/imagenet_languagebind.npz": "2615ea1954117a1964d57717c70a5b27800ccc72cd23f4ff0fec34b5267b28d3",
+    "cache/kinetics400_imagebind.npz": "277b526a22e0d0978b040a6755983cc229cc8de9a02e83b5b168efcdcec18b09",
+    "cache/kinetics400_languagebind.npz": "f95d022e4dbddf3e65f19f405fb6dc6de4e4d7228ceefb85b37955ded04f990c",
+    "cache/llvip_imagebind.npz": "a6180987c1ff7cb41812013b337d9972009a4802f76a4a891ef12c17c17eb374",
+    "cache/llvip_languagebind.npz": "1fed07af3bb1f1d36fdb0a2a9d9ba17af570fd81bdc46fd052b1a1ef5eebf412",
+    "cache/places365_imagebind.npz": "aaba9c2437d1dade158563bc8bf6fd97e129cdf304bfed50109fe3dcecce853c",
+    "cache/places365_languagebind.npz": "751705cfbbeab7bf6fe6731889de5ea4f7bd25cd5b72da51cce610f5743d08cc",
+    "cache/us8k_imagebind.npz": "de1662dbb15ea13d8e961bf8e11b3a064317c617ca1361b1e8ba08da2cb05b6a",
+    "cache/us8k_languagebind.npz": "829d4b7ff9a9a18a1e34daa164b0d686b21786f28c4e642f241fd5c4399e00d0",
+    "cache/vggsound_imagebind.npz": "ca69d9af23087deba66292a5398b8a0423b70c3f55b314e4a76ec5259fd0de5e",
+    "cache/MANIFEST.json": "a0c9b61b8f6f3569ad82f2936b32063c8ac5bb075d7f4d5712e8075fe16def24",
+    "configs/expected.json": "20170aa6965baf1734769234b1f3b9070efedd0a14689cd93420e5e9b61bb3eb",
+    "configs/runs.json": "e37e35d93bf4a8adfb6849c61731d9aa08635f0ece6352d6cc5221944ad8ef79"
+   },
+   "claims": [
+    {
+     "claim_id": "C1",
+     "text": "BindBeam-Bal (code: WO+P) beats reproduced cosine on every balanced run.",
+     "obligation": "balanced top-1 of 'WO+P | T' > 'cosine | T' on every eval_*.json",
+     "checker_kind": "deterministic",
+     "checker": "experiments/cpu/verify_report.json#status.C1",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "C2",
+     "text": "BindBeam-Bal falls below cosine under 50x class imbalance (expected failure F1).",
+     "obligation": "IR50 top-1 of 'WO+P | T' < 'cosine | T' on every run",
+     "checker_kind": "deterministic",
+     "checker": "experiments/cpu/verify_report.json#status.C2",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 13,
+     "checks_total": 13,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "C3",
+     "text": "BindBeam (code: EM-WO+P) is never more than 0.5 points below cosine at 10x or 50x imbalance.",
+     "obligation": "IR10 and IR50 top-1 of 'EM-WO+P | T' >= cosine - 0.5 on every run",
+     "checker_kind": "statistical",
+     "checker": "experiments/cpu/verify_report.json#status.C3",
+     "status": "fail",
+     "gated": false,
+     "checks_passed": 23,
+     "checks_total": 26,
+     "failed_checks": [
+      "esc10/imagebind: IR10: EM-WO+P 90.65 vs cosine 91.26",
+      "esc10/imagebind: IR50: EM-WO+P 89.97 vs cosine 91.15",
+      "kinetics400/imagebind: IR10: EM-WO+P 52.84 vs cosine 53.46"
+     ]
+    },
+    {
+     "claim_id": "C4",
+     "text": "The label-free policy is never more than 0.5 points below cosine (balanced, 10x, 50x).",
+     "obligation": "policy choice looked up from the computed variants, >= cosine - 0.5",
+     "checker_kind": "statistical",
+     "checker": "experiments/cpu/verify_report.json#status.C4",
+     "status": "fail",
+     "gated": false,
+     "checks_passed": 32,
+     "checks_total": 39,
+     "failed_checks": [
+      "esc10/imagebind: balanced: policy 91.00 vs cosine 91.75",
+      "esc10/imagebind: IR10: policy 90.65 vs cosine 91.26",
+      "esc10/imagebind: IR50: policy 89.97 vs cosine 91.15",
+      "kinetics400/imagebind: balanced: policy 50.58 vs cosine 52.88",
+      "kinetics400/imagebind: IR10: policy 52.84 vs cosine 53.46",
+      "kinetics400/languagebind: balanced: policy 63.13 vs cosine 63.68",
+      "llvip/imagebind: balanced: policy 57.60 vs cosine 59.82"
+     ]
+    },
+    {
+     "claim_id": "R",
+     "text": "The cached bundles reproduce the balanced cosine and BindBeam-Bal numbers of Table 1.",
+     "obligation": "balanced top-1 within 0.1 of configs/expected.json",
+     "checker_kind": "deterministic",
+     "checker": "experiments/cpu/verify_report.json#status.R",
+     "status": "pass",
+     "gated": true,
+     "checks_passed": 26,
+     "checks_total": 26,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "F3",
+     "text": "The LLM-description gain is specific: shuffled and random-word descriptions gain less.",
+     "obligation": "gain of 'F3 | EM-WO+P | T+D' over T exceeds the gain of each control, every condition",
+     "checker_kind": "statistical",
+     "checker": "experiments/cpu/verify_report.json#status.F3",
+     "status": "no_data",
+     "gated": false,
+     "checks_passed": 0,
+     "checks_total": 0,
+     "failed_checks": []
+    },
+    {
+     "claim_id": "F4",
+     "text": "The gain survives an inductive split: mu_c and Sigma fitted on half A beat cosine on half B.",
+     "obligation": "'F4 | WO inductive A->B' > 'F4 | cosine | B', balanced",
+     "checker_kind": "statistical",
+     "checker": "experiments/cpu/verify_report.json#status.F4",
+     "status": "fail",
+     "gated": false,
+     "checks_passed": 10,
+     "checks_total": 13,
+     "failed_checks": [
+      "imagenet/languagebind: inductive WO 78.55 vs cosine 78.58 (transductive WO 79.83)",
+      "kinetics400/imagebind: inductive WO 50.38 vs cosine 52.59 (transductive WO 57.06)",
+      "kinetics400/languagebind: inductive WO 60.65 vs cosine 62.86 (transductive WO 65.28)"
+     ]
+    }
+   ],
+   "hypothesis_verdict": "contradicted (gain vanishes under F4, or random/shuffled descriptions match LLM ones in F3)",
+   "replay": {
+    "trace": "experiments/cpu/trace.jsonl",
+    "trace_sha256": "004bbdbb6fe7ece78a2e7e502cd9a15d4ea0c0dc1f0601dcbb036559c644872b",
+    "trace_lines": 819,
+    "checked": 33,
+    "stride": 25,
+    "mode": "re-executed",
+    "passed": true,
+    "mismatches": 0
+   },
+   "artifacts": {
+    "experiments/cpu/diagnostics.json": "874342a2d0485a7a1138fcf6180039dcd91e2a08f5ce16b8c8362f2f8ac6c053",
+    "experiments/cpu/eval_esc10_imagebind.json": "4f82bad576f4d2e2f92df2118b0255ddc54c0ed42e1c25219a14b6da23a508d7",
+    "experiments/cpu/eval_esc50_imagebind.json": "dab8af060d4edd9931589b422d27dd394509e55e13247b05c26111b144b22535",
+    "experiments/cpu/eval_imagenet_imagebind.json": "5393dac6aace343c52f20d3730c29de2af06ecf2b844fb5f45fd3cfe7dc18da0",
+    "experiments/cpu/eval_imagenet_languagebind.json": "a162fe42b6010f1589a3df597bf6d9cba5e9d3287f29fe48303ceb632862d076",
+    "experiments/cpu/eval_kinetics400_imagebind.json": "95075534f7d9cd790af6ee337db6329e4d52ef56eb6d0e573beebd12f9340c05",
+    "experiments/cpu/eval_kinetics400_languagebind.json": "92ed746981504dc1d07af06b9473e044c161533c8acfa015077d4a50ee9af05a",
+    "experiments/cpu/eval_llvip_imagebind.json": "b2f36eaadb24146b1e24ce54c7e1f0b3ee7a1fad9d42eb2c981be5df698824a9",
+    "experiments/cpu/eval_llvip_languagebind.json": "42f6efed450801b9a55246dfe5b56924707469a3621859308b10259b11744edc",
+    "experiments/cpu/eval_places365_imagebind.json": "ba472c3a4923ded72b0bc66a7df64c38c9c5e46ee6b34f62865f22979ff82416",
+    "experiments/cpu/eval_places365_languagebind.json": "86c02e12eb3afe8452f8cf536d352ccee9ccee8cc05e628cfe22e58366a60b23",
+    "experiments/cpu/eval_us8k_imagebind.json": "3e2249833b1def2037d6e917a2a0f0d49f7a0d6f05ac13f3a3ab2d467f6eacc6",
+    "experiments/cpu/eval_us8k_languagebind.json": "cee581878a862a04109501449bc708f140c0e718e9042f88c91133a38f680cab",
+    "experiments/cpu/eval_vggsound_imagebind.json": "2ba85aa77cf37503083b4129810d76c8f1f03d32e71bd6205fd6eed970bdde71",
+    "experiments/cpu/failure_esc10_imagebind.json": "6df07e887e888c5026098822d8460a6f63acc528a8dba14f72ce4dd387558878",
+    "experiments/cpu/failure_esc50_imagebind.json": "b111f6aca0305d15fdeb26da11bc2bd2b9145bb05e6637d8654e89beee4186e1",
+    "experiments/cpu/failure_imagenet_imagebind.json": "2158a17c7967d8ca5ddf2644fa33db14dd3ffc7a70af36ac286079fc08c86050",
+    "experiments/cpu/failure_imagenet_languagebind.json": "fdcbabf8af8435c2b4085e43ced16bc375945f359838e1b10cd8fba253259263",
+    "experiments/cpu/failure_kinetics400_imagebind.json": "7332760efbfed84f5fc113acccb1c9f3b36b4efe62a9c908b01ab790778e5736",
+    "experiments/cpu/failure_kinetics400_languagebind.json": "6f1534cdb50a2cb8aae00ae086c70e22ce3e2cd3a710646909a49fbbb5dce06d",
+    "experiments/cpu/failure_llvip_imagebind.json": "0b04a38978e4fc56abd065c2bdde2deabf32704a64adb9ca11b4010c1611820b",
+    "experiments/cpu/failure_llvip_languagebind.json": "e5dc88227a6b65dc0e61b4d0dd042d7f481ef2295abbf04f7cf92aa134beb6eb",
+    "experiments/cpu/failure_places365_imagebind.json": "5e5595014c1575a5f38466fb007e2968e4049ebc4b6a9afb0ee3ced870c5bd5e",
+    "experiments/cpu/failure_places365_languagebind.json": "38f70695f1fb14c844eef38130c56fb405634e7d0087bcfec92355f167cb434c",
+    "experiments/cpu/failure_us8k_imagebind.json": "dd3d07c91ab1e1d8a58cce623b294a455e40ed010bbd26edb11dd80433234ae1",
+    "experiments/cpu/failure_us8k_languagebind.json": "bb753595cd417aab2c294e64c03de56bf0b5d10bfdefa3bc946d993ebfdca282",
+    "experiments/cpu/failure_vggsound_imagebind.json": "d97e0f36ad0335686b1140d623aa11d3ebd1489628de7014aa853bb23089f7fc",
+    "experiments/cpu/policy.json": "57ba89deee05f2552b27c2535444120a4182552a0c2622f1a13983755eb0bc38",
+    "experiments/cpu/predictions/eval_esc10_imagebind.npz": "c4745f37f4a5206996640e3edf7d08fd68bb3fef7fefd758f0d569f6748ac6cb",
+    "experiments/cpu/predictions/eval_esc50_imagebind.npz": "9180b827c4bb2254574909a4274302c7dd1f1a8620d2894e5ba6688c1ba5984e",
+    "experiments/cpu/predictions/eval_imagenet_imagebind.npz": "6a4323bd1dd8fc3dcb8f3fa94b8b4f58f5c6f0b30dd9f2ca42c107c73c086710",
+    "experiments/cpu/predictions/eval_imagenet_languagebind.npz": "e4248653e80516f39eac073404a4cbc070b6357c1c780d0c03263de510077d15",
+    "experiments/cpu/predictions/eval_kinetics400_imagebind.npz": "88b53f5ac8d8c2a7b961b616cfa776990debf2d0fd3c4bdff3e81e5439666769",
+    "experiments/cpu/predictions/eval_kinetics400_languagebind.npz": "94dff935d004a9c80b84b336c58ddbc6851249e86efe81394100469ff29d7dfc",
+    "experiments/cpu/predictions/eval_llvip_imagebind.npz": "8f05ed601205ddd9d4f6cfd18d0fe854f714b5a7f32b8f6fdbd0f5d2ec43830d",
+    "experiments/cpu/predictions/eval_llvip_languagebind.npz": "c8d3305a81f04cb97e24ddf076f030c7398f18d6297c575c1fdbd88a56e3fae5",
+    "experiments/cpu/predictions/eval_places365_imagebind.npz": "3dafc919be1d26b13e7898c6e13eb5c57e226f49f32427aa3ec4481c0c5ae4c8",
+    "experiments/cpu/predictions/eval_places365_languagebind.npz": "032b78706df35ceee91f6cb0d36cd5c2f999cb598d7b1e79018ce1580c0d9491",
+    "experiments/cpu/predictions/eval_us8k_imagebind.npz": "22cf23f589ced46a7f57ee224f0df440fc00227b83149bd8c0ea6e91252afdb3",
+    "experiments/cpu/predictions/eval_us8k_languagebind.npz": "36edcb70e777f7f09105ddcc0ebee980c9d8da3788278fea535429b57762be11",
+    "experiments/cpu/predictions/eval_vggsound_imagebind.npz": "02d73ea38bb6ce267285d725ab5af615f481d78944e775a22afef54d8236ea13",
+    "experiments/cpu/predictions/failure_esc10_imagebind.npz": "c8e44342f0c9f57f8fc0202818c9e7734c485fd10307d839deb49179e274b195",
+    "experiments/cpu/predictions/failure_esc50_imagebind.npz": "c071a5ac5a7ef888502a15c994735b27f30503748dc241b925856b9de4e7ac6a",
+    "experiments/cpu/predictions/failure_imagenet_imagebind.npz": "5c023b153ed3edf08c1fc730942cc31fbb8305e7d84a22ea0d45b80214419dcd",
+    "experiments/cpu/predictions/failure_imagenet_languagebind.npz": "c31615281bebe231b9e75bcc73ea7edfc91184c2894086120ae0b401cedcf4c4",
+    "experiments/cpu/predictions/failure_kinetics400_imagebind.npz": "e982929e76766bbacd12d2102b5b5a8ab38bf1955ac7e2c1f5b0bc04bb4ea776",
+    "experiments/cpu/predictions/failure_kinetics400_languagebind.npz": "20038ccb6cd5b2642aa5cd7df15d7f4278dce04856f0b761af8b2134cd31a0c9",
+    "experiments/cpu/predictions/failure_llvip_imagebind.npz": "9fed4569e97084b702131792dac1b82c0fb0c6d6d5c4369dff1b01a921344fae",
+    "experiments/cpu/predictions/failure_llvip_languagebind.npz": "4ab3c9a45ff95162b60c81716b2ebaef7fda6529de0a0a6757baa223b9d690f0",
+    "experiments/cpu/predictions/failure_places365_imagebind.npz": "08d7ccc66a059c66734a9ff51d5c16faa3ae21e819eb9f325e7b9d47f61a2b0b",
+    "experiments/cpu/predictions/failure_places365_languagebind.npz": "ad8704a2584238653f6d6fa95c31911f74561e88d64deda7d86b1ac542f07617",
+    "experiments/cpu/predictions/failure_us8k_imagebind.npz": "ad45038846789335f1bb3ac29577fe1dbde39c0c19f2adbb70b63baabdbb9c77",
+    "experiments/cpu/predictions/failure_us8k_languagebind.npz": "0129f7640acd0c66aa5a88ee9188790748a6976aea75edbe84e5d263b53c5c85",
+    "experiments/cpu/predictions/failure_vggsound_imagebind.npz": "17ee6b505f5406eaf73505f35c9c2b9195a3b2c96fa6ebce240e76e24cec5693",
+    "experiments/cpu/replay_report.json": "de935ae7e9ad347c2f531915d1539d761690983c7e081df73305bc2bdec36079",
+    "experiments/cpu/summary.csv": "b987cf437787db157b2f20fd19eb7d896ecc58b11f21051c2fb41d566beeb197",
+    "experiments/cpu/tables.md": "d672e7cd0dc0f3ef3f5bdfbc2f6f9f4f8d95622818942220d5619d82da060dfc",
+    "experiments/cpu/trace.jsonl": "004bbdbb6fe7ece78a2e7e502cd9a15d4ea0c0dc1f0601dcbb036559c644872b",
+    "experiments/cpu/verify_report.json": "133acf1cc4dfceb2830ec49cef7ecfe5ab9d7bf77d83be142502a759e156902c"
+   },
+   "gate": {
+    "outcome": "act",
+    "gated_claims": [
+     "R",
+     "C1",
+     "C2"
+    ],
+    "reasons": [
+     "all gated claims passed (R, C1, C2); steps ok; replay bit-exact"
     ]
    }
   }

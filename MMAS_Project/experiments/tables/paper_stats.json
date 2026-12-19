@@ -2035,18 +2035,18 @@
    "statistical"
   ],
   "T2": [
-   "Imbalance, template anchors: the Table 2 / Table 10 means and runs-below-cosine counts.",
+   "Imbalance, template anchors: the Table 1 means and runs-below-cosine counts.",
    "recompute from template_runs.csv (16 runs, 3 groups)",
    "deterministic"
   ],
   "T3": [
    "At 50x BindBeam leads TransCLIP 11-5 and ties TransCLIP+EM 9-6-1 (Wilcoxon p = 0.42).",
-   "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with Tabs. 11-13",
+   "recompute W-L-T, sign and Wilcoxon tests from delta50_template.csv; deltas agree with the per-run results in artifacts/paper/",
    "statistical"
   ],
   "T4": [
    "LLM anchors: BindBeam is the only method never below cosine at 50x; 51 of 60 per-run comparisons favour it.",
-   "recompute Table 17 (LLM rows) from delta_llm.csv; deltas agree with Table 18",
+   "recompute Table 2 from delta_llm.csv; deltas agree with the per-run results in artifacts/paper/",
    "statistical"
   ],
   "T5": [
@@ -2060,7 +2060,7 @@
    "deterministic"
   ],
   "T7": [
-   "Proposition 1: balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
+   "Supplementary bound (not in the 6-page report): balanced pseudo-labels put at most 0.71-0.73 (10x) / 0.56-0.59 (50x) of the mass on true classes.",
    "evaluate the bound for C in {10, 50, 309, 1000} and C = 2",
    "deterministic"
   ],

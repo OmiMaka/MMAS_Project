@@ -439,30 +439,32 @@ points and never changes sign.
 % =====================================================================
 \section{Reproducibility}\label{sec:system}
 The repository checks four claims and two failure tests: C1, BindBeam-Bal beats cosine on every balanced run; C2,
-it falls below cosine at 50$\times$; C3, BindBeam is never more than 0.5 points below cosine at 10$\times$ or
-50$\times$; C4, a label-free choice between the two variants is never more than 0.5 below cosine; F3, shuffled or
-random-word descriptions gain less than the real ones; F4, centers and covariance fitted on one half of the batch still
-beat cosine on the other half. A hash-pinned lockfile
-(\code{requirements.lock}, Python 3.12, CPU only) fixes the environment. Three configurations are run with
-\code{python scripts/run\_config.py config/<name>.yaml}; times are from \code{experiments/compute.json} on a 2-core CPU.
+it falls below cosine at 50$\times$; C3, BindBeam is never more than 0.5 below cosine at 10$\times$ or 50$\times$;
+C4, neither is a label-free choice between the two variants; F3, shuffled or random-word descriptions gain less; F4, centers and covariance fitted on half the batch still beat cosine on the other half. A hash-pinned
+lockfile (\code{requirements.lock}, Python 3.12, CPU only) fixes the environment, and
+\code{scripts/run\_config.py config/<name>.yaml} runs three configurations (2-core CPU):
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item \code{smoke}: synthetic embeddings with both failure modes built in; runs the whole pipeline and checks C1--C4,
-F3 and F4 (\SmokeTime\,s, gate \SmokeGate).
-\item \code{tables}: recomputes the \TablesChecks{} aggregate numbers quoted above (means, counts, sign and Wilcoxon
-tests, ablation steps) from the cached per-run results in \code{artifacts/paper/} (\TablesTime\,s, gate \TablesGate).
-\item \code{cpu}: the full experiment on the cached ImageBind and LanguageBind embeddings listed in
-\code{cache/MANIFEST.json}, whose hashes are filled in when the embeddings are released; it stops before any fit if a
-file is missing or differs, and until the release it reports \emph{request evidence}.
+\item \code{smoke}: synthetic embeddings with both failure modes built in; checks C1--C4, F3, F4 (\SmokeTime\,s,
+gate \SmokeGate).
+\item \code{tables}: recomputes the \TablesChecks{} aggregate numbers quoted above from the per-run results in
+\code{artifacts/paper/} (\TablesTime\,s, gate \TablesGate).
+\item \code{cpu}: the full experiment on \CpuRuns{} ImageBind and LanguageBind runs, from released embeddings
+(781\,MB) pinned by SHA-256 in \code{cache/MANIFEST.json}; it stops before any fit if a file differs (\CpuTime\,min,
+\CpuRSS\,GB peak, gate \CpuGate).
 \end{itemize}
-Every prediction goes through one function, and each fit writes a line to \code{trace.jsonl} with the hashes of its
-inputs and of its predictions. \code{scripts/replay.py} re-executes the traced fits; because nothing is initialized at
-random, all \SmokeTrace{} smoke fits reproduce bit for bit. \code{experiments/receipt.json} records, per configuration,
-each claim with its checker and status, the hashes of the lockfile, configuration, inputs and outputs, the commit and
-the compute record; \code{scripts/validate\_receipt.py --strict} re-checks all of them. \TestsPassed{} tests cover the
-method's properties, determinism, replay, tampering with results and the fail-closed data check. On the real runs C1
-(BindBeam-Bal above cosine, balanced) and C2 (below it at 50$\times$) hold on every run; C3 (BindBeam within 0.5 of
-cosine) has one exception, Kinetics-400 with ImageBind at 10$\times$; the label-free choice of variant (C4) fails, as
-reported above. F3 and F4 have so far been run on the synthetic data only.
+Each fit writes its input and prediction hashes to \code{trace.jsonl}; \code{scripts/replay.py} re-executes all
+\SmokeTrace{} smoke fits and every 25th of the \CpuFits{} cpu fits, which reproduce \CpuReplayOK.
+\code{experiments/receipt.json} records each claim's status with the hashes of lockfile, configuration, inputs,
+outputs and commit, and \code{scripts/validate\_receipt.py --strict} re-checks them; \TestsPassed{} tests pass.
+
+On the real embeddings, balanced cosine and BindBeam-Bal match their reference values in all \CpuRTotal{} checks;
+ImageBind's ESC-50 and VGGSound embeddings were re-extracted and differ from Tab.~\ref{tab:imb} by up to 2.1 points.
+C1 and C2 hold on all \CpuCITotal{} runs. C3 holds in \CpuCIIIPass{} of \CpuCIIITotal{} checks, failing on
+Kinetics-400 with ImageBind at 10$\times$ ($-0.6$) and on ESC-10 ($-0.6$, $-1.2$). C4 fails in 7 of
+\CpuCIVTotal{}. F4 holds on \CpuFIVPass{} of \CpuFIVTotal{} runs and fails on Kinetics-400 (about five inputs per
+class per half) and by 0.03 on ImageNet with LanguageBind: the gain needs the batch it is fitted on, and by the rule in
+\code{verify.py} the receipt marks the hypothesis contradicted. F3 has run on synthetic data only, since the
+description texts are not yet released.
 
 % =====================================================================
 \section{Discussion and Conclusion}
@@ -498,6 +500,7 @@ conclusions) is the authors' own. The authors reviewed every sentence, checked e
 logs, and verified every citation against the cited paper. The authors take full responsibility for this paper's
 content.
 
+\clearpage
 {\small
 \bibliographystyle{abbrvnat}
 \setlength{\bibsep}{1pt}

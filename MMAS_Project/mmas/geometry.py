@@ -25,9 +25,10 @@ def unit(X, eps=1e-12):
 
 
 def softmax(L):
-    L = L - L.max(1, keepdims=True)
-    P = np.exp(L)
-    return P / P.sum(1, keepdims=True)
+    P = L - L.max(1, keepdims=True)          # one N x C buffer, reused in place (same arithmetic)
+    np.exp(P, out=P)
+    P /= P.sum(1, keepdims=True)
+    return P
 
 
 # ------------------------------------------------------------------ mass geometry (pseudo-labels)
@@ -106,8 +107,10 @@ def whiten_op(Wi):
 
 
 # ------------------------------------------------------------------ data geometry (k-NN smoothing)
-def knn_graph(X, k=K_NN, chunk=2000):
+def knn_graph(X, k=K_NN, chunk=None):
     N = len(X)
+    if chunk is None:                          # cap each block at ~25M similarities (200 MB) so ImageNet
+        chunk = min(2000, max(64, 25_000_000 // max(N, 1)))   # (N=50k) fits in 8 GB; rows are independent
     idx, w = np.empty((N, k), int), np.empty((N, k))
     for s in range(0, N, chunk):
         G = X[s:s + chunk] @ X.T
@@ -121,7 +124,9 @@ def knn_graph(X, k=K_NN, chunk=2000):
 def _prop(w, Q, idx):
     out = np.zeros_like(Q)
     for j in range(idx.shape[1]):
-        out += w[:, j:j + 1] * Q[idx[:, j]]
+        t = Q[idx[:, j]]
+        t *= w[:, j:j + 1]                     # same product as w * Q[idx], without a second N x C temporary
+        out += t
     return out
 
 

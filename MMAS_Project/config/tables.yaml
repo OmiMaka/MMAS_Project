@@ -1,6 +1,6 @@
 # Tables configuration: re-derive every aggregate statistic the report quotes from the cached per-run
 # results in artifacts/paper/ (means over runs, runs below cosine, wins-losses-ties, sign and Wilcoxon
-# tests, ablation steps, LLM-writer gains, the Proposition 1 bound). CPU only, a few seconds, no downloads.
+# tests, ablation steps, LLM-writer gains, a supplementary bound on balanced pseudo-labels). CPU only, a few seconds, no downloads.
 #
 #   python scripts/run_config.py config/tables.yaml
 #
@@ -9,7 +9,7 @@
 
 name: tables
 description: Recompute the report's aggregate statistics from the cached per-run results and cross-check the tables.
-scope: Per-run top-1 of the BindBeam paper (Tabs. 4, 11-14, 16, 18-20; Fig. 3). Arithmetic and tests, not new fits.
+scope: Per-run top-1 behind Tables 1-3 and Fig. 3 of the report (artifacts/paper/*.csv). Arithmetic and tests, not new fits.
 
 fresh: true                           # empty the results folder first: every fit is recomputed, never resumed
 threads: 1

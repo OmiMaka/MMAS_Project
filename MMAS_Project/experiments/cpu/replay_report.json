@@ -1,0 +1,9 @@
+{
+ "trace": "experiments/cpu/trace.jsonl",
+ "trace_lines": 819,
+ "checked": 33,
+ "stride": 25,
+ "mode": "re-executed",
+ "mismatches": [],
+ "passed": true
+}

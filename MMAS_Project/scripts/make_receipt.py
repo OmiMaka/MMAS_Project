@@ -66,7 +66,8 @@ def git_info():
     status = g("status", "--porcelain", "--untracked-files=no", ".")
     return {"url": "https://github.com/OmiMaka/MMAS_Project", "path_in_repo": "MMAS_Project",
             "commit": g("rev-parse", "HEAD"), "branch": g("rev-parse", "--abbrev-ref", "HEAD"),
-            "tracked_files_modified": [] if not status else [ln[3:] for ln in status.splitlines()]}
+            # strip() above eats the first line's leading status column, so split off the path by whitespace
+            "tracked_files_modified": [] if not status else [ln.split(None, 1)[1] for ln in status.splitlines()]}
 
 
 def hash_tree(folder, skip=("receipt.json",)):

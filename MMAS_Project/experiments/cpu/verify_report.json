@@ -1,0 +1,689 @@
+{
+ "status": {
+  "C1": true,
+  "C2": true,
+  "C3": false,
+  "C4": false,
+  "R": true,
+  "F3": null,
+  "F4": false
+ },
+ "verdict": "contradicted (gain vanishes under F4, or random/shuffled descriptions match LLM ones in F3)",
+ "checks": {
+  "C1": [
+   {
+    "run": "esc10/imagebind",
+    "ok": true,
+    "detail": "[dev] WO+P 96.50 vs cosine 91.75"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "[dev] WO+P 77.65 vs cosine 66.25"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 80.41 vs cosine 77.53"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 80.79 vs cosine 78.73"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 60.23 vs cosine 52.88"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 66.98 vs cosine 63.68"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 69.04 vs cosine 59.82"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 88.96 vs cosine 84.39"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 47.91 vs cosine 46.08"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 47.15 vs cosine 44.75"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "[dev] WO+P 53.73 vs cosine 48.91"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "[dev] WO+P 84.24 vs cosine 80.18"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "[heldout] WO+P 31.77 vs cosine 27.75"
+   }
+  ],
+  "C2": [
+   {
+    "run": "esc10/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 59.59 vs cosine 91.15"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 51.11 vs cosine 65.69"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 57.24 vs cosine 77.37"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "50x: WO+P 58.70 vs cosine 78.47"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 49.40 vs cosine 53.23"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "50x: WO+P 52.35 vs cosine 62.67"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 54.20 vs cosine 81.13"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "50x: WO+P 50.87 vs cosine 77.00"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 37.25 vs cosine 46.33"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "50x: WO+P 37.39 vs cosine 45.08"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 37.40 vs cosine 45.82"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "50x: WO+P 55.26 vs cosine 78.58"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "50x: WO+P 25.89 vs cosine 27.03"
+   }
+  ],
+  "C3": [
+   {
+    "run": "esc10/imagebind",
+    "ok": false,
+    "detail": "IR10: EM-WO+P 90.65 vs cosine 91.26"
+   },
+   {
+    "run": "esc10/imagebind",
+    "ok": false,
+    "detail": "IR50: EM-WO+P 89.97 vs cosine 91.15"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 66.96 vs cosine 66.07"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 66.99 vs cosine 65.69"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 78.83 vs cosine 77.36"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 79.48 vs cosine 77.37"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 79.63 vs cosine 78.47"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 80.04 vs cosine 78.47"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": false,
+    "detail": "IR10: EM-WO+P 52.84 vs cosine 53.46"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 53.70 vs cosine 53.23"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 63.25 vs cosine 63.10"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 64.05 vs cosine 62.67"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 85.34 vs cosine 77.92"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 91.18 vs cosine 81.13"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 84.83 vs cosine 78.00"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 83.97 vs cosine 77.00"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 46.99 vs cosine 46.20"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 47.75 vs cosine 46.33"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 46.26 vs cosine 45.00"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 46.79 vs cosine 45.08"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 49.80 vs cosine 48.41"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 47.06 vs cosine 45.82"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 82.11 vs cosine 79.69"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 80.87 vs cosine 78.58"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "IR10: EM-WO+P 28.31 vs cosine 27.24"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "IR50: EM-WO+P 27.78 vs cosine 27.03"
+   }
+  ],
+  "C4": [
+   {
+    "run": "esc10/imagebind",
+    "ok": false,
+    "detail": "balanced: policy 91.00 vs cosine 91.75"
+   },
+   {
+    "run": "esc10/imagebind",
+    "ok": false,
+    "detail": "IR10: policy 90.65 vs cosine 91.26"
+   },
+   {
+    "run": "esc10/imagebind",
+    "ok": false,
+    "detail": "IR50: policy 89.97 vs cosine 91.15"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 68.95 vs cosine 66.25"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 66.96 vs cosine 66.07"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 66.99 vs cosine 65.69"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 79.15 vs cosine 77.53"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 78.83 vs cosine 77.36"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 79.48 vs cosine 77.37"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "balanced: policy 79.64 vs cosine 78.73"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "IR10: policy 79.63 vs cosine 78.47"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "IR50: policy 80.04 vs cosine 78.47"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": false,
+    "detail": "balanced: policy 50.58 vs cosine 52.88"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": false,
+    "detail": "IR10: policy 52.84 vs cosine 53.46"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 53.70 vs cosine 53.23"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": false,
+    "detail": "balanced: policy 63.13 vs cosine 63.68"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "IR10: policy 63.25 vs cosine 63.10"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "IR50: policy 64.05 vs cosine 62.67"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": false,
+    "detail": "balanced: policy 57.60 vs cosine 59.82"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 85.34 vs cosine 77.92"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 91.18 vs cosine 81.13"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "balanced: policy 88.96 vs cosine 84.39"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "IR10: policy 84.83 vs cosine 78.00"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "IR50: policy 83.97 vs cosine 77.00"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 46.73 vs cosine 46.08"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 46.99 vs cosine 46.20"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 47.75 vs cosine 46.33"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "balanced: policy 45.94 vs cosine 44.75"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "IR10: policy 46.26 vs cosine 45.00"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "IR50: policy 46.79 vs cosine 45.08"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 51.73 vs cosine 48.91"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 49.80 vs cosine 48.41"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 47.06 vs cosine 45.82"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "balanced: policy 83.20 vs cosine 80.18"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "IR10: policy 82.11 vs cosine 79.69"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "IR50: policy 80.87 vs cosine 78.58"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "balanced: policy 30.09 vs cosine 27.75"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "IR10: policy 28.31 vs cosine 27.24"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "IR50: policy 27.78 vs cosine 27.03"
+   }
+  ],
+  "R": [
+   {
+    "run": "esc10/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 91.8, here 91.75"
+   },
+   {
+    "run": "esc10/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 96.5, here 96.50"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 77.7, here 77.65"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 66.2, here 66.25"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 77.5, here 77.53"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 80.4, here 80.41"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 78.7, here 78.73"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 80.8, here 80.79"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 52.9, here 52.88"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 60.2, here 60.23"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 63.7, here 63.68"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 67.0, here 66.98"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 59.8, here 59.82"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 69.0, here 69.04"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 84.4, here 84.39"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 89.0, here 88.96"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 46.1, here 46.08"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 47.9, here 47.91"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 44.8, here 44.75"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 47.2, here 47.15"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 48.9, here 48.91"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 53.7, here 53.73"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 80.2, here 80.18"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 84.2, here 84.24"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "WO+P | T: paper 31.8, here 31.77"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "cosine | T: paper 27.8, here 27.75"
+   }
+  ],
+  "F3": [],
+  "F4": [
+   {
+    "run": "esc10/imagebind",
+    "ok": true,
+    "detail": "inductive WO 94.67 vs cosine 91.33 (transductive WO 93.00)"
+   },
+   {
+    "run": "esc50/imagebind",
+    "ok": true,
+    "detail": "inductive WO 74.37 vs cosine 66.10 (transductive WO 72.73)"
+   },
+   {
+    "run": "imagenet/imagebind",
+    "ok": true,
+    "detail": "inductive WO 78.19 vs cosine 77.44 (transductive WO 79.41)"
+   },
+   {
+    "run": "imagenet/languagebind",
+    "ok": false,
+    "detail": "inductive WO 78.55 vs cosine 78.58 (transductive WO 79.83)"
+   },
+   {
+    "run": "kinetics400/imagebind",
+    "ok": false,
+    "detail": "inductive WO 50.38 vs cosine 52.59 (transductive WO 57.06)"
+   },
+   {
+    "run": "kinetics400/languagebind",
+    "ok": false,
+    "detail": "inductive WO 60.65 vs cosine 62.86 (transductive WO 65.28)"
+   },
+   {
+    "run": "llvip/imagebind",
+    "ok": true,
+    "detail": "inductive WO 67.13 vs cosine 59.69 (transductive WO 67.29)"
+   },
+   {
+    "run": "llvip/languagebind",
+    "ok": true,
+    "detail": "inductive WO 87.20 vs cosine 84.16 (transductive WO 86.78)"
+   },
+   {
+    "run": "places365/imagebind",
+    "ok": true,
+    "detail": "inductive WO 46.99 vs cosine 45.98 (transductive WO 47.75)"
+   },
+   {
+    "run": "places365/languagebind",
+    "ok": true,
+    "detail": "inductive WO 46.31 vs cosine 44.68 (transductive WO 46.84)"
+   },
+   {
+    "run": "us8k/imagebind",
+    "ok": true,
+    "detail": "inductive WO 53.99 vs cosine 48.94 (transductive WO 53.14)"
+   },
+   {
+    "run": "us8k/languagebind",
+    "ok": true,
+    "detail": "inductive WO 84.13 vs cosine 80.09 (transductive WO 83.66)"
+   },
+   {
+    "run": "vggsound/imagebind",
+    "ok": true,
+    "detail": "inductive WO 30.76 vs cosine 27.45 (transductive WO 30.88)"
+   }
+  ]
+ },
+ "policy": {
+  "ratio_thr": 2.0,
+  "agree_thr": 0.0,
+  "estimator": "em",
+  "calibrated_on": [
+   "esc50/imagebind",
+   "esc10/imagebind",
+   "us8k/imagebind",
+   "us8k/languagebind"
+  ],
+  "calibration_metric": "top1"
+ }
+}

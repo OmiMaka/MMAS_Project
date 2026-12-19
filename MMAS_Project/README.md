@@ -23,7 +23,7 @@ python -m pip install --require-hashes -r requirements.lock         # exact envi
 python -m pytest | tee experiments/pytest_output.txt                # 21 tests, ~15 s
 python scripts/run_config.py config/smoke.yaml                      # synthetic end to end + replay, ~5 s
 python scripts/run_config.py config/tables.yaml                     # report statistics from cached per-run results, ~1 s
-python scripts/fetch_cache.py && python scripts/run_config.py config/cpu.yaml   # real embeddings, once released (est. 1-2 h on 2 cores)
+python scripts/fetch_cache.py && python scripts/run_config.py config/cpu.yaml   # real embeddings (781 MB download; 74 min, 5.2 GB RAM on 2 cores)
 python scripts/validate_receipt.py experiments/receipt.json --strict | tee experiments/validate_output.txt
 ```
 
@@ -52,11 +52,13 @@ fails or a gated claim does not pass.
 | profile | inputs | what it establishes | runtime |
 |---|---|---|---|
 | `smoke` | synthetic bundle, regenerated bit-identically (`cache_smoke/`) | the whole pipeline (diagnose, evaluate, failure tests, calibrate, report, verify) runs and every fit replays bit-exactly; C1-C4, F3, F4 on data with both failure modes built in | ~5 s |
-| `tables` | per-run results of the paper (`artifacts/paper/*.csv`) | every aggregate the report quotes (means over runs, runs below cosine, wins-losses-ties, sign and Wilcoxon tests, ablation steps, LLM-writer gains, Proposition 1) follows from the per-run numbers; the tables agree with each other | ~1 s |
-| `cpu` | cached ImageBind / LanguageBind embeddings (`cache/MANIFEST.json`) | the 13 runs of `configs/runs.json` from embeddings: R (Table 1 reproduced), C1, C2 gated; C3, C4, F3, F4 measured | est. 1-2 h, not yet measured |
+| `tables` | per-run results of the paper (`artifacts/paper/*.csv`) | every aggregate the report quotes (means over runs, runs below cosine, wins-losses-ties, sign and Wilcoxon tests, ablation steps, LLM-writer gains, a supplementary bound) follows from the per-run numbers; the tables agree with each other | ~1 s |
+| `cpu` | cached ImageBind / LanguageBind embeddings (`cache/MANIFEST.json`) | the 13 runs of `configs/runs.json` from embeddings: R (Table 1 reproduced), C1, C2 gated; C3, C4, F3, F4 measured. Last run: gate `act`; C1, C2 13/13, R 26/26; C3 23/26, C4 32/39, F4 10/13 fail; F3 no data (description texts not yet released) | 74 min, 5.2 GB peak (2 cores, 8 GB) |
 
 The CPU profile fails closed: `scripts/fetch_cache.py` verifies the content SHA-256 of every bundle before any
-step runs. Until the bundles are published (`cache/README.md`), it stops with gate `request_evidence`.
+step runs; if a bundle is missing or differs it stops with gate `request_evidence` or `refuse`. All 13 bundles are
+published (release `cache-v1`). Peak memory needs about 6 GB free; on smaller machines run the light datasets only,
+e.g. `python scripts/run_experiments.py evaluate --only esc50,us8k,kinetics400,llvip`.
 
 ## Trace, replay and receipt
 

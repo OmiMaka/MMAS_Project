@@ -1,0 +1,93 @@
+{
+ "esc50/imagebind": {
+  "anchor_gap_mean": 0.30802588541626613,
+  "anchor_gap_min": 0.17282218963216295,
+  "anchor_gap_max": 0.43258273245909196,
+  "anisotropy": 15791.806346206717,
+  "misaimed_fraction": 0.26
+ },
+ "esc10/imagebind": {
+  "anchor_gap_mean": 0.36626377204101257,
+  "anchor_gap_min": 0.1354843016941965,
+  "anchor_gap_max": 0.45274494311855873,
+  "anisotropy": 7.004858397069321e+16,
+  "misaimed_fraction": 0.1
+ },
+ "us8k/imagebind": {
+  "anchor_gap_mean": 0.26789557995377944,
+  "anchor_gap_min": 0.11790756501480457,
+  "anchor_gap_max": 0.39031643677012406,
+  "anisotropy": 11765.761836172353,
+  "misaimed_fraction": 0.2
+ },
+ "us8k/languagebind": {
+  "anchor_gap_mean": 0.34148355939283653,
+  "anchor_gap_min": 0.29387002165751847,
+  "anchor_gap_max": 0.393562834841543,
+  "anisotropy": 1042.3257021197612,
+  "misaimed_fraction": 0.0
+ },
+ "vggsound/imagebind": {
+  "anchor_gap_mean": 0.2790631572967238,
+  "anchor_gap_min": -0.008612096009369699,
+  "anchor_gap_max": 0.5827115582535896,
+  "anisotropy": 6764.601285636405,
+  "misaimed_fraction": 0.5307443365695793
+ },
+ "imagenet/imagebind": {
+  "anchor_gap_mean": 0.3941760481329732,
+  "anchor_gap_min": 0.20111863887484777,
+  "anchor_gap_max": 0.4766061054925847,
+  "anisotropy": 72.12779726766529,
+  "misaimed_fraction": 0.046
+ },
+ "imagenet/languagebind": {
+  "anchor_gap_mean": 0.29604406237132924,
+  "anchor_gap_min": 0.15578221169418857,
+  "anchor_gap_max": 0.3808686941904396,
+  "anisotropy": 32.3977686645231,
+  "misaimed_fraction": 0.048
+ },
+ "places365/imagebind": {
+  "anchor_gap_mean": 0.3447476495693586,
+  "anchor_gap_min": 0.16776459183824538,
+  "anchor_gap_max": 0.42394697955750227,
+  "anisotropy": 79.29603784480196,
+  "misaimed_fraction": 0.14246575342465753
+ },
+ "places365/languagebind": {
+  "anchor_gap_mean": 0.25098034367271543,
+  "anchor_gap_min": 0.11958568480979215,
+  "anchor_gap_max": 0.3349521677726154,
+  "anisotropy": 43.66626956010839,
+  "misaimed_fraction": 0.1643835616438356
+ },
+ "kinetics400/imagebind": {
+  "anchor_gap_mean": 0.35590752870835884,
+  "anchor_gap_min": 0.20587598034647558,
+  "anchor_gap_max": 0.4423955950948974,
+  "anisotropy": 194.06595435515968,
+  "misaimed_fraction": 0.2025
+ },
+ "kinetics400/languagebind": {
+  "anchor_gap_mean": 0.19998968148839416,
+  "anchor_gap_min": 0.06799552498924966,
+  "anchor_gap_max": 0.2876953201841868,
+  "anisotropy": 187.47583933096902,
+  "misaimed_fraction": 0.1625
+ },
+ "llvip/imagebind": {
+  "anchor_gap_mean": 0.050610451158303274,
+  "anchor_gap_min": 0.02398371214241441,
+  "anchor_gap_max": 0.07723719017419214,
+  "anisotropy": 17156.729212603143,
+  "misaimed_fraction": 0.5
+ },
+ "llvip/languagebind": {
+  "anchor_gap_mean": 0.14816683033976624,
+  "anchor_gap_min": 0.13314705238027347,
+  "anchor_gap_max": 0.16318660829925904,
+  "anisotropy": 850.2327051806668,
+  "misaimed_fraction": 0.0
+ }
+}

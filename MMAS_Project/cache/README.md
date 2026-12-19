@@ -2,7 +2,7 @@
 
 The CPU profile runs on frozen ImageBind / LanguageBind embeddings extracted once on a GPU
 (`scripts/extract_embeddings.py`, `scripts/embed_descriptions.py`). They are too large for git, so they are
-published as release assets and listed here with their content SHA-256 (filled in when they are released):
+published as release assets and listed here with their content SHA-256 (all 13 are released as assets of the GitHub release `cache-v1`):
 
 ```bash
 python scripts/fetch_cache.py          # downloads every file listed in MANIFEST.json and verifies its hash

@@ -1,0 +1,12 @@
+{
+ "ratio_thr": 2.0,
+ "agree_thr": 0.0,
+ "estimator": "em",
+ "calibrated_on": [
+  "esc50/imagebind",
+  "esc10/imagebind",
+  "us8k/imagebind",
+  "us8k/languagebind"
+ ],
+ "calibration_metric": "top1"
+}

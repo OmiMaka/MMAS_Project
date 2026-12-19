@@ -341,20 +341,20 @@
   }
  },
  "seconds": {
-  "F3 | cosine | T": 0.010673046112060547,
-  "F3 | EM-WO+P | T": 0.05894207954406738,
-  "F3 | cosine | T+D": 0.00525212287902832,
-  "F3 | EM-WO+P | T+D": 0.05137372016906738,
-  "F3 | cosine | T+D:shuffled": 0.004920005798339844,
-  "F3 | EM-WO+P | T+D:shuffled": 0.05246138572692871,
-  "F3 | cosine | T+D:random": 0.005023002624511719,
-  "F3 | EM-WO+P | T+D:random": 0.05502963066101074,
-  "F4 | cosine | B": 0.002861499786376953,
-  "F4 | WO inductive A->B": 0.016646623611450195,
-  "F4 | WO transductive B": 0.01653742790222168,
-  "F4 | WO+P transductive B": 0.0489497184753418,
-  "F4 | EM-WO inductive A->B": 0.0066106319427490234,
-  "F4 | EM-WO transductive B": 0.006747245788574219,
-  "F4 | EM-WO+P transductive B": 0.025753498077392578
+  "F3 | cosine | T": 0.009726285934448242,
+  "F3 | EM-WO+P | T": 0.0547184944152832,
+  "F3 | cosine | T+D": 0.004765748977661133,
+  "F3 | EM-WO+P | T+D": 0.04749345779418945,
+  "F3 | cosine | T+D:shuffled": 0.004688262939453125,
+  "F3 | EM-WO+P | T+D:shuffled": 0.0476841926574707,
+  "F3 | cosine | T+D:random": 0.00445556640625,
+  "F3 | EM-WO+P | T+D:random": 0.05159807205200195,
+  "F4 | cosine | B": 0.0027472972869873047,
+  "F4 | WO inductive A->B": 0.016190528869628906,
+  "F4 | WO transductive B": 0.016238689422607422,
+  "F4 | WO+P transductive B": 0.046181440353393555,
+  "F4 | EM-WO inductive A->B": 0.006413698196411133,
+  "F4 | EM-WO transductive B": 0.006222963333129883,
+  "F4 | EM-WO+P transductive B": 0.022732973098754883
  }
 }
